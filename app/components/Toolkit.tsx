@@ -1,29 +1,59 @@
 'use client';
-import { motion, useReducedMotion } from 'motion/react';
 import Reveal from './Reveal';
 import Label from './Label';
-import { tools } from '../data';
+import { tools, type Tool } from '../data';
+
+function Logo({ t }: { t: Tool }) {
+  return (
+    <span className="tool-ic" style={{ background: t.bg, color: t.c }} aria-hidden="true">
+      {t.svg ? (
+        <svg viewBox="0 0 24 24" width="28" height="28">
+          {t.fill === 'url(#gem)' && (
+            <defs>
+              <linearGradient id="gem" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stopColor="#4285f4" /><stop offset=".5" stopColor="#9b72cb" /><stop offset="1" stopColor="#d96570" />
+              </linearGradient>
+            </defs>
+          )}
+          <path d={t.svg} fill={t.fill} />
+        </svg>
+      ) : t.ab}
+    </span>
+  );
+}
+
+function Row({ items, reverse }: { items: Tool[]; reverse?: boolean }) {
+  // The list is drawn twice so the loop is seamless; the copy is hidden from screen readers.
+  return (
+    <div className={`tk-row${reverse ? ' rev' : ''}`}>
+      <div className="tk-track">
+        {[0, 1].map(copy => (
+          <ul key={copy} className="tk-list" aria-hidden={copy === 1 ? true : undefined}>
+            {items.map(t => (
+              <li key={t.name} className="tool">
+                <Logo t={t} />
+                <span className="tool-txt"><b>{t.name}</b><small>{t.use}</small></span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Toolkit() {
-  const reduce = useReducedMotion();
+  const half = Math.ceil(tools.length / 2);
   return (
     <section className="toolkit sec" id="toolkit">
       <div className="head-row">
         <Reveal><Label>Tools &amp; software</Label></Reveal>
         <Reveal as="h2" delay={0.05}>My creative toolkit</Reveal>
       </div>
-      <ul className="tools">
-        {tools.map((t, i) => (
-          <motion.li key={t.ab} className="tool"
-            initial={reduce ? false : { opacity: 0, y: 40, rotate: i % 2 ? 5 : -5 }}
-            whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true }}
-            whileHover={reduce ? undefined : { y: -8 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 20, delay: i * 0.03 }}>
-            <span className="tool-ic" style={{ background: t.bg, color: t.c }}>{t.ab}</span>
-            <span><b>{t.name}</b><small>{t.use}</small></span>
-          </motion.li>
-        ))}
-      </ul>
+      <Reveal className="tk" delay={0.1}>
+        <Row items={tools.slice(0, half)} />
+        <Row items={tools.slice(half)} reverse />
+      </Reveal>
     </section>
   );
 }
