@@ -623,3 +623,7 @@ html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(v
 .rs-name { text-shadow: 0 1px 10px #0006; }
 .rs-top b { color: #fff; }
 .rs-1 .rs-top b { color: var(--accent); }
+/* hero ring: tagline only */
+.rs-face { justify-content: center; align-items: flex-start; }
+.rs-name { font-size: calc(var(--cw) * .135); line-height: 1; }
+@media (max-width: 900px) { .rs-name { font-size: calc(var(--cw) * .15); } }

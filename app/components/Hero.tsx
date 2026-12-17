@@ -4,31 +4,24 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { links } from '../data';
 
 /** A band of work thumbnails orbiting the portrait. */
-const skills: [string, string][] = [
-  ['Motion Graphics', '✦'], ['Video Editing', '▶'], ['Video Ads', '◉'], ['UI Animation', '▢'],
-  ['Kinetic Typography', 'Aa'], ['Color Grading', '◐'], ['Sound Design', '♪'], ['2D Animation', '◆'],
-  ['Logo Animation', '✳'], ['Explainer Videos', '?'], ['Short-form Reels', '▮'], ['Product Promos', '★'],
-  ['SaaS Launch Videos', '⌘'], ['YouTube Editing', '►'],
+/** What a motion designer and video editor does, one short line per tag. */
+const lines14 = [
+  'Bring ideas to life', 'Cut stories that flow', 'Ads that stop the scroll', 'Animate every interface',
+  'Make words move', 'Grade every frame', 'Sync sound to motion', 'Give logos a pulse',
+  'Explain it in seconds', 'Reels that get replayed', 'Launch products in motion', 'Hook in 3 seconds',
+  'Turn footage into feeling', 'Design for the feed',
 ];
 
-/** The orbiting ring of skill tags around the portrait. Each tag has a front and a back, so its text always reads the right way. */
+/** The orbiting ring of glass tags around the portrait. Each tag has a front and a back, so its text always reads the right way. */
 function Ring() {
   return (
     <div className="ring" aria-hidden="true">
-      {skills.map(([name, glyph], i) => {
-        const face = (
-          <>
-            <span className="rs-top mono"><b>{glyph}</b>{String(i + 1).padStart(2, '0')}</span>
-            <span className="rs-name">{name}</span>
-          </>
-        );
-        return (
-          <span key={name} className={`ring-card rs rs-${i % 3}`} style={{ '--i': i } as React.CSSProperties}>
-            <span className="rs-face">{face}</span>
-            <span className="rs-face rs-back">{face}</span>
-          </span>
-        );
-      })}
+      {lines14.map((line, i) => (
+        <span key={line} className={`ring-card rs rs-${i % 3}`} style={{ '--i': i } as React.CSSProperties}>
+          <span className="rs-face"><span className="rs-name">{line}</span></span>
+          <span className="rs-face rs-back"><span className="rs-name">{line}</span></span>
+        </span>
+      ))}
     </div>
   );
 }
