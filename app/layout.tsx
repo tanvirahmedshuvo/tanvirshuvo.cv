@@ -6,21 +6,38 @@ const display = Antonio({ subsets: ['latin'], weight: ['300', '400', '600', '700
 const body = Inter({ subsets: ['latin'], variable: '--f-body' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['500'], variable: '--f-mono' });
 
+const desc =
+  'Md Tanvir Ahmed Shuvo is a motion designer and video editor in Dhaka, Bangladesh, working with clients worldwide. Video ads, motion graphics, SaaS and product promos, explainer videos, YouTube edits and short-form reels. 100% Job Success on Upwork.';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://tanvirshuvo.cv'),
-  title: 'Md Tanvir Ahmed Shuvo — Motion designer & video editor',
-  description:
-    'Md Tanvir Ahmed Shuvo: motion designer and video editor in Dhaka, freelancing on Upwork since 2022. Video ads, motion graphics, product promos, short-form reels and social creatives.',
+  title: {
+    default: 'Md Tanvir Ahmed Shuvo | Motion Designer & Video Editor in Bangladesh',
+    template: '%s | Md Tanvir Ahmed Shuvo, Motion Designer & Video Editor',
+  },
+  description: desc,
+  applicationName: 'Tanvir Shuvo Portfolio',
+  authors: [{ name: 'Md Tanvir Ahmed Shuvo', url: 'https://tanvirshuvo.cv/' }],
+  creator: 'Md Tanvir Ahmed Shuvo',
+  keywords: [
+    'motion designer', 'video editor', 'motion graphics designer', 'motion designer Bangladesh', 'video editor Bangladesh',
+    'video editor Dhaka', 'freelance video editor', 'freelance motion designer', 'video ads', 'SaaS promo video',
+    'product promo video', 'explainer video', 'After Effects animator', 'Premiere Pro editor', 'short-form video editor',
+    'YouTube video editor', 'Md Tanvir Ahmed Shuvo', 'Tanvir Shuvo',
+  ],
+  category: 'design',
   alternates: { canonical: '/' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-video-preview': -1, 'max-snippet': -1 } },
   openGraph: {
-    title: 'Md Tanvir Ahmed Shuvo — Motion designer & video editor',
-    description: 'Video ads, motion graphics, product promos, short-form reels and social creatives for international clients. 100% Job Success on Upwork.',
+    title: 'Md Tanvir Ahmed Shuvo | Motion Designer & Video Editor',
+    description: 'Video ads, motion graphics, SaaS and product promos, explainers and short-form reels for clients worldwide. 100% Job Success on Upwork.',
     url: 'https://tanvirshuvo.cv/',
     siteName: 'Md Tanvir Ahmed Shuvo',
+    locale: 'en_US',
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Md Tanvir Ahmed Shuvo, motion designer and video editor' }],
-    type: 'website',
+    type: 'profile',
   },
-  twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
+  twitter: { card: 'summary_large_image', title: 'Md Tanvir Ahmed Shuvo | Motion Designer & Video Editor', description: desc, images: ['/og.jpg'] },
 };
 
 export const viewport: Viewport = { themeColor: '#0a0a0c', colorScheme: 'dark' };

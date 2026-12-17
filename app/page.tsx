@@ -13,26 +13,63 @@ import Contact from './components/Contact';
 import Process from './components/Process';
 import { links } from './data';
 
-/** Tells search engines who this site is about. */
-const person = {
+/** Tells search engines who this site is about and what he offers. */
+const base = 'https://tanvirshuvo.cv';
+const graph = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Md Tanvir Ahmed Shuvo',
-  alternateName: 'Tanvir Shuvo',
-  url: 'https://tanvirshuvo.cv/',
-  image: 'https://tanvirshuvo.cv/me-cut.webp',
-  jobTitle: 'Motion Designer & Video Editor',
-  worksFor: { '@type': 'Organization', name: 'SkyCommerce' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Daffodil International University' },
-  address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
-  knowsAbout: ['Video ads', 'Motion graphics', 'Video editing', 'Short-form video', 'Adobe After Effects', 'Adobe Premiere Pro'],
-  sameAs: [links.upwork, links.linkedin, links.github],
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': base + '/#website',
+      url: base + '/',
+      name: 'Md Tanvir Ahmed Shuvo',
+      alternateName: ['Tanvir Shuvo', 'Tanvir Shuvo portfolio'],
+      inLanguage: 'en',
+      publisher: { '@id': base + '/#person' },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': base + '/#profile',
+      url: base + '/',
+      name: 'Md Tanvir Ahmed Shuvo | Motion Designer & Video Editor',
+      isPartOf: { '@id': base + '/#website' },
+      mainEntity: { '@id': base + '/#person' },
+    },
+    {
+      '@type': 'Person',
+      '@id': base + '/#person',
+      name: 'Md Tanvir Ahmed Shuvo',
+      alternateName: 'Tanvir Shuvo',
+      url: base + '/',
+      image: base + '/me-blazer.webp',
+      jobTitle: ['Motion Designer', 'Video Editor', 'Graphic Designer'],
+      description: 'Motion designer and video editor in Dhaka, Bangladesh, making video ads, motion graphics, SaaS and product promos and short-form reels for clients worldwide.',
+      worksFor: { '@type': 'Organization', name: 'SkyCommerce' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Daffodil International University' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+      knowsAbout: ['Motion design', 'Motion graphics', 'Video editing', 'Video ads', 'SaaS promo videos', 'Product promo videos', 'Explainer videos', 'Short-form video', 'UI animation', 'Adobe After Effects', 'Adobe Premiere Pro', 'DaVinci Resolve'],
+      sameAs: [links.upwork, links.linkedin, links.github],
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': base + '/#service',
+      name: 'Tanvir Shuvo: Motion Design & Video Editing',
+      url: base + '/',
+      image: base + '/og.jpg',
+      description: 'Freelance motion design and video editing: video ads, motion graphics, SaaS and product promos, explainer videos and short-form reels.',
+      founder: { '@id': base + '/#person' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+      areaServed: 'Worldwide',
+      serviceType: ['Motion design', 'Video editing', 'Video ads', 'Motion graphics', 'Explainer videos', 'Short-form video editing'],
+      sameAs: [links.upwork],
+    },
+  ],
 };
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
       <Loader />
       <Cursor />
       <Nav />

@@ -12,8 +12,37 @@ const TYPES = {
 };
 const HIDDEN = new Set(['/worker.js', '/CNAME', '/README.md']);
 
+// Security headers sent with every response.
+// Scripts and styles may be inline because the static Next.js build uses inline bootstrap scripts;
+// nothing else outside this site may run, except Cloudflare's own analytics beacon.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "media-src 'self' blob:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://cloudflareinsights.com",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+const SECURITY = {
+  'content-security-policy': CSP,
+  'strict-transport-security': 'max-age=31536000; includeSubDomains',
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'DENY',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+  'cross-origin-opener-policy': 'same-origin',
+  'cross-origin-resource-policy': 'same-origin',
+};
+
 function notFound() {
-  return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', ...SECURITY } });
 }
 
 export default {
@@ -24,10 +53,11 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
-      return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
+      return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD', ...SECURITY } });
     }
 
-    let path = decodeURIComponent(url.pathname);
+    let path;
+    try { path = decodeURIComponent(url.pathname); } catch { return notFound(); }
     if (path.endsWith('/')) path += 'index.html';
     else if (!path.split('/').pop().includes('.')) path += '/index.html';
     if (path.includes('..') || /\/\./.test(path) || HIDDEN.has(path)) return notFound();
@@ -46,15 +76,15 @@ export default {
     });
     if (upstream.status === 404) return notFound();
     if (!upstream.ok && upstream.status !== 206) {
-      return new Response('Upstream error', { status: 502 });
+      return new Response('Upstream error', { status: 502, headers: SECURITY });
     }
 
     const headers = new Headers({
       'content-type': type,
       'cache-control': immutable ? 'public, max-age=31536000, immutable'
         : ext === 'html' ? 'public, max-age=60' : 'public, max-age=86400',
-      'x-content-type-options': 'nosniff',
       'accept-ranges': 'bytes',
+      ...SECURITY,
     });
     for (const h of ['content-length', 'content-range', 'etag', 'last-modified']) {
       const v = upstream.headers.get(h);

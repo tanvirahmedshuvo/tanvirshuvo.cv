@@ -73,6 +73,7 @@ export default function Hero() {
                   </span>
                 </span>
               ))}
+              {li < lines.length - 1 && <span className="nl-gap"> </span>}
             </span>
           ))}
         </h1>

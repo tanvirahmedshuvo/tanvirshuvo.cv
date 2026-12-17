@@ -593,3 +593,4 @@ html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(v
 .ct-avatar img { transform: translateY(2%) scale(1.5); }
 /* hero name: let the gradient fill reach the round bottoms of the letters */
 .hero h1 .ch > span { padding: .08em 0 .16em; margin: -.08em 0 -.16em; }
+.nl-gap { font-size: 0; }
