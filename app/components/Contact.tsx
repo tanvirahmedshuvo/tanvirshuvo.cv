@@ -1,0 +1,39 @@
+'use client';
+import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import Reveal from './Reveal';
+import { links } from '../data';
+
+export default function Contact() {
+  const [copied, setCopied] = useState(false);
+  const reduce = useReducedMotion();
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(links.email); setCopied(true); setTimeout(() => setCopied(false), 1800); }
+    catch { location.href = `mailto:${links.email}`; }
+  };
+  const socials: [string, string][] = [['Upwork', links.upwork], ['LinkedIn', links.linkedin], ['GitHub', links.github], ['Google Drive', links.drive]];
+  return (
+    <section className="contact" id="contact">
+      <div className="ct-glow" aria-hidden="true" />
+      <Reveal className="ct-avatar"><img src="/me-cut.webp" alt="" width={760} height={1128} /></Reveal>
+      <Reveal as="h2" delay={0.05}>Have any project in mind?</Reveal>
+      <Reveal className="ct-btns" delay={0.1}>
+        <a className="btn-pill" href={`mailto:${links.email}`} data-cursor="Write">Send a message<span className="arr">↗</span></a>
+        <a className="btn-pill white" href={links.upwork} target="_blank" rel="noopener" data-cursor="Hire">Hire me on Upwork<span className="arr">↗</span></a>
+      </Reveal>
+      <Reveal className="ct-mail" delay={0.15}>
+        <span>{links.email}</span>
+        <button className="mono" onClick={copy} aria-live="polite">{copied ? 'Copied ✓' : 'Copy'}</button>
+      </Reveal>
+      <ul className="ct-socials">
+        {socials.map(([t, h]) => <li key={t}><a href={h} target="_blank" rel="noopener">{t}<span>↗</span></a></li>)}
+      </ul>
+      <div className="giant" aria-hidden="true"><motion.span initial={reduce ? false : { y: '100%' }} whileInView={{ y: '0%' }} viewport={{ once: true }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}>TANVIRSHUVO</motion.span></div>
+      <footer className="foot">
+        <span>© {new Date().getFullYear()} Md Tanvir Ahmed Shuvo</span>
+        <span>Motion design &amp; video editing · Dhaka, Bangladesh</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </section>
+  );
+}

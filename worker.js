@@ -1,7 +1,7 @@
 // Cloudflare Worker for tanvirshuvo.cv.
-// Serves the site straight from this GitHub repository's main branch,
-// so every push to main goes live within a few minutes.
-const SRC = 'https://raw.githubusercontent.com/tanvirahmedshuvo/tanvirshuvo.cv/main';
+// Serves the built site from this GitHub repository's live branch,
+// which the GitHub Action rebuilds on every push to main.
+const SRC = 'https://raw.githubusercontent.com/tanvirahmedshuvo/tanvirshuvo.cv/live';
 const TYPES = {
   html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8',
   json: 'application/json', txt: 'text/plain; charset=utf-8', xml: 'application/xml',

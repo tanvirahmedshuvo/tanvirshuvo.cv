@@ -2,14 +2,23 @@
 
 Personal portfolio of Md Tanvir Ahmed Shuvo, motion designer and video editor.
 
-A single static page (`index.html`) with no build step. Assets:
+Built with Next.js (App Router, static export), React and Motion.
 
-- `me-cut.webp`: portrait with the background removed
-- `work/proofwp.mp4`, `work/proofwp.webp`: ProofWP product promo and its poster frame
-- `CNAME`: custom domain for GitHub Pages
-- `worker.js`: the Cloudflare Worker on tanvirshuvo.cv, which serves this repository's `main` branch
+## Work on it
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in out/
+```
+
+- `app/page.tsx`: the page, made of the sections in `app/components/`
+- `app/data.ts`: links, services, experience, process steps and tools
+- `app/globals.css`: all styles
+- `public/`: portrait cutout and the ProofWP video with its poster
 
 ## Publishing
 
-Push to `main`. The Worker reads files from `raw.githubusercontent.com`, so changes appear on
-tanvirshuvo.cv within about five minutes (GitHub and Cloudflare each cache for a few minutes).
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and pushes `out/`
+to the `live` branch. The Cloudflare Worker in `worker.js` serves tanvirshuvo.cv from that branch,
+so changes appear within a few minutes (GitHub and Cloudflare each cache briefly).
