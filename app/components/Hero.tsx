@@ -4,24 +4,50 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { links } from '../data';
 
 /** A band of work thumbnails orbiting the portrait. */
+/** Simple line icons (24x24, stroke only) for the ring tags. */
+const ic: Record<string, React.ReactNode> = {
+  bulb: <><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" /></>,
+  cut: <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M8.1 8.1 20 20M8.1 15.9 20 4" /></>,
+  ad: <><path d="M3 10v4h3l6 4V6L6 10H3z" /><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" /></>,
+  ui: <><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M3 8h18" /><path d="m12 12 5 5-2 .5-1 2z" /></>,
+  type: <><path d="M5 6V4h14v2M12 4v16M9 20h6" /></>,
+  grade: <><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></>,
+  wave: <><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0" /></>,
+  logo: <><path d="M12 2 4 7v10l8 5 8-5V7z" /><path d="m12 8 4 2.5v3L12 16l-4-2.5v-3z" /></>,
+  bolt: <><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></>,
+  loop: <><path d="M17 2l3 3-3 3" /><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3" /><path d="M20 13v2a4 4 0 0 1-4 4H4" /></>,
+  rocket: <><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2" /><path d="M9 15l-3-3c2-6 7-9 15-9 0 8-3 13-9 15z" /><circle cx="15" cy="9" r="1.5" /></>,
+  hook: <><path d="M12 2v10a5 5 0 1 1-5-5" /><path d="M10 7 7 7 7 10" /></>,
+  heart: <><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></>,
+  phone: <><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /><path d="m10.5 8.5 4 2.5-4 2.5z" /></>,
+};
+
 /** What a motion designer and video editor does, one short line per tag. */
-const lines14 = [
-  'Bring ideas to life', 'Cut stories that flow', 'Ads that stop the scroll', 'Animate every interface',
-  'Make words move', 'Grade every frame', 'Sync sound to motion', 'Give logos a pulse',
-  'Explain it in seconds', 'Reels that get replayed', 'Launch products in motion', 'Hook in 3 seconds',
-  'Turn footage into feeling', 'Design for the feed',
+const lines14: [string, string][] = [
+  ['Bring ideas to life', 'bulb'], ['Cut stories that flow', 'cut'], ['Ads that stop the scroll', 'ad'], ['Animate every interface', 'ui'],
+  ['Make words move', 'type'], ['Grade every frame', 'grade'], ['Sync sound to motion', 'wave'], ['Give logos a pulse', 'logo'],
+  ['Explain it in seconds', 'bolt'], ['Reels that get replayed', 'loop'], ['Launch products in motion', 'rocket'], ['Hook in 3 seconds', 'hook'],
+  ['Turn footage into feeling', 'heart'], ['Design for the feed', 'phone'],
 ];
 
 /** The orbiting ring of glass tags around the portrait. Each tag has a front and a back, so its text always reads the right way. */
 function Ring() {
   return (
     <div className="ring" aria-hidden="true">
-      {lines14.map((line, i) => (
-        <span key={line} className={`ring-card rs rs-${i % 3}`} style={{ '--i': i } as React.CSSProperties}>
-          <span className="rs-face"><span className="rs-name">{line}</span></span>
-          <span className="rs-face rs-back"><span className="rs-name">{line}</span></span>
-        </span>
-      ))}
+      {lines14.map(([line, icon], i) => {
+        const face = (
+          <>
+            <svg className="rs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{ic[icon]}</svg>
+            <span className="rs-name">{line}</span>
+          </>
+        );
+        return (
+          <span key={line} className={`ring-card rs rs-${i % 3}`} style={{ '--i': i } as React.CSSProperties}>
+            <span className="rs-face">{face}</span>
+            <span className="rs-face rs-back">{face}</span>
+          </span>
+        );
+      })}
     </div>
   );
 }
