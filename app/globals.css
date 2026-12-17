@@ -469,3 +469,6 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
   .hero-me { height: auto; margin-top: -7vw; }
   .trusted { display: block; }
 }
+/* toolkit icons: one consistent dark chip so every label is readable */
+.tool-ic { background: #1c1c1f !important; color: #fff !important; border: 1px solid #ffffff26; filter: none; transition: background .3s, color .3s; }
+.tool:hover .tool-ic { background: var(--accent) !important; }
