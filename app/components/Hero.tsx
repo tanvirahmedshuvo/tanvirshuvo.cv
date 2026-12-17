@@ -11,7 +11,7 @@ function Ring() {
     <div className="ring" aria-hidden="true">
       {cards.map((src, i) => (
         <span key={i} className="ring-card" style={{ '--i': i } as React.CSSProperties}>
-          <img src={src} alt="" />
+          <img src={src} alt="" decoding="async" />
         </span>
       ))}
     </div>
@@ -62,15 +62,15 @@ export default function Hero() {
       <div className="hero-glow2" aria-hidden="true" />
 
       <motion.div className="hero-name" style={{ y: nameY, x: nameX }}>
-        <motion.span className="hi" initial={reduce ? false : { opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, duration: 0.8 }}>Hi, I am</motion.span>
+        <span className="hi in-fade" style={{ '--d': '0.3s' } as React.CSSProperties}>Hi, I am</span>
         <h1 aria-label="Md Tanvir Ahmed Shuvo, motion designer and video editor">
           {lines.map((line, li) => (
             <span className="nl" key={line} aria-hidden="true">
               {line.split('').map((c, i) => (
                 <span className="ch" key={i}>
-                  <motion.span initial={reduce ? false : { y: '100%' }} animate={{ y: '0%' }} transition={{ duration: 1.1, delay: 0.15 + (li * 9 + i) * 0.03, ease }}>
+                  <span className="in-rise" style={{ '--d': `${0.05 + (li * 9 + i) * 0.025}s` } as React.CSSProperties}>
                     {c === ' ' ? '\u00a0' : c}
-                  </motion.span>
+                  </span>
                 </span>
               ))}
             </span>
@@ -80,23 +80,23 @@ export default function Hero() {
 
       <motion.div className="hero-me" style={{ x: meX, scale: meScale }}>
         <div className="scene">
-          <motion.img src="/me-cut.webp" alt="Portrait of Md Tanvir Ahmed Shuvo" width={760} height={1128}
-            initial={reduce ? false : { opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, delay: 0.35, ease }} />
+          <img className="in-up" src="/me-cut.webp" alt="Portrait of Md Tanvir Ahmed Shuvo" width={760} height={1128}
+            fetchPriority="high" style={{ '--d': '0.15s' } as React.CSSProperties} />
           <Ring />
         </div>
       </motion.div>
 
       <div className="hero-bottom">
-        <motion.div className="hero-left" initial={reduce ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.9, ease }}>
+        <div className="hero-left in-up" style={{ '--d': '0.45s' } as React.CSSProperties}>
           <span className="trusted"><i>✦</i>100% Job Success · 32+ projects · International clients</span>
           <p className="tagline">Motion that makes people stop scrolling</p>
           <div className="hero-btns">
             <a className="btn-pill" href="#contact">Start a project<span className="arr">↗</span></a>
             <a className="btn-text" href="#work" data-cursor="Play">View my work<span>↘</span></a>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.aside className="glass" initial={reduce ? false : { opacity: 0, y: 30, rotate: 3 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ delay: 1.05, duration: 0.9, ease }}>
+        <aside className="glass in-up" style={{ '--d': '0.55s' } as React.CSSProperties}>
           <div className="stack" aria-hidden="true">
             <span style={{ background: '#00005b', color: '#9999ff' }}>Ae</span>
             <span style={{ background: '#00005b', color: '#9999ff' }}>Pr</span>
@@ -106,7 +106,7 @@ export default function Hero() {
           </div>
           <p>Motion designer &amp; video editor at SkyCommerce, open to freelance work.</p>
           <div className="glass-chips"><span><i className="rec" />REC <Timecode /></span><span>Dhaka · Remote</span></div>
-        </motion.aside>
+        </aside>
       </div>
     </section>
   );

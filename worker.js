@@ -36,10 +36,13 @@ export default {
     const type = TYPES[ext];
     if (!type) return notFound();
 
+    // Built scripts and styles have content hashes in their names, so they never change.
+    const immutable = path.startsWith('/_next/static/');
+    const edgeTtl = immutable ? 31536000 : ext === 'html' || ext === 'txt' || ext === 'xml' ? 300 : 3600;
     const range = req.headers.get('range');
     const upstream = await fetch(SRC + path.split('/').map(encodeURIComponent).join('/'), {
       headers: range ? { range } : {},
-      cf: range ? undefined : { cacheEverything: true, cacheTtl: 300 },
+      cf: range ? undefined : { cacheEverything: true, cacheTtl: edgeTtl },
     });
     if (upstream.status === 404) return notFound();
     if (!upstream.ok && upstream.status !== 206) {
@@ -48,7 +51,8 @@ export default {
 
     const headers = new Headers({
       'content-type': type,
-      'cache-control': ext === 'html' ? 'public, max-age=60' : 'public, max-age=3600',
+      'cache-control': immutable ? 'public, max-age=31536000, immutable'
+        : ext === 'html' ? 'public, max-age=60' : 'public, max-age=86400',
       'x-content-type-options': 'nosniff',
       'accept-ranges': 'bytes',
     });

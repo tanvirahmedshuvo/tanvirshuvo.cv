@@ -8,18 +8,19 @@ const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['500'], variable: '--
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tanvirshuvo.cv'),
-  title: 'Tanvir Shuvo — Motion designer & video editor',
+  title: 'Md Tanvir Ahmed Shuvo — Motion designer & video editor',
   description:
     'Md Tanvir Ahmed Shuvo: motion designer and video editor in Dhaka, freelancing on Upwork since 2022. Motion graphics, product promos, short-form reels and social creatives.',
   alternates: { canonical: '/' },
-  icons: { icon: '/me-cut.webp' },
   openGraph: {
-    title: 'Tanvir Shuvo — Motion designer & video editor',
-    description: 'Motion graphics, product promos, short-form reels and social creatives, made in Dhaka.',
+    title: 'Md Tanvir Ahmed Shuvo — Motion designer & video editor',
+    description: 'Motion graphics, product promos, short-form reels and social creatives for international clients. 100% Job Success on Upwork.',
     url: 'https://tanvirshuvo.cv/',
-    images: ['/work/proofwp.webp'],
+    siteName: 'Md Tanvir Ahmed Shuvo',
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Md Tanvir Ahmed Shuvo, motion designer and video editor' }],
     type: 'website',
   },
+  twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
 };
 
 export const viewport: Viewport = { themeColor: '#0a0a0c', colorScheme: 'dark' };
