@@ -83,6 +83,101 @@ function emailShell(title, bodyHtml) {
 </td></tr></table></body></html>`;
 }
 
+// ---- The thank-you email the sender gets: dark, like the site, with a video-editor timeline ----
+const IMG = `${SITE}/email`;
+const LINKS = {
+  upwork: 'https://www.upwork.com/freelancers/~0115d6568a6e19110a',
+  linkedin: 'https://www.linkedin.com/in/shuvo-2b5046200',
+};
+function thankYouHtml({ first, msgHtml, kinds }) {
+  const F = "font-family:Inter,'Segoe UI',Arial,Helvetica,sans-serif";
+  const D = "font-family:Antonio,'Arial Narrow','Helvetica Neue',Arial,sans-serif";
+  const M = "font-family:'JetBrains Mono',Menlo,Consolas,'Courier New',monospace";
+  const chip = k => `<span style="${F};display:inline-block;margin:0 6px 6px 0;padding:5px 11px;border:1px solid #3a3a42;border-radius:999px;font-size:12px;color:#e8e8ec">${esc(k)}</span>`;
+  const step = (n, t, sub, on) => `<td width="33%" valign="top" style="padding:0 4px">
+      <div style="height:6px;border-radius:3px;background:${on ? '#ff3b2f' : '#2a2a30'}"></div>
+      <div style="${M};font-size:11px;letter-spacing:1px;color:${on ? '#ff3b2f' : '#7a7a82'};padding-top:10px">${n}</div>
+      <div style="${F};font-size:15px;font-weight:700;color:#ffffff;padding-top:2px">${t}</div>
+      <div style="${F};font-size:13px;line-height:1.45;color:#a3a3ab;padding-top:3px">${sub}</div></td>`;
+  const work = (img, title, sub) => `<td width="50%" valign="top" style="padding:0 6px">
+      <a href="${SITE}/videos/" style="text-decoration:none"><img src="${IMG}/${img}" width="258" alt="${title}: ${sub}" style="display:block;width:100%;max-width:258px;height:auto;border:0;border-radius:12px"></a>
+      <div style="${F};font-size:13px;color:#a3a3ab;padding-top:8px">${sub}</div></td>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>Thank you, ${esc(first)}!</title>
+<style>@media (max-width:620px){.px{padding-left:20px!important;padding-right:20px!important}.stack td{display:block!important;width:100%!important;padding:0 0 16px!important}.h1{font-size:34px!important}}</style></head>
+<body style="margin:0;padding:0;background:#08080a" bgcolor="#08080a">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">I've received your message and I'll get back to you shortly.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#08080a" style="background:#08080a"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px">
+
+<tr><td style="padding:0 4px 14px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>
+  <td style="${D};font-size:20px;letter-spacing:1px;color:#ffffff;font-weight:700">TANVIR<span style="color:#ff3b2f">.</span></td>
+  <td align="right" style="${M};font-size:11px;letter-spacing:1.5px;color:#7a7a82">MOTION DESIGNER &amp; VIDEO EDITOR</td></tr></table></td></tr>
+
+<tr><td bgcolor="#141417" style="background:#141417;border:1px solid #26262c;border-radius:20px;overflow:hidden">
+<a href="${SITE}/" style="text-decoration:none"><img src="${IMG}/thanks-header-v1.jpg" width="600" alt="Thank you. I'll get back to you shortly." style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:20px 20px 0 0"></a>
+
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tr><td class="px" style="padding:34px 40px 6px">
+  <div style="${M};font-size:12px;letter-spacing:2px;color:#ff3b2f">&#9679; SCENE 01 &middot; MESSAGE RECEIVED</div>
+  <h1 class="h1" style="margin:12px 0 0;${D};font-size:42px;line-height:1.08;font-weight:700;color:#ffffff;text-transform:uppercase">Hi ${esc(first)}, your message just landed on my timeline.</h1>
+  <p style="margin:18px 0 0;${F};font-size:16px;line-height:1.65;color:#d6d6db">Thank you for reaching out! I've received your message and <b style="color:#ffffff">I'll get back to you shortly</b>, usually within 24 hours, with ideas, a timeline and a quote.</p>
+</td></tr>
+
+<tr><td class="px" style="padding:30px 36px 4px">
+  <div style="${M};font-size:11px;letter-spacing:2px;color:#7a7a82;padding:0 4px 12px">WHAT HAPPENS NEXT</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="stack"><tr>
+    ${step('00:00 &middot; NOW', 'Received', 'Your brief is safely in my inbox.', true)}
+    ${step('00:24 &middot; NEXT', 'Review', 'I go through your idea, goals and references.', false)}
+    ${step('00:48 &middot; THEN', 'Reply', 'You get ideas, a timeline and a clear quote.', false)}
+  </tr></table>
+</td></tr>
+
+<tr><td class="px" style="padding:30px 40px 6px">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#0d0d10" style="background:#0d0d10;border:1px solid #2a2a30;border-radius:14px">
+  <tr><td style="padding:18px 20px 0">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>
+      <td style="${M};font-size:11px;letter-spacing:2px;color:#7a7a82">YOUR BRIEF</td>
+      <td align="right" style="${M};font-size:11px;color:#ff3b2f">&#9679; REC</td></tr></table>
+  </td></tr>
+  ${kinds.length ? `<tr><td style="padding:12px 20px 0">${kinds.map(chip).join('')}</td></tr>` : ''}
+  <tr><td style="padding:12px 20px 20px;${F};font-size:15px;line-height:1.6;color:#e8e8ec;border-left:3px solid #ff3b2f">${msgHtml}</td></tr>
+  </table>
+</td></tr>
+
+<tr><td class="px" style="padding:34px 34px 0">
+  <div style="${M};font-size:11px;letter-spacing:2px;color:#7a7a82;padding:0 6px 12px">WHILE YOU WAIT, PRESS PLAY</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="stack"><tr>
+    ${work('work-proofwp-v1.jpg', 'ProofWP', 'SaaS launch &middot; motion graphics')}
+    ${work('work-reelwp-v1.jpg', 'ReelWP', 'Product promo &middot; UI animation')}
+  </tr></table>
+</td></tr>
+
+<tr><td align="center" style="padding:26px 40px 8px">
+  <a href="${SITE}/videos/" style="display:inline-block;background:#ff3b2f;color:#ffffff;${F};font-size:15px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px">Watch all my work &rarr;</a>
+</td></tr>
+
+<tr><td class="px" style="padding:30px 40px 34px">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #26262c"><tr>
+    <td width="72" valign="middle" style="padding-top:24px"><img src="${IMG}/avatar-v1.jpg" width="60" height="60" alt="Md Tanvir Ahmed Shuvo" style="display:block;border:0;border-radius:50%"></td>
+    <td valign="middle" style="padding-top:24px">
+      <div style="${F};font-size:13px;color:#a3a3ab">Talk soon,</div>
+      <div style="${D};font-size:22px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">Md Tanvir Ahmed Shuvo</div>
+      <div style="${F};font-size:13px;color:#a3a3ab">Motion Designer &amp; Video Editor &middot; Dhaka, Bangladesh</div>
+    </td></tr></table>
+</td></tr>
+</table>
+</td></tr>
+
+<tr><td align="center" style="padding:22px 10px 6px;${F};font-size:13px">
+  <a href="${SITE}/" style="color:#ffffff;text-decoration:none">Portfolio</a> <span style="color:#3a3a42">&nbsp;/&nbsp;</span>
+  <a href="${LINKS.upwork}" style="color:#ffffff;text-decoration:none">Upwork</a> <span style="color:#3a3a42">&nbsp;/&nbsp;</span>
+  <a href="${LINKS.linkedin}" style="color:#ffffff;text-decoration:none">LinkedIn</a>
+</td></tr>
+<tr><td align="center" style="padding:6px 20px 0;${F};font-size:12px;line-height:1.6;color:#6a6a72">You're getting this because you sent a message at tanvirshuvo.cv.<br>Just reply to this email to reach me directly.</td></tr>
+</table></td></tr></table></body></html>`;
+}
+
 // The thank-you email: Resend if a key is saved, otherwise Cloudflare's send_email binding.
 async function sendReply(env, { to, subject, text, html }) {
   if (env.RESEND_API_KEY) {
@@ -158,12 +253,8 @@ async function contact(req, env) {
     await sendReply(env, {
       to: email,
       subject: `Thank you, ${first}! I'll get back to you shortly`,
-      text: `Hi ${first},\n\nThank you for reaching out! I've received your message and I'll get back to you shortly.\n\nHere's a copy of what you sent:\n\n${message}\n\nBest,\nMd Tanvir Ahmed Shuvo\nMotion Designer & Video Editor\nhttps://tanvirshuvo.cv`,
-      html: emailShell(`Thank you, ${esc(first)}!`,
-        `<p style="margin:0 0 14px">Thank you for reaching out! I've received your message and <b style="color:#fff">I'll get back to you shortly</b>. Meanwhile, you can watch my latest work at <a style="color:#fff" href="${SITE}/videos/">tanvirshuvo.cv/videos</a>.</p>
-<p style="margin:0 0 8px;color:#9a9aa2">Your message:</p>
-<div style="background:#0d0d10;border:1px solid #2a2a30;border-radius:12px;padding:16px;color:#e8e8ec">${msgHtml}</div>
-<p style="margin:18px 0 0">Best,<br><b style="color:#fff">Md Tanvir Ahmed Shuvo</b><br>Motion Designer &amp; Video Editor</p>`),
+      text: `Hi ${first},\n\nThank you for reaching out! I've received your message and I'll get back to you shortly.\n\nHere's a copy of what you sent:\n\n${message}\n\nWhile you wait, you can watch my latest work: https://tanvirshuvo.cv/videos/\n\nBest,\nMd Tanvir Ahmed Shuvo\nMotion Designer & Video Editor\nhttps://tanvirshuvo.cv`,
+      html: thankYouHtml({ first, msgHtml, kinds: kind }),
     });
   } catch (e) {
     autoReply = false;
@@ -227,6 +318,8 @@ export default {
       'accept-ranges': 'bytes',
       ...SECURITY,
     });
+    // Pictures used inside emails are loaded by mail apps on other sites.
+    if (path.startsWith('/email/')) headers.set('cross-origin-resource-policy', 'cross-origin');
     for (const h of ['content-length', 'content-range', 'etag', 'last-modified']) {
       const v = upstream.headers.get(h);
       if (v) headers.set(h, v);
