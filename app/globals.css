@@ -555,3 +555,9 @@ p { text-wrap: pretty; }
 .lib-ghead p { margin: 0; max-width: 46ch; font-size: 15px; }
 .lib-grid.after { margin-top: clamp(28px, 4vw, 48px); }
 .lib-grid.reels-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+/* videos page: one swipeable tab row on small screens */
+@media (max-width: 760px) {
+  .lib-filters { flex-wrap: nowrap; overflow-x: auto; width: auto; max-width: 100%; border-radius: 999px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+  .lib-filters::-webkit-scrollbar { display: none; }
+  .lib-filters button { flex: none; white-space: nowrap; scroll-snap-align: start; }
+}

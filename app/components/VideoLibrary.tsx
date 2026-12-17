@@ -5,17 +5,23 @@ import Label from './Label';
 import { Card, Player } from './Work';
 import { categories, links, reels, works, type Category, type WorkItem } from '../data';
 
-type Filter = 'all' | Category;
+type Filter = 'all' | 'wide' | 'tall' | Category;
 const all = [...works.map(item => ({ item, vertical: false })), ...reels.map(item => ({ item, vertical: true }))];
 
 export default function VideoLibrary() {
   const [f, setF] = useState<Filter>('all');
   const [open, setOpen] = useState<{ item: WorkItem; vertical: boolean } | null>(null);
+  const count = (c: Category) => all.filter(v => v.item.cat === c).length;
   const tabs: [Filter, string, number][] = [
     ['all', 'All videos', all.length],
-    ...categories.map(c => [c.id, c.name, all.filter(v => v.item.cat === c.id).length] as [Filter, string, number]),
+    ['wide', 'Videos (16:9)', works.length],
+    ['tall', 'Reels (9:16)', reels.length],
+    ...categories.map(c => [c.id, c.name, count(c.id)] as [Filter, string, number]),
   ];
-  const shown = categories.filter(c => f === 'all' || f === c.id);
+  const list = all.filter(v => f === 'all' || (f === 'wide' ? !v.vertical : f === 'tall' ? v.vertical : v.item.cat === f));
+  const wide = list.filter(v => !v.vertical);
+  const tall = list.filter(v => v.vertical);
+  const cat = categories.find(c => c.id === f);
 
   return (
     <section className="lib sec" id="videos">
@@ -31,7 +37,7 @@ export default function VideoLibrary() {
       <LayoutGroup>
         <div className="lib-filters" role="tablist" aria-label="Filter videos by category">
           {tabs.map(([k, t, n]) => (
-            <button key={k} role="tab" aria-selected={f === k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>
+            <button key={k} role="tab" aria-selected={f === k} className={f === k ? 'on' : ''} onClick={e => { setF(k); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }}>
               {f === k && <motion.span layoutId="lib-pill" className="lib-pill" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
               <span className="lib-t">{t}</span><span className="lib-n">{n}</span>
             </button>
@@ -39,28 +45,24 @@ export default function VideoLibrary() {
         </div>
       </LayoutGroup>
 
-      {shown.map(c => {
-        const wide = all.filter(v => v.item.cat === c.id && !v.vertical);
-        const tall = all.filter(v => v.item.cat === c.id && v.vertical);
-        return (
-          <div className="lib-group" key={c.id} id={`cat-${c.id}`}>
-            <div className="lib-ghead">
-              <h2 className="lib-h">{c.name}</h2>
-              <p className="muted">{c.blurb}</p>
-            </div>
-            {wide.length > 0 && (
-              <ul className="lib-grid">
-                {wide.map((v, i) => <Card key={v.item.slug} item={v.item} i={i} onOpen={item => setOpen({ item, vertical: false })} />)}
-              </ul>
-            )}
-            {tall.length > 0 && (
-              <ul className={`lib-grid reels-grid${wide.length ? ' after' : ''}`}>
-                {tall.map((v, i) => <Card key={v.item.slug} item={v.item} i={i} reel onOpen={item => setOpen({ item, vertical: true })} />)}
-              </ul>
-            )}
+      <div className="lib-group" key={f}>
+        {cat && (
+          <div className="lib-ghead">
+            <h2 className="lib-h">{cat.name}</h2>
+            <p className="muted">{cat.blurb}</p>
           </div>
-        );
-      })}
+        )}
+        {wide.length > 0 && (
+          <ul className="lib-grid">
+            {wide.map((v, i) => <Card key={v.item.slug} item={v.item} i={i} onOpen={item => setOpen({ item, vertical: false })} />)}
+          </ul>
+        )}
+        {tall.length > 0 && (
+          <ul className={`lib-grid reels-grid${wide.length ? ' after' : ''}`}>
+            {tall.map((v, i) => <Card key={v.item.slug} item={v.item} i={i} reel onOpen={item => setOpen({ item, vertical: true })} />)}
+          </ul>
+        )}
+      </div>
 
       <a className="more-card lib-more" href={links.drive} target="_blank" rel="noopener" data-cursor="Open">
         <span className="more-k">Even more on Google Drive</span>
