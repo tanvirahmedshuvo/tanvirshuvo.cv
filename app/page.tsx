@@ -10,7 +10,6 @@ import Toolkit from './components/Toolkit';
 import About from './components/About';
 import Contact from './components/Contact';
 import Process from './components/Process';
-import Reels from './components/Reels';
 import { links } from './data';
 
 /** Tells search engines who this site is about. */
@@ -25,7 +24,7 @@ const person = {
   worksFor: { '@type': 'Organization', name: 'SkyCommerce' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Daffodil International University' },
   address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
-  knowsAbout: ['Motion graphics', 'Video editing', 'Short-form video', 'Adobe After Effects', 'Adobe Premiere Pro'],
+  knowsAbout: ['Video ads', 'Motion graphics', 'Video editing', 'Short-form video', 'Adobe After Effects', 'Adobe Premiere Pro'],
   sameAs: [links.upwork, links.linkedin, links.github],
 };
 
@@ -40,7 +39,6 @@ export default function Home() {
         <Ribbons />
         <About />
         <Work />
-        <Reels />
         <Services />
         <Process />
         <Freelance />

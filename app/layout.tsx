@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://tanvirshuvo.cv'),
   title: 'Md Tanvir Ahmed Shuvo — Motion designer & video editor',
   description:
-    'Md Tanvir Ahmed Shuvo: motion designer and video editor in Dhaka, freelancing on Upwork since 2022. Motion graphics, product promos, short-form reels and social creatives.',
+    'Md Tanvir Ahmed Shuvo: motion designer and video editor in Dhaka, freelancing on Upwork since 2022. Video ads, motion graphics, product promos, short-form reels and social creatives.',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Md Tanvir Ahmed Shuvo — Motion designer & video editor',
-    description: 'Motion graphics, product promos, short-form reels and social creatives for international clients. 100% Job Success on Upwork.',
+    description: 'Video ads, motion graphics, product promos, short-form reels and social creatives for international clients. 100% Job Success on Upwork.',
     url: 'https://tanvirshuvo.cv/',
     siteName: 'Md Tanvir Ahmed Shuvo',
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Md Tanvir Ahmed Shuvo, motion designer and video editor' }],

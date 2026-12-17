@@ -80,7 +80,7 @@ export default function Hero() {
 
       <motion.div className="hero-me" style={{ x: meX, scale: meScale }}>
         <div className="scene">
-          <img className="in-up" src="/me-cut.webp" alt="Portrait of Md Tanvir Ahmed Shuvo" width={760} height={1128}
+          <img className="in-up" src="/me-cut.webp" alt="Portrait of Md Tanvir Ahmed Shuvo" width={1200} height={1795}
             fetchPriority="high" style={{ '--d': '0.15s' } as React.CSSProperties} />
           <Ring />
         </div>
@@ -89,7 +89,7 @@ export default function Hero() {
       <div className="hero-bottom">
         <div className="hero-left in-up" style={{ '--d': '0.45s' } as React.CSSProperties}>
           <span className="trusted"><i>✦</i>100% Job Success · 32+ projects · International clients</span>
-          <p className="tagline">Motion that makes people stop scrolling</p>
+          <p className="tagline">Ads &amp; motion that make people stop scrolling</p>
           <div className="hero-btns">
             <a className="btn-pill" href="#contact">Start a project<span className="arr">↗</span></a>
             <a className="btn-text" href="#work" data-cursor="Play">View my work<span>↘</span></a>

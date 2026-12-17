@@ -10,11 +10,12 @@ export const rotating = ['brands', 'products', 'stories', 'pixels'];
 
 export const services = [
   { n: '01', t: 'Motion graphics', d: 'Animated logos, kinetic typography, explainers and product highlights.', tag: 'After Effects' },
-  { n: '02', t: 'Promo video editing', d: 'Story-led cuts with pacing, colour, sound and captions that sell the product.', tag: 'Premiere Pro' },
-  { n: '03', t: 'Short-form reels', d: 'Vertical videos for Reels, TikTok and Shorts, built to stop the scroll.', tag: '9:16' },
-  { n: '04', t: 'Social creatives', d: 'Posts, thumbnails, banners and ad creatives that stay true to the brand.', tag: 'Photoshop · Illustrator' },
-  { n: '05', t: 'Brand storytelling', d: 'Campaign videos and visual systems, consistent across every platform.', tag: 'Campaigns' },
-  { n: '06', t: 'UI & graphic design', d: 'Interface and graphic design, from my time in a development team.', tag: 'Figma' },
+  { n: '02', t: 'Video ads', d: 'Ads for Facebook, Instagram, TikTok and YouTube with a hook in the first seconds, a clear offer and a strong call to action.', tag: 'Paid social' },
+  { n: '03', t: 'Promo video editing', d: 'Story-led cuts with pacing, colour, sound and captions that sell the product.', tag: 'Premiere Pro' },
+  { n: '04', t: 'Short-form reels', d: 'Vertical videos for Reels, TikTok and Shorts, built to stop the scroll.', tag: '9:16' },
+  { n: '05', t: 'Social creatives', d: 'Posts, thumbnails, banners and ad creatives that stay true to the brand.', tag: 'Photoshop · Illustrator' },
+  { n: '06', t: 'Brand storytelling', d: 'Campaign videos and visual systems, consistent across every platform.', tag: 'Campaigns' },
+  { n: '07', t: 'UI & graphic design', d: 'Interface and graphic design, from my time in a development team.', tag: 'Figma' },
 ];
 
 export type Job = { role: string; company: string; place: string; when: string; note: string; now?: boolean; freelance?: boolean };
@@ -55,11 +56,11 @@ export const tools: Tool[] = [
 
 export const marquee = ['Motion graphics', 'Video editing', 'Short-form reels', 'Product promos', 'Kinetic type', 'Social creatives', 'Brand stories'];
 
-export const stats = ['100% Job Success on Upwork', 'Motion graphics', '32+ Upwork jobs', 'International clients', 'Video editing', 'Freelancing since 2022', 'Short-form reels & ads', '3 studio & brand roles', 'After Effects · Premiere Pro'];
+export const stats = ['100% Job Success on Upwork', 'Motion graphics', '32+ Upwork jobs', 'International clients', 'Video editing', 'Freelancing since 2022', 'Video ads', 'Short-form reels', '3 studio & brand roles', 'After Effects · Premiere Pro'];
 
 export const upwork = {
   title: 'Video Editor & Motion Designer | Short-Form Content, Ads & Reels',
-  jss: '100%', jobs: '32+', hours: 58,
+  jss: '100%', jobs: '32+',
 };
 
 export const process = [
@@ -71,11 +72,12 @@ export const process = [
 
 export const serviceTags: Record<string, string[]> = {
   '01': ['Logo animation', 'Kinetic type', 'Explainers', 'UI animation'],
-  '02': ['Story & pacing', 'Colour', 'Sound design', 'Captions'],
-  '03': ['Reels', 'TikTok', 'Shorts', 'Video ads', 'Hooks'],
-  '04': ['Ad creatives', 'Thumbnails', 'Banners'],
-  '05': ['Campaigns', 'Brand systems', 'Product launches'],
-  '06': ['Figma', 'Interfaces', 'Graphics'],
+  '02': ['Facebook & Instagram ads', 'TikTok ads', 'YouTube ads', 'Product ads', 'Software ads', 'Hooks & CTAs'],
+  '03': ['Story & pacing', 'Colour', 'Sound design', 'Captions'],
+  '04': ['Reels', 'TikTok', 'Shorts', 'Hooks'],
+  '05': ['Ad creatives', 'Thumbnails', 'Banners'],
+  '06': ['Campaigns', 'Brand systems', 'Product launches'],
+  '07': ['Figma', 'Interfaces', 'Graphics'],
 };
 
 export type WorkItem = {

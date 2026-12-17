@@ -75,7 +75,7 @@ export default function Work() {
     <section className="work sec" id="work">
       <div className="head-row">
         <Reveal><Label>Some recent work</Label></Reveal>
-        <Reveal as="h2" delay={0.05}>Selected work that moves people</Reveal>
+        <Reveal as="h2" delay={0.05}>Featured projects, frame by frame</Reveal>
       </div>
 
       <div className="persp">

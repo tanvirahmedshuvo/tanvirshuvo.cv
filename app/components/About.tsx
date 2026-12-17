@@ -13,11 +13,25 @@ export default function About() {
         </div>
         <div>
           <Reveal as="p" className="about-big">
-            Hey, I’m Tanvir Ahmed Shuvo, a motion designer and video editor from Dhaka. I turn products, ideas and brands into videos people actually watch: kinetic type, animated UI, product promos and reels with a clear story and a strong hook.
+            Making ideas move, visuals speak, and stories stand out.
           </Reveal>
-          <Reveal as="p" className="about-small" delay={0.1}>
-            I studied Computer Science &amp; Engineering at Daffodil International University, so I bring a technical, problem-solving mindset to every timeline. Full-time at SkyCommerce, and freelancing on Upwork since 2022.
-          </Reveal>
+          <div className="about-copy">
+            <Reveal as="p" delay={0.05}>
+              Hey, I’m <strong>Tanvir Ahmed Shuvo</strong>, a Motion Designer, Video Editor, and Graphic Designer based in Dhaka, Bangladesh.
+            </Reveal>
+            <Reveal as="p" delay={0.08}>
+              I love turning ideas, products, and brands into compelling visual experiences. Whether it’s crafting engaging motion graphics, editing impactful videos, designing eye-catching visuals, animating user interfaces, or creating product promos and social media content, I focus on combining creativity, purpose, and storytelling to make every piece of content stand out.
+            </Reveal>
+            <Reveal as="p" delay={0.1}>
+              With a background in <strong>Computer Science &amp; Engineering from Daffodil International University</strong>, I bring a technical mindset, creative thinking, and a problem-solving approach to every project.
+            </Reveal>
+            <Reveal as="p" delay={0.12}>
+              Currently working full-time at <strong>SkyCommerce</strong> and freelancing on <strong>Upwork since 2022</strong>, I enjoy exploring new creative challenges, experimenting with visual styles, and helping brands communicate their ideas through effective design and storytelling.
+            </Reveal>
+            <Reveal as="p" className="about-quote" delay={0.14}>
+              For me, it’s not just about making things look good. It’s about creating visuals that capture attention, communicate ideas, and leave a lasting impression.
+            </Reveal>
+          </div>
           <Reveal className="hero-btns" delay={0.15}>
             <a className="btn-pill" href="#contact">Start a project<span className="arr">↗</span></a>
             <a className="btn-text" href="#work">View my work<span>↘</span></a>
