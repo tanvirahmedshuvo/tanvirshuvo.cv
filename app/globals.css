@@ -608,3 +608,18 @@ html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(v
 .rs-0 .rs-face::after { content: ''; position: absolute; right: 0; bottom: 0; width: 34%; height: 4px; background: var(--accent); }
 @media (max-width: 900px) { .rs-face { border-radius: 6px; } .rs-name { font-size: calc(var(--cw) * .16); } }
 .hero-left { position: relative; z-index: 3; }
+/* hero ring: glass skill tags */
+.rs-face, .rs-0 .rs-face, .rs-1 .rs-face, .rs-2 .rs-face {
+  color: #fff;
+  background: linear-gradient(140deg, #ffffff38 0%, #ffffff12 45%, #ffffff06 100%);
+  border: 1px solid #ffffff59;
+  box-shadow: inset 0 1px 0 #ffffff80, inset 0 -1px 0 #ffffff14, 0 14px 34px -14px #000c;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+}
+.rs-face::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, #ffffff2e 45%, transparent 60%); pointer-events: none; }
+.rs-2 .rs-face { background: linear-gradient(140deg, #ff3b2f80 0%, #ff3b2f33 50%, #ff3b2f1a 100%); border-color: #ff8a8066; }
+.rs-0 .rs-face::after { background: var(--accent); height: 3px; }
+.rs-name { text-shadow: 0 1px 10px #0006; }
+.rs-top b { color: #fff; }
+.rs-1 .rs-top b { color: var(--accent); }
