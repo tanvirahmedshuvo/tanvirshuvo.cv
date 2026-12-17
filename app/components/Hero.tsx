@@ -4,6 +4,12 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { links } from '../data';
 
 /** A band of work thumbnails orbiting the portrait. */
+/** Shooting stars: [top %, left %, angle, cycle seconds, delay seconds, tail length px]. */
+const stars: [number, number, number, number, number, number][] = [
+  [4, 78, -38, 7, 0.8, 170], [12, 96, -34, 9, 3.4, 130], [2, 52, -42, 11, 5.6, 200],
+  [20, 88, -30, 8, 7.2, 120], [8, 66, -36, 13, 9.5, 150], [30, 100, -40, 10, 1.9, 110],
+];
+
 /** Simple line icons (24x24, stroke only) for the ring tags. */
 const ic: Record<string, React.ReactNode> = {
   bulb: <><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" /></>,
@@ -94,6 +100,12 @@ export default function Hero() {
     <section className="hero" id="top" ref={ref} onPointerMove={onMove}>
       <motion.div className="hero-glow" aria-hidden="true" style={{ left: glowX, top: glowY }} />
       <div className="hero-glow2" aria-hidden="true" />
+      <div className="sky" aria-hidden="true">
+        {stars.map(([top, left, angle, dur, delay, len], i) => (
+          <span key={i} className={`shoot${i === 2 ? ' red' : ''}`}
+            style={{ top: `${top}%`, left: `${left}%`, '--a': `${angle}deg`, '--dur': `${dur}s`, '--delay': `${delay}s`, '--len': `${len}px` } as React.CSSProperties} />
+        ))}
+      </div>
 
       <motion.div className="hero-name" style={{ y: nameY, x: nameX }}>
         <span className="hi in-fade" style={{ '--d': '0.3s' } as React.CSSProperties}>Hi, I am</span>
