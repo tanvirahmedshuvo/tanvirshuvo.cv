@@ -83,6 +83,25 @@ function emailShell(title, bodyHtml) {
 </td></tr></table></body></html>`;
 }
 
+// The thank-you email: Resend if a key is saved, otherwise Cloudflare's send_email binding.
+async function sendReply(env, { to, subject, text, html }) {
+  if (env.RESEND_API_KEY) {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: `Md Tanvir Ahmed Shuvo <${SENDER}>`, to: [to], reply_to: OWNER, subject, text, html }),
+    });
+    if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`);
+    return;
+  }
+  await env.EMAIL.send({
+    from: { email: SENDER, name: 'Md Tanvir Ahmed Shuvo' },
+    to,
+    replyTo: { email: OWNER, name: 'Md Tanvir Ahmed Shuvo' },
+    subject, text, html,
+  });
+}
+
 async function contact(req, env) {
   if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
   const origin = req.headers.get('origin');
@@ -130,14 +149,14 @@ async function contact(req, env) {
     return json({ ok: false, error: 'Sorry, the message could not be sent. Please email me directly.' }, 502);
   }
 
-  // 2. Thank-you copy to the sender, from Tanvir's address. Needs an account that may send to any address.
+  // 2. Thank-you copy to the sender, from Tanvir's address.
+  // Sent through Resend when its key is saved as the Worker secret RESEND_API_KEY
+  // (Cloudflare's own sending reaches verified addresses only); otherwise through Cloudflare.
   let autoReply = true;
   try {
     const first = name.split(' ')[0];
-    await env.EMAIL.send({
-      from: { email: SENDER, name: 'Md Tanvir Ahmed Shuvo' },
+    await sendReply(env, {
       to: email,
-      replyTo: { email: OWNER, name: 'Md Tanvir Ahmed Shuvo' },
       subject: `Thank you, ${first}! I'll get back to you shortly`,
       text: `Hi ${first},\n\nThank you for reaching out! I've received your message and I'll get back to you shortly.\n\nHere's a copy of what you sent:\n\n${message}\n\nBest,\nMd Tanvir Ahmed Shuvo\nMotion Designer & Video Editor\nhttps://tanvirshuvo.cv`,
       html: emailShell(`Thank you, ${esc(first)}!`,
