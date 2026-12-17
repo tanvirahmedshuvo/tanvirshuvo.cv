@@ -51,7 +51,7 @@ async function notFound() {
 
 // ---- Contact form: POST /api/contact ----
 const OWNER = 'tanvir.ahmed96421@gmail.com';
-const SENDER = 'hello@tanvirshuvo.cv';
+const SENDER = 'service@tanvirshuvo.cv';
 const SITE = 'https://tanvirshuvo.cv';
 const KINDS = new Set(['Video ad', 'Motion graphics', 'SaaS / product promo', 'Video editing', 'Reels', 'Something else']);
 
