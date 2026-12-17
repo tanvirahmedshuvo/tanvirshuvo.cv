@@ -1,0 +1,61 @@
+// Cloudflare Worker for tanvirshuvo.cv.
+// Serves the site straight from this GitHub repository's main branch,
+// so every push to main goes live within a few minutes.
+const SRC = 'https://raw.githubusercontent.com/tanvirahmedshuvo/tanvirshuvo.cv/main';
+const TYPES = {
+  html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8',
+  json: 'application/json', txt: 'text/plain; charset=utf-8', xml: 'application/xml',
+  webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif',
+  svg: 'image/svg+xml', ico: 'image/x-icon', avif: 'image/avif',
+  mp4: 'video/mp4', webm: 'video/webm', pdf: 'application/pdf',
+  woff2: 'font/woff2', woff: 'font/woff',
+};
+const HIDDEN = new Set(['/worker.js', '/CNAME', '/README.md']);
+
+function notFound() {
+  return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+}
+
+export default {
+  async fetch(req) {
+    const url = new URL(req.url);
+    if (url.hostname.startsWith('www.')) {
+      url.hostname = url.hostname.slice(4);
+      return Response.redirect(url.toString(), 301);
+    }
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
+    }
+
+    let path = decodeURIComponent(url.pathname);
+    if (path.endsWith('/')) path += 'index.html';
+    else if (!path.split('/').pop().includes('.')) path += '/index.html';
+    if (path.includes('..') || /\/\./.test(path) || HIDDEN.has(path)) return notFound();
+
+    const ext = path.split('.').pop().toLowerCase();
+    const type = TYPES[ext];
+    if (!type) return notFound();
+
+    const range = req.headers.get('range');
+    const upstream = await fetch(SRC + path.split('/').map(encodeURIComponent).join('/'), {
+      headers: range ? { range } : {},
+      cf: range ? undefined : { cacheEverything: true, cacheTtl: 300 },
+    });
+    if (upstream.status === 404) return notFound();
+    if (!upstream.ok && upstream.status !== 206) {
+      return new Response('Upstream error', { status: 502 });
+    }
+
+    const headers = new Headers({
+      'content-type': type,
+      'cache-control': ext === 'html' ? 'public, max-age=60' : 'public, max-age=3600',
+      'x-content-type-options': 'nosniff',
+      'accept-ranges': 'bytes',
+    });
+    for (const h of ['content-length', 'content-range', 'etag', 'last-modified']) {
+      const v = upstream.headers.get(h);
+      if (v) headers.set(h, v);
+    }
+    return new Response(req.method === 'HEAD' ? null : upstream.body, { status: upstream.status, headers });
+  },
+};
