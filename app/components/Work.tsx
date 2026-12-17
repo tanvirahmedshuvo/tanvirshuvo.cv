@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import Reveal from './Reveal';
 import Label from './Label';
-import { links, works, type WorkItem } from '../data';
+import { links, reels, works, type WorkItem } from '../data';
 
 /** Full video with sound, in a dialog. */
 export function Player({ item, onClose, vertical }: { item: WorkItem; onClose: () => void; vertical?: boolean }) {
@@ -101,6 +101,11 @@ export default function Work() {
       </ul>
 
       <Reveal className="more-wrap">
+        <a className="all-btn" href="/videos/" data-cursor="Watch">
+          <span className="all-k">See all videos</span>
+          <span className="all-t">{works.length + reels.length} projects · promos, ads, explainers &amp; reels</span>
+          <span className="arr big">→</span>
+        </a>
         <a className="more-card" href={links.drive} target="_blank" rel="noopener" data-cursor="Open">
           <span className="more-k">More work</span>
           <span className="more-t">Promos, reels and motion graphics in full quality on Google Drive</span>

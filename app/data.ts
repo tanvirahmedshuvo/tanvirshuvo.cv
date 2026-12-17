@@ -23,7 +23,7 @@ export const jobs: Job[] = [
   { role: 'Motion Designer & Video Editor', company: 'SkyCommerce', place: 'Uttara, Dhaka', when: 'Oct 2026 – Present', now: true,
     note: 'Motion graphics, promotional videos and short-form reels for the company’s e-commerce brands.' },
   { role: 'Freelance Motion Designer & Video Editor', company: 'Upwork', place: 'Remote', when: '2022 – Present', now: true, freelance: true,
-    note: 'Motion graphics and video editing for clients around the world, alongside my full-time roles.' },
+    note: 'Motion graphics and video editing for international clients around the world, alongside my full-time roles.' },
   { role: 'Video Editor & Graphic Designer', company: 'Maximus Education and Migration', place: 'Banani, Dhaka', when: 'Jul 2026 – Sep 2026',
     note: 'Video content, motion graphics, social creatives, thumbnails, banners and marketing assets in line with the brand.' },
   { role: 'Motion Designer & Video Editor', company: 'Debuggers Studio', place: 'Dhaka', when: 'Jan 2026 – Jul 2026',
@@ -48,11 +48,11 @@ export const tools = [
 
 export const marquee = ['Motion graphics', 'Video editing', 'Short-form reels', 'Product promos', 'Kinetic type', 'Social creatives', 'Brand stories'];
 
-export const stats = ['100% Job Success on Upwork', 'Motion graphics', '32 Upwork jobs', 'Video editing', 'Freelancing since 2022', 'Short-form reels & ads', '3 studio & brand roles', 'After Effects · Premiere Pro'];
+export const stats = ['100% Job Success on Upwork', 'Motion graphics', '32+ Upwork jobs', 'International clients', 'Video editing', 'Freelancing since 2022', 'Short-form reels & ads', '3 studio & brand roles', 'After Effects · Premiere Pro'];
 
 export const upwork = {
   title: 'Video Editor & Motion Designer | Short-Form Content, Ads & Reels',
-  jss: '100%', jobs: 32, hours: 58, earnings: '$5.5K+',
+  jss: '100%', jobs: '32+', hours: 58,
 };
 
 export const process = [

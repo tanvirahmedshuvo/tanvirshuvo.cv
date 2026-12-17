@@ -21,7 +21,7 @@ export default function About() {
         </div>
       </div>
       <div className="facts">
-        {[['100%', 'Job Success on Upwork'], ['32', 'Upwork jobs since 2022'], ['3', 'Studio & brand roles'], ['BSc', 'Computer Science & Engineering']].map(([a, b], i) => (
+        {[['100%', 'Job Success on Upwork'], ['32+', 'Projects for international clients'], ['3', 'Studio & brand roles'], ['BSc', 'Computer Science & Engineering']].map(([a, b], i) => (
           <Reveal key={b} className="fact" delay={i * 0.06}><strong>{a}</strong><span>{b}</span></Reveal>
         ))}
       </div>

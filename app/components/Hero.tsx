@@ -1,7 +1,22 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { links } from '../data';
+import { links, reels, works } from '../data';
+
+/** A band of work thumbnails orbiting the portrait. */
+function Ring() {
+  const thumbs = [...works.map(w => w.poster), ...reels.map(r => r.poster)];
+  const cards = Array.from({ length: 14 }, (_, i) => thumbs[i % thumbs.length]);
+  return (
+    <div className="ring" aria-hidden="true">
+      {cards.map((src, i) => (
+        <span key={i} className="ring-card" style={{ '--i': i } as React.CSSProperties}>
+          <img src={src} alt="" />
+        </span>
+      ))}
+    </div>
+  );
+}
 
 function Timecode() {
   const [tc, setTc] = useState('00:00:00:00');
@@ -64,13 +79,16 @@ export default function Hero() {
       </motion.div>
 
       <motion.div className="hero-me" style={{ x: meX, scale: meScale }}>
-        <motion.img src="/me-cut.webp" alt="Portrait of Md Tanvir Ahmed Shuvo" width={760} height={1128}
-          initial={reduce ? false : { opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, delay: 0.35, ease }} />
+        <div className="scene">
+          <motion.img src="/me-cut.webp" alt="Portrait of Md Tanvir Ahmed Shuvo" width={760} height={1128}
+            initial={reduce ? false : { opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, delay: 0.35, ease }} />
+          <Ring />
+        </div>
       </motion.div>
 
       <div className="hero-bottom">
         <motion.div className="hero-left" initial={reduce ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.9, ease }}>
-          <span className="trusted"><i>✦</i>100% Job Success on Upwork · 32 jobs</span>
+          <span className="trusted"><i>✦</i>100% Job Success · 32+ projects · International clients</span>
           <p className="tagline">Motion that makes people stop scrolling</p>
           <div className="hero-btns">
             <a className="btn-pill" href="#contact">Start a project<span className="arr">↗</span></a>

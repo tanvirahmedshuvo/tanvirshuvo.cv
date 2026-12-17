@@ -26,6 +26,7 @@ export default function Reels() {
       <ul className="reel-row" ref={row}>
         {reels.map((r, i) => <Card key={r.slug} item={r} i={i} onOpen={setOpen} reel />)}
       </ul>
+      <div className="reels-all"><a className="btn-pill" href="/videos/" data-cursor="Watch">See all videos<span className="arr">→</span></a></div>
       <AnimatePresence>{open && <Player key={open.slug} item={open} vertical onClose={() => setOpen(null)} />}</AnimatePresence>
     </section>
   );
