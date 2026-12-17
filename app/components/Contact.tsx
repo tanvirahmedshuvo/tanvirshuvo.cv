@@ -15,7 +15,7 @@ export default function Contact() {
   return (
     <section className="contact" id="contact">
       <div className="ct-glow" aria-hidden="true" />
-      <Reveal className="ct-avatar"><img src="/me-cut.webp" alt="" width={1200} height={1795} /></Reveal>
+      <Reveal className="ct-avatar"><img src="/me-blazer.webp" alt="" width={1600} height={1629} /></Reveal>
       <Reveal as="h2" delay={0.05}>Have any project in mind?</Reveal>
       <Reveal className="ct-btns" delay={0.1}>
         <a className="btn-pill" href={`mailto:${links.email}`} data-cursor="Write">Send a message<span className="arr">↗</span></a>
