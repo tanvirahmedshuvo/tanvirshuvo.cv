@@ -635,13 +635,6 @@ html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(v
 .rs-ic { width: calc(var(--cw) * .17); height: calc(var(--cw) * .17); color: #fff; opacity: .9; filter: drop-shadow(0 1px 6px #0008); }
 .rs-name { font-size: calc(var(--cw) * .125); }
 @media (max-width: 900px) { .rs-name { font-size: calc(var(--cw) * .14); } .rs-ic { width: calc(var(--cw) * .16); height: calc(var(--cw) * .16); } }
-/* faster countdown intro: about 1.4s in total */
-.loader { animation: ld-out .5s .9s cubic-bezier(.76, 0, .24, 1) forwards; }
-.leader .sweep { animation: sweep .3s linear 3; }
-.leader b i { animation-duration: .3s; }
-.leader b i:nth-child(2) { animation-delay: .3s; }
-.leader b i:nth-child(3) { animation-delay: .6s; animation-duration: .8s; }
-html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(var(--d, 0s) * .7 + 1s); }
 /* readability: small badges and labels */
 .lib-n, i.now { background: #d6281d; color: #fff; font-size: 12px; font-weight: 600; }
 .tc { font-size: 12px; }
@@ -727,3 +720,7 @@ html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(v
 .cf-tick { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #0a0a0b; font-size: 26px; font-weight: 700; animation: pop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
 @keyframes pop { from { transform: scale(.3); opacity: 0; } }
 @media (max-width: 600px) { .cf-row { grid-template-columns: 1fr; } .cf-foot { flex-direction: column-reverse; align-items: stretch; } .cf-foot .btn-pill { justify-content: center; } .cf-note { text-align: center; } }
+/* featured ProofWP reel: black and white at rest, full colour on hover or keyboard focus */
+.reel > img { transition: filter .6s var(--ease), transform 1.2s var(--ease); }
+.reel:hover > img, .reel:focus-within > img { filter: none; transform: scale(1.03); }
+@media (hover: none) { .reel > img { filter: none; } }
