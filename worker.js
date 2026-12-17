@@ -49,13 +49,118 @@ async function notFound() {
   return new Response(body, { status: 404, headers: { 'content-type': type, 'cache-control': 'public, max-age=300', ...SECURITY } });
 }
 
+// ---- Contact form: POST /api/contact ----
+const OWNER = 'tanvir.ahmed96421@gmail.com';
+const SENDER = 'hello@tanvirshuvo.cv';
+const SITE = 'https://tanvirshuvo.cv';
+const KINDS = new Set(['Video ad', 'Motion graphics', 'SaaS / product promo', 'Video editing', 'Reels', 'Something else']);
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SECURITY } });
+}
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clean = (v, max) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n').trim().slice(0, max) : '');
+
+// At most 5 messages per visitor per hour, counted in the edge cache.
+async function overLimit(ip) {
+  const key = new Request(`${SITE}/__ratelimit/contact/${encodeURIComponent(ip)}`);
+  const cache = caches.default;
+  const hit = await cache.match(key);
+  const n = hit ? Number(await hit.text()) || 0 : 0;
+  if (n >= 5) return true;
+  await cache.put(key, new Response(String(n + 1), { headers: { 'cache-control': 'max-age=3600' } }));
+  return false;
+}
+
+function emailShell(title, bodyHtml) {
+  return `<!doctype html><html><body style="margin:0;background:#0a0a0c;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#e8e8ec">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center">
+<table role="presentation" width="100%" style="max-width:560px;background:#141417;border:1px solid #2a2a30;border-radius:16px" cellspacing="0" cellpadding="0">
+<tr><td style="padding:28px 28px 8px"><div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#ff3b2f">tanvirshuvo.cv</div>
+<h1 style="margin:10px 0 0;font-size:24px;line-height:1.25;color:#fff">${title}</h1></td></tr>
+<tr><td style="padding:12px 28px 28px;font-size:15px;line-height:1.6;color:#d6d6db">${bodyHtml}</td></tr>
+</table><p style="font-size:12px;color:#7a7a82;margin:16px 0 0">Md Tanvir Ahmed Shuvo · Motion Designer &amp; Video Editor · Dhaka, Bangladesh</p>
+</td></tr></table></body></html>`;
+}
+
+async function contact(req, env) {
+  if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
+  const origin = req.headers.get('origin');
+  if (origin && origin !== SITE) return json({ ok: false, error: 'Not allowed' }, 403);
+  if (!(req.headers.get('content-type') || '').includes('application/json')) return json({ ok: false, error: 'Bad request' }, 415);
+  const raw = await req.text();
+  if (raw.length > 12000) return json({ ok: false, error: 'Message is too long.' }, 413);
+  let d;
+  try { d = JSON.parse(raw); } catch { return json({ ok: false, error: 'Bad request' }, 400); }
+
+  // Bots: a hidden field people never fill, and forms sent faster than a person can type.
+  if (d.website || Number(d.elapsed) < 2500) return json({ ok: true });
+
+  const name = clean(d.name, 80).replace(/\n/g, ' ');
+  const email = clean(d.email, 120);
+  const message = clean(d.message, 4000);
+  const kind = Array.isArray(d.kind) ? d.kind.filter(k => KINDS.has(k)).slice(0, 6) : [];
+  if (!name) return json({ ok: false, error: 'Please add your name.' }, 400);
+  if (!/^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i.test(email)) return json({ ok: false, error: 'Please check your email address.' }, 400);
+  if (message.length < 10) return json({ ok: false, error: 'Please tell me a little more about the project.' }, 400);
+
+  const ip = req.headers.get('cf-connecting-ip') || 'unknown';
+  if (await overLimit(ip)) return json({ ok: false, error: 'Too many messages. Please try again in an hour, or email me directly.' }, 429);
+
+  const country = req.cf?.country || '';
+  const kindText = kind.length ? kind.join(', ') : 'Not specified';
+  const msgHtml = esc(message).replace(/\n/g, '<br>');
+
+  // 1. To Tanvir. Reply goes straight to the sender.
+  try {
+    await env.EMAIL.send({
+      from: { email: SENDER, name: 'Portfolio contact form' },
+      to: OWNER,
+      replyTo: { email, name },
+      subject: `New project inquiry from ${name}`,
+      text: `New message from your portfolio\n\nName: ${name}\nEmail: ${email}\nNeeds: ${kindText}\nCountry: ${country}\n\n${message}\n\nReply to this email to answer ${name} directly.`,
+      html: emailShell(`New project inquiry from ${esc(name)}`,
+        `<p style="margin:0 0 14px"><b style="color:#fff">Email:</b> <a style="color:#fff" href="mailto:${esc(email)}">${esc(email)}</a><br>
+<b style="color:#fff">Needs:</b> ${esc(kindText)}<br><b style="color:#fff">Country:</b> ${esc(country)}</p>
+<div style="background:#0d0d10;border:1px solid #2a2a30;border-radius:12px;padding:16px;color:#e8e8ec">${msgHtml}</div>
+<p style="margin:16px 0 0;color:#9a9aa2">Press Reply to answer ${esc(name)} directly.</p>`),
+    });
+  } catch (e) {
+    console.error('owner email failed', e && e.message);
+    return json({ ok: false, error: 'Sorry, the message could not be sent. Please email me directly.' }, 502);
+  }
+
+  // 2. Thank-you copy to the sender, from Tanvir's address. Needs an account that may send to any address.
+  let autoReply = true;
+  try {
+    const first = name.split(' ')[0];
+    await env.EMAIL.send({
+      from: { email: SENDER, name: 'Md Tanvir Ahmed Shuvo' },
+      to: email,
+      replyTo: { email: OWNER, name: 'Md Tanvir Ahmed Shuvo' },
+      subject: `Thank you, ${first}! I'll get back to you shortly`,
+      text: `Hi ${first},\n\nThank you for reaching out! I've received your message and I'll get back to you shortly.\n\nHere's a copy of what you sent:\n\n${message}\n\nBest,\nMd Tanvir Ahmed Shuvo\nMotion Designer & Video Editor\nhttps://tanvirshuvo.cv`,
+      html: emailShell(`Thank you, ${esc(first)}!`,
+        `<p style="margin:0 0 14px">Thank you for reaching out! I've received your message and <b style="color:#fff">I'll get back to you shortly</b>. Meanwhile, you can watch my latest work at <a style="color:#fff" href="${SITE}/videos/">tanvirshuvo.cv/videos</a>.</p>
+<p style="margin:0 0 8px;color:#9a9aa2">Your message:</p>
+<div style="background:#0d0d10;border:1px solid #2a2a30;border-radius:12px;padding:16px;color:#e8e8ec">${msgHtml}</div>
+<p style="margin:18px 0 0">Best,<br><b style="color:#fff">Md Tanvir Ahmed Shuvo</b><br>Motion Designer &amp; Video Editor</p>`),
+    });
+  } catch (e) {
+    autoReply = false;
+    console.error('auto-reply failed', e && e.message);
+  }
+  return json({ ok: true, autoReply });
+}
+
 export default {
-  async fetch(req) {
+  async fetch(req, env) {
     const url = new URL(req.url);
     if (url.hostname.startsWith('www.')) {
       url.hostname = url.hostname.slice(4);
       return Response.redirect(url.toString(), 301);
     }
+    if (url.pathname === '/api/contact') return contact(req, env);
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD', ...SECURITY } });
     }

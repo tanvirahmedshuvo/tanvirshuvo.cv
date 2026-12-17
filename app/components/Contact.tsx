@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import Reveal from './Reveal';
+import ContactForm from './ContactForm';
 import { links } from '../data';
 
 export default function Contact() {
@@ -17,8 +18,8 @@ export default function Contact() {
       <div className="ct-glow" aria-hidden="true" />
       <Reveal className="ct-avatar"><img src="/me-blazer.webp" alt="" width={1600} height={1629} /></Reveal>
       <Reveal as="h2" delay={0.05}>Have any project in mind?</Reveal>
+      <Reveal className="ct-form" delay={0.08}><ContactForm /></Reveal>
       <Reveal className="ct-btns" delay={0.1}>
-        <a className="btn-pill" href={`mailto:${links.email}`} data-cursor="Write">Send a message<span className="arr">↗</span></a>
         <a className="btn-pill white" href={links.upwork} target="_blank" rel="noopener" data-cursor="Hire">Hire me on Upwork<span className="arr">↗</span></a>
       </Reveal>
       <Reveal className="ct-mail" delay={0.15}>
