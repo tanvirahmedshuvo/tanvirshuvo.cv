@@ -757,3 +757,19 @@ html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(v
 .ps-frame { z-index: 0; }
 .ps-frame::after { height: 24%; background: linear-gradient(transparent, #0000004d); }
 .ps-count { background: #0a0a0bb3; color: #fff; }
+/* "See all videos" and "More work": same dark glass box, same hover */
+.more-card { background: var(--glass); color: #fff; border: 1px solid var(--line); }
+.more-card .more-t { color: var(--mute); }
+.more-card .arr { background: var(--accent); color: #fff; }
+.all-btn, .more-card { transition: background .45s var(--ease), color .45s var(--ease), border-color .45s, transform .55s var(--ease), box-shadow .55s var(--ease); }
+.all-t, .more-t { transition: color .45s var(--ease); }
+.all-btn:hover, .all-btn:focus-visible, .more-card:hover, .more-card:focus-visible { background: #fff; color: #0a0a0b; border-color: #fff; transform: translateY(-6px); box-shadow: 0 30px 60px -30px #ffffff55; }
+.all-btn:hover .all-t, .all-btn:focus-visible .all-t, .more-card:hover .more-t, .more-card:focus-visible .more-t { color: #3a3a3f; }
+.all-btn:hover .arr, .all-btn:focus-visible .arr { transform: translateX(6px); }
+.more-card:hover .arr, .more-card:focus-visible .arr { transform: translate(4px, -4px); }
+@media (prefers-reduced-motion: reduce) { .all-btn:hover, .more-card:hover { transform: none; } }
+/* project details: limited length, counter, and a box that can't grow forever */
+.cf-lab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.cf-count { font: 400 12px/1 var(--f-mono, monospace); font-style: normal; color: #85858d; }
+.cf-count.near { color: #ff6a5c; }
+.cf textarea { min-height: 130px; max-height: 320px; overflow-y: auto; }

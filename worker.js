@@ -141,7 +141,7 @@ function thankYouHtml({ first, msgHtml, kinds }) {
       <td align="right" style="${M};font-size:11px;color:#ff3b2f">&#9679; REC</td></tr></table>
   </td></tr>
   ${kinds.length ? `<tr><td style="padding:12px 20px 0">${kinds.map(chip).join('')}</td></tr>` : ''}
-  <tr><td style="padding:12px 20px 20px;${F};font-size:15px;line-height:1.6;color:#e8e8ec;border-left:3px solid #ff3b2f">${msgHtml}</td></tr>
+  <tr><td style="padding:12px 20px 20px;${F};font-size:15px;line-height:1.6;color:#e8e8ec;border-left:3px solid #ff3b2f;word-break:break-word;overflow-wrap:anywhere">${msgHtml}</td></tr>
   </table>
 </td></tr>
 
@@ -212,7 +212,7 @@ async function contact(req, env) {
 
   const name = clean(d.name, 80).replace(/\n/g, ' ');
   const email = clean(d.email, 120);
-  const message = clean(d.message, 4000);
+  const message = clean(d.message, 1500);
   const kind = Array.isArray(d.kind) ? d.kind.filter(k => KINDS.has(k)).slice(0, 6) : [];
   if (!name) return json({ ok: false, error: 'Please add your name.' }, 400);
   if (!/^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i.test(email)) return json({ ok: false, error: 'Please check your email address.' }, 400);
@@ -236,7 +236,7 @@ async function contact(req, env) {
       html: emailShell(`New project inquiry from ${esc(name)}`,
         `<p style="margin:0 0 14px"><b style="color:#fff">Email:</b> <a style="color:#fff" href="mailto:${esc(email)}">${esc(email)}</a><br>
 <b style="color:#fff">Needs:</b> ${esc(kindText)}<br><b style="color:#fff">Country:</b> ${esc(country)}</p>
-<div style="background:#0d0d10;border:1px solid #2a2a30;border-radius:12px;padding:16px;color:#e8e8ec">${msgHtml}</div>
+<div style="background:#0d0d10;border:1px solid #2a2a30;border-radius:12px;padding:16px;color:#e8e8ec;word-break:break-word;overflow-wrap:anywhere">${msgHtml}</div>
 <p style="margin:16px 0 0;color:#9a9aa2">Press Reply to answer ${esc(name)} directly.</p>`),
     });
   } catch (e) {

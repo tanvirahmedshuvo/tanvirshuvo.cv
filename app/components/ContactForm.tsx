@@ -3,12 +3,14 @@ import { useRef, useState } from 'react';
 
 const kinds = ['Video ad', 'Motion graphics', 'SaaS / product promo', 'Video editing', 'Reels', 'Something else'];
 type State = 'idle' | 'sending' | 'sent' | 'error';
+const MAX = 1500; // characters in the project details
 
 /** Small project brief form. Posts to the site's own /api/contact, which emails Tanvir and the sender. */
 export default function ContactForm() {
   const [state, setState] = useState<State>('idle');
   const [err, setErr] = useState('');
   const [kind, setKind] = useState<string[]>([]);
+  const [len, setLen] = useState(0);
   const started = useRef(Date.now());
 
   const toggle = (k: string) => setKind(v => (v.includes(k) ? v.filter(x => x !== k) : [...v, k]));
@@ -41,7 +43,7 @@ export default function ContactForm() {
         <span className="cf-tick" aria-hidden="true">✓</span>
         <h3>Thank you!</h3>
         <p>Your message has been sent. I&rsquo;ll get back to you shortly.</p>
-        <button className="btn-text" onClick={() => { setState('idle'); setKind([]); started.current = Date.now(); }}>Send another<span>↺</span></button>
+        <button className="btn-text" onClick={() => { setState('idle'); setKind([]); setLen(0); started.current = Date.now(); }}>Send another<span>↺</span></button>
       </div>
     );
   }
@@ -67,8 +69,9 @@ export default function ContactForm() {
           <button type="button" key={k} className={kind.includes(k) ? 'on' : ''} aria-pressed={kind.includes(k)} onClick={() => toggle(k)}>{k}</button>
         ))}
       </fieldset>
-      <label className="cf-field"><span>Project details</span>
-        <textarea name="message" required minLength={10} maxLength={4000} rows={5} placeholder="Tell me about the video, length, deadline and budget…" />
+      <label className="cf-field"><span className="cf-lab">Project details<em className={`cf-count${len > MAX * 0.9 ? ' near' : ''}`} aria-live="polite">{len} / {MAX}</em></span>
+        <textarea name="message" required minLength={10} maxLength={MAX} rows={5} onChange={e => setLen(e.currentTarget.value.length)}
+          placeholder="Tell me about the video, length, deadline and budget…" />
       </label>
       <label className="cf-hp" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       <div className="cf-foot">
