@@ -19,7 +19,7 @@ export default function Nav() {
   return (
     <>
       <header className={`nav${scrolled ? ' solid' : ''}`}>
-        <a href="#top" className="logo" aria-label="Tanvir Shuvo, back to top">TANVIRSHUVO</a>
+        <a href="#top" className="logo" aria-label="Md Tanvir Ahmed Shuvo, back to top">MD TANVIR AHMED SHUVO</a>
         <nav aria-label="Main" className="pills">
           {items.map(([t, h]) => (
             <a key={h} href={h} className={active === h ? 'on' : ''} aria-current={active === h ? 'true' : undefined}>

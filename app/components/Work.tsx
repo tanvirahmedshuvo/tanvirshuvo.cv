@@ -1,20 +1,75 @@
 'use client';
-import { useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import Reveal from './Reveal';
 import Label from './Label';
-import { links } from '../data';
+import { links, works, type WorkItem } from '../data';
+
+/** Full video with sound, in a dialog. */
+function Player({ item, onClose }: { item: WorkItem; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const cb = useRef(onClose);
+  cb.current = onClose;
+  useEffect(() => {
+    const d = ref.current; if (!d) return;
+    if (!d.open) d.showModal();
+    const close = () => cb.current();
+    d.addEventListener('close', close);
+    return () => d.removeEventListener('close', close);
+  }, []);
+  return (
+    <motion.dialog ref={ref} className="player" aria-label={`${item.title} video`}
+      onClick={e => { if (e.target === e.currentTarget) ref.current?.close(); }}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <motion.div className="player-in" initial={{ scale: 0.92, y: 30 }} animate={{ scale: 1, y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }}>
+        <div className="player-bar">
+          <span><b>{item.title}</b> · {item.client}</span>
+          <button onClick={() => ref.current?.close()} aria-label="Close video">✕</button>
+        </div>
+        <video src={item.src} poster={item.poster} controls autoPlay playsInline />
+      </motion.div>
+    </motion.dialog>
+  );
+}
+
+/** Grid card: plays a muted preview while hovered, opens the player on click. */
+function Card({ item, i, onOpen }: { item: WorkItem; i: number; onOpen: (w: WorkItem) => void }) {
+  const v = useRef<HTMLVideoElement>(null);
+  const [hot, setHot] = useState(false);
+  const enter = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = v.current; if (!el) return;
+    if (!el.src) { el.src = item.src; el.currentTime = item.preview ?? 0; }
+    setHot(true); el.play().catch(() => {});
+  };
+  const leave = () => { setHot(false); v.current?.pause(); };
+  return (
+    <Reveal as="li" className={`card${i % 2 ? ' off' : ''}`} delay={(i % 2) * 0.1}>
+      <button className="card-media" onClick={() => onOpen(item)} onPointerEnter={enter} onPointerLeave={leave}
+        data-cursor="Play" aria-label={`Play ${item.title}, ${item.length}`}>
+        <img src={item.poster} alt="" loading="lazy" width={1280} height={720} />
+        <video ref={v} muted playsInline loop preload="none" className={hot ? 'on' : ''} aria-hidden="true" />
+        <span className="card-len mono">{item.length}{item.lang && ` · ${item.lang}`}</span>
+        <span className="card-play" aria-hidden="true"><span className="tri" /></span>
+      </button>
+      <div className="card-txt">
+        <h3>{item.title}</h3>
+        <span className="card-client">{item.client}</span>
+        <p>{item.blurb}</p>
+        <div className="tags">{item.tags.map(t => <span key={t}>{t}</span>)}</div>
+      </div>
+    </Reveal>
+  );
+}
 
 export default function Work() {
   const box = useRef<HTMLDivElement>(null);
-  const vid = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const [open, setOpen] = useState<WorkItem | null>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: box, offset: ['start end', 'center center'] });
   const scale = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0.8, 1]);
   const rotateX = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 18, 0]);
-
-  const play = () => { const v = vid.current; if (!v) return; v.controls = true; setPlaying(true); v.play().catch(() => {}); };
+  const [featured, ...rest] = works;
 
   return (
     <section className="work sec" id="work">
@@ -25,30 +80,35 @@ export default function Work() {
 
       <div className="persp">
         <motion.div ref={box} className="reel" style={{ scale, rotateX }}>
-          <video ref={vid} preload="metadata" playsInline poster="/work/proofwp.webp" src="/work/proofwp.mp4" />
-          {!playing && (
-            <button className="reel-play" onClick={play} data-cursor="Play" aria-label="Play the ProofWP product video">
-              <span className="reel-btn"><span className="tri" /></span>
-              <span className="reel-title" aria-hidden="true">ProofWP</span>
-            </button>
-          )}
+          <img src={featured.poster} alt="" width={1280} height={720} />
+          <button className="reel-play" onClick={() => setOpen(featured)} data-cursor="Play" aria-label={`Play ${featured.title}, ${featured.length}`}>
+            <span className="reel-btn"><span className="tri" /></span>
+            <span className="reel-title" aria-hidden="true">{featured.title}</span>
+          </button>
         </motion.div>
       </div>
 
       <div className="work-meta">
         <Reveal>
-          <h3>ProofWP — photo &amp; video reviews for WooCommerce</h3>
-          <p>A launch video for a WooCommerce plugin that collects photo and video reviews. Kinetic type, animated UI mock-ups, review-card walls and a growth chart explain the product in under a minute.</p>
-          <div className="tags"><span>Motion graphics</span><span>UI animation</span><span>SaaS promo</span><span>0:55 · 16:9</span></div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <a className="more-card" href={links.drive} target="_blank" rel="noopener" data-cursor="Open">
-            <span className="more-k">More work</span>
-            <span className="more-t">Promos, reels and motion graphics in full quality on Google Drive</span>
-            <span className="arr big">↗</span>
-          </a>
+          <h3>{featured.title} — {featured.client}</h3>
+          <p>{featured.blurb}</p>
+          <div className="tags">{featured.tags.map(t => <span key={t}>{t}</span>)}<span>{featured.length} · 16:9</span></div>
         </Reveal>
       </div>
+
+      <ul className="cards">
+        {rest.map((w, i) => <Card key={w.slug} item={w} i={i} onOpen={setOpen} />)}
+      </ul>
+
+      <Reveal className="more-wrap">
+        <a className="more-card" href={links.drive} target="_blank" rel="noopener" data-cursor="Open">
+          <span className="more-k">More work</span>
+          <span className="more-t">Promos, reels and motion graphics in full quality on Google Drive</span>
+          <span className="arr big">↗</span>
+        </a>
+      </Reveal>
+
+      <AnimatePresence>{open && <Player key={open.slug} item={open} onClose={() => setOpen(null)} />}</AnimatePresence>
     </section>
   );
 }

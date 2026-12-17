@@ -69,3 +69,27 @@ export const serviceTags: Record<string, string[]> = {
   '05': ['Campaigns', 'Brand systems', 'Product launches'],
   '06': ['Figma', 'Interfaces', 'Graphics'],
 };
+
+export type WorkItem = {
+  slug: string; title: string; client: string; blurb: string; tags: string[];
+  length: string; lang?: string; poster: string; src: string; preview?: number;
+};
+
+/** Featured first; the rest appear in the grid. */
+export const works: WorkItem[] = [
+  { slug: 'proofwp', title: 'ProofWP', client: 'WooCommerce plugin launch',
+    blurb: 'A launch video for a plugin that collects photo and video reviews: kinetic type, animated UI mock-ups and review-card walls.',
+    tags: ['Motion graphics', 'UI animation', 'SaaS promo'], length: '0:55', poster: '/work/proofwp.webp', src: '/work/proofwp.mp4', preview: 4 },
+  { slug: 'reelwp', title: 'ReelWP', client: 'Shoppable video for WooCommerce',
+    blurb: '“Today’s customers don’t read websites. They experience them.” A product video showing shoppable reels, carousels, grids and marquees on a store.',
+    tags: ['Product promo', 'UI animation', 'Kinetic type'], length: '1:11', poster: '/work/reelwp.webp', src: '/work/reelwp.mp4', preview: 2 },
+  { slug: 'dspos', title: 'DS POS', client: 'Business management software ad',
+    blurb: 'A Bangla marketing ad for a POS system: stock, billing, reports and customer records, explained with animated UI and icons.',
+    tags: ['Explainer', 'Bangla motion type', 'Software ad'], length: '1:07', lang: 'বাংলা', poster: '/work/dspos.webp', src: '/work/dspos.mp4', preview: 24 },
+  { slug: 'expo', title: 'Global Education Expo 2026', client: 'Maximus Education and Migration',
+    blurb: 'An event intro with kinetic type and photo-card transitions across study destinations, ending on the expo identity.',
+    tags: ['Event promo', 'Kinetic type', 'Brand intro'], length: '0:30', poster: '/work/expo.webp', src: '/work/expo.mp4', preview: 6 },
+  { slug: 'course-ad', title: 'Tech career course ad', client: 'Long-form talking-head ad',
+    blurb: 'A Bangla presenter-led ad cut with motion graphics callouts, animated captions and B-roll to keep a long video moving.',
+    tags: ['Talking head', 'Motion callouts', 'Long-form ad'], length: '2:44', lang: 'বাংলা', poster: '/work/course-ad.webp', src: '/work/course-ad.mp4', preview: 40 },
+];

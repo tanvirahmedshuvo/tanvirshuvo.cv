@@ -28,7 +28,7 @@ export default function Contact() {
       <ul className="ct-socials">
         {socials.map(([t, h]) => <li key={t}><a href={h} target="_blank" rel="noopener">{t}<span>↗</span></a></li>)}
       </ul>
-      <div className="giant" aria-hidden="true"><motion.span initial={reduce ? false : { y: '100%' }} whileInView={{ y: '0%' }} viewport={{ once: true }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}>TANVIRSHUVO</motion.span></div>
+      <div className="giant" aria-hidden="true"><motion.span initial={reduce ? false : { y: '100%' }} whileInView={{ y: '0%' }} viewport={{ once: true }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}>MD TANVIR AHMED SHUVO</motion.span></div>
       <footer className="foot">
         <span>© {new Date().getFullYear()} Md Tanvir Ahmed Shuvo</span>
         <span>Motion design &amp; video editing · Dhaka, Bangladesh</span>

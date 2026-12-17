@@ -9,8 +9,8 @@ export default function Toolkit() {
   return (
     <section className="toolkit sec" id="toolkit">
       <div className="head-row">
-        <Reveal><Label>Toolkit</Label></Reveal>
-        <Reveal as="h2" delay={0.05}>The apps I create with</Reveal>
+        <Reveal><Label>Tools &amp; software</Label></Reveal>
+        <Reveal as="h2" delay={0.05}>My creative toolkit</Reveal>
       </div>
       <ul className="tools">
         {tools.map((t, i) => (

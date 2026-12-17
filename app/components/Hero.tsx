@@ -27,7 +27,7 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const mx = useMotionValue(0), my = useMotionValue(0);
   const smx = useSpring(mx, { stiffness: 50, damping: 16 }), smy = useSpring(my, { stiffness: 50, damping: 16 });
-  const nameX = useTransform(smx, v => v * -30);
+  const nameX = useTransform(smx, v => v * -12);
   const meX = useTransform(smx, v => v * 14);
   const glowX = useTransform(smx, v => `${50 + v * 16}%`), glowY = useTransform(smy, v => `${38 + v * 12}%`);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -39,7 +39,7 @@ export default function Hero() {
     const r = e.currentTarget.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5);
   };
-  const name = 'Tanvir Shuvo';
+  const lines = ['Md Tanvir', 'Ahmed Shuvo'];
 
   return (
     <section className="hero" id="top" ref={ref} onPointerMove={onMove}>
@@ -48,12 +48,16 @@ export default function Hero() {
 
       <motion.div className="hero-name" style={{ y: nameY, x: nameX }}>
         <motion.span className="hi" initial={reduce ? false : { opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, duration: 0.8 }}>Hi, I am</motion.span>
-        <h1 aria-label="Tanvir Shuvo, motion designer and video editor">
-          {name.split('').map((c, i) => (
-            <span className="ch" key={i} aria-hidden="true">
-              <motion.span initial={reduce ? false : { y: '100%' }} animate={{ y: '0%' }} transition={{ duration: 1.1, delay: 0.15 + i * 0.035, ease }}>
-                {c === ' ' ? '\u00a0' : c}
-              </motion.span>
+        <h1 aria-label="Md Tanvir Ahmed Shuvo, motion designer and video editor">
+          {lines.map((line, li) => (
+            <span className="nl" key={line} aria-hidden="true">
+              {line.split('').map((c, i) => (
+                <span className="ch" key={i}>
+                  <motion.span initial={reduce ? false : { y: '100%' }} animate={{ y: '0%' }} transition={{ duration: 1.1, delay: 0.15 + (li * 9 + i) * 0.03, ease }}>
+                    {c === ' ' ? '\u00a0' : c}
+                  </motion.span>
+                </span>
+              ))}
             </span>
           ))}
         </h1>
