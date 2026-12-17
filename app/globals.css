@@ -594,3 +594,17 @@ html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(v
 /* hero name: let the gradient fill reach the round bottoms of the letters */
 .hero h1 .ch > span { padding: .08em 0 .16em; margin: -.08em 0 -.16em; }
 .nl-gap { font-size: 0; }
+/* hero ring: skill tags */
+.ring-card.rs { background: none; border: 0; overflow: visible; transform-style: preserve-3d; box-shadow: none; }
+.rs-face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--cw) * .08) calc(var(--cw) * .09); border-radius: 8px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; box-shadow: 0 12px 30px -12px #000; }
+.rs-back { transform: rotateY(180deg); }
+.rs-top { display: flex; justify-content: space-between; align-items: center; font-size: calc(var(--cw) * .075); letter-spacing: .08em; opacity: .7; }
+.rs-top b { font: 600 calc(var(--cw) * .1)/1 var(--f-body); opacity: 1; }
+.rs-name { font: 600 calc(var(--cw) * .15)/.95 var(--display); text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
+.rs-0 .rs-face { background: #f4f2ee; color: #0a0a0b; }
+.rs-1 .rs-face { background: #0d0d10; color: #fff; border: 1px solid #ffffff40; }
+.rs-2 .rs-face { background: var(--accent); color: #fff; }
+.rs-1 .rs-top b { color: var(--accent); }
+.rs-0 .rs-face::after { content: ''; position: absolute; right: 0; bottom: 0; width: 34%; height: 4px; background: var(--accent); }
+@media (max-width: 900px) { .rs-face { border-radius: 6px; } .rs-name { font-size: calc(var(--cw) * .16); } }
+.hero-left { position: relative; z-index: 3; }

@@ -1,19 +1,34 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { links, reels, works } from '../data';
+import { links } from '../data';
 
 /** A band of work thumbnails orbiting the portrait. */
+const skills: [string, string][] = [
+  ['Motion Graphics', '✦'], ['Video Editing', '▶'], ['Video Ads', '◉'], ['UI Animation', '▢'],
+  ['Kinetic Typography', 'Aa'], ['Color Grading', '◐'], ['Sound Design', '♪'], ['2D Animation', '◆'],
+  ['Logo Animation', '✳'], ['Explainer Videos', '?'], ['Short-form Reels', '▮'], ['Product Promos', '★'],
+  ['SaaS Launch Videos', '⌘'], ['YouTube Editing', '►'],
+];
+
+/** The orbiting ring of skill tags around the portrait. Each tag has a front and a back, so its text always reads the right way. */
 function Ring() {
-  const thumbs = [...works.map(w => w.poster), ...reels.map(r => r.poster)];
-  const cards = Array.from({ length: 14 }, (_, i) => thumbs[i % thumbs.length]);
   return (
     <div className="ring" aria-hidden="true">
-      {cards.map((src, i) => (
-        <span key={i} className="ring-card" style={{ '--i': i } as React.CSSProperties}>
-          <img src={src} alt="" decoding="async" />
-        </span>
-      ))}
+      {skills.map(([name, glyph], i) => {
+        const face = (
+          <>
+            <span className="rs-top mono"><b>{glyph}</b>{String(i + 1).padStart(2, '0')}</span>
+            <span className="rs-name">{name}</span>
+          </>
+        );
+        return (
+          <span key={name} className={`ring-card rs rs-${i % 3}`} style={{ '--i': i } as React.CSSProperties}>
+            <span className="rs-face">{face}</span>
+            <span className="rs-face rs-back">{face}</span>
+          </span>
+        );
+      })}
     </div>
   );
 }
