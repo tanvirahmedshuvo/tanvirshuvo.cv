@@ -39,6 +39,7 @@ export const tools = [
   { ab: 'Ai', name: 'Illustrator', use: 'Vector design', c: '#ff9a00', bg: '#330000' },
   { ab: 'Id', name: 'InDesign', use: 'Layout', c: '#ff3366', bg: '#49021f' },
   { ab: 'Fg', name: 'Figma', use: 'UI design', c: '#fff', bg: '#0b0b0d' },
+  { ab: 'Cl', name: 'Claude', use: 'Scripts, ideas & code', c: '#fff', bg: '#d97757' },
   { ab: 'Gp', name: 'ChatGPT', use: 'Scripts & ideas', c: '#fff', bg: '#0b0b0d' },
   { ab: 'Ge', name: 'Gemini', use: 'Research', c: '#fff', bg: '#2448ff' },
   { ab: 'Mj', name: 'Midjourney', use: 'Image generation', c: '#fff', bg: '#0b0b0d' },
@@ -51,7 +52,7 @@ export const stats = ['100% Job Success on Upwork', 'Motion graphics', '32 Upwor
 
 export const upwork = {
   title: 'Video Editor & Motion Designer | Short-Form Content, Ads & Reels',
-  jss: '100%', jobs: 32, hours: 58, earnings: '$1K+',
+  jss: '100%', jobs: 32, hours: 58, earnings: '$5.5K+',
 };
 
 export const process = [
@@ -92,4 +93,23 @@ export const works: WorkItem[] = [
   { slug: 'course-ad', title: 'Tech career course ad', client: 'Long-form talking-head ad',
     blurb: 'A Bangla presenter-led ad cut with motion graphics callouts, animated captions and B-roll to keep a long video moving.',
     tags: ['Talking head', 'Motion callouts', 'Long-form ad'], length: '2:44', lang: 'বাংলা', poster: '/work/course-ad.webp', src: '/work/course-ad.mp4', preview: 40 },
+];
+
+/** Vertical 9:16 reels. */
+export const reels: WorkItem[] = [
+  { slug: 'praava', title: 'Praava Health', client: 'Complete Body Check package',
+    blurb: 'A Bangla health-care ad: a relatable hook, an animated body scan and a wall of 17 tests, ending on the booking number.',
+    tags: ['Health ad', 'Bangla type'], length: '1:01', lang: 'বাংলা', poster: '/work/reels/praava.webp', src: '/work/reels/praava.mp4', preview: 2 },
+  { slug: 'unipass', title: 'UniPass Global', client: 'Study in South Korea',
+    blurb: 'A presenter-led reel for a March intake, with bold animated callouts, university logos and an application walkthrough.',
+    tags: ['Talking head', 'Callouts'], length: '1:11', poster: '/work/reels/unipass.webp', src: '/work/reels/unipass.mp4', preview: 4 },
+  { slug: 'proofwp-reel', title: 'ProofWP', client: 'Vertical cut for Reels',
+    blurb: 'The ProofWP launch, re-built for 9:16: punchy type, floating widget cards and a growth chart.',
+    tags: ['SaaS promo', 'UI animation'], length: '0:34', poster: '/work/reels/proofwp-reel.webp', src: '/work/reels/proofwp-reel.mp4', preview: 15 },
+  { slug: 'creator-edit', title: 'Creator-style edit', client: 'Practice edit',
+    blurb: 'A YouTube-creator style edit with kinetic captions, animated UI and graph moments between talking-head shots.',
+    tags: ['Kinetic captions', 'Motion graphics'], length: '0:26', poster: '/work/reels/creator-edit.webp', src: '/work/reels/creator-edit.mp4', preview: 2 },
+  { slug: 'goals-edit', title: 'Goals reel', client: 'Practice edit',
+    blurb: 'A clean, mint-and-white motivational edit: cut-out presenter, animated clock, phone mock-ups and sticky-note steps.',
+    tags: ['Cut-outs', 'Clean motion'], length: '0:30', poster: '/work/reels/goals-edit.webp', src: '/work/reels/goals-edit.mp4', preview: 7 },
 ];

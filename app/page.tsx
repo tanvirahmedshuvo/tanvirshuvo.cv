@@ -11,6 +11,7 @@ import Toolkit from './components/Toolkit';
 import About from './components/About';
 import Contact from './components/Contact';
 import Process from './components/Process';
+import Reels from './components/Reels';
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
         <Ribbons />
         <About />
         <Work />
+        <Reels />
         <Services />
         <Process />
         <Freelance />
