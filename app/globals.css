@@ -724,3 +724,36 @@ html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(v
 .reel > img { transition: filter .6s var(--ease), transform 1.2s var(--ease); }
 .reel:hover > img, .reel:focus-within > img { filter: none; transform: scale(1.03); }
 @media (hover: none) { .reel > img { filter: none; } }
+/* highlight ribbons: two stacked, tilted bands that scroll in opposite directions */
+.ribbons { position: relative; overflow: hidden; padding: clamp(46px, 6vw, 90px) 0; }
+.rb { width: 112%; margin-left: -6%; overflow: hidden; display: flex; white-space: nowrap; padding: clamp(14px, 1.5vw, 22px) 0; }
+.rb-track { display: flex; flex: none; animation: rb-move 55s linear infinite; will-change: transform; }
+.rb-b .rb-track { animation-direction: reverse; animation-duration: 65s; }
+.ribbons:hover .rb-track { animation-play-state: paused; }
+@keyframes rb-move { to { transform: translateX(-50%); } }
+.rb span { display: inline-flex; align-items: center; gap: clamp(16px, 1.6vw, 26px); padding-right: clamp(16px, 1.6vw, 26px); font: 500 clamp(26px, 3.2vw, 50px)/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.rb i { font-style: normal; font-size: .55em; line-height: 1; }
+.rb-a { position: relative; z-index: 2; transform: rotate(-2.4deg); background: #f5f5f3; color: #0a0a0b; box-shadow: 0 24px 50px -24px #000; }
+.rb-a span.o { color: transparent; -webkit-text-stroke: 1.2px #0a0a0b; }
+.rb-a i { color: #ff3b2f; -webkit-text-stroke: 0; }
+.rb-b { position: relative; z-index: 1; transform: rotate(-2.4deg); background: #ff3b2f; color: #fff; }
+.rb-b span.o { color: transparent; -webkit-text-stroke: 1.2px #fff; }
+.rb-b i { color: #0a0a0b; }
+@media (prefers-reduced-motion: reduce) { .rb-track { animation: none; } }
+/* section headings: the small label sits on the heading's last line */
+.head-row { align-items: last baseline; }
+/* body copy: justified, with hyphenation so lines don't open big gaps */
+.about-copy p:not(.about-quote), .edu-text, .work-meta p, .card-txt p, .svc p, .fl-copy p:not(.fl-title), .job p {
+  text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto;
+}
+/* process cards: the big number stays clear of the text */
+.step { padding-bottom: clamp(96px, 9vw, 130px); }
+.step-n { font-size: clamp(90px, 8vw, 130px); }
+@media (max-width: 560px) { .step { min-height: 0; padding-bottom: 104px; } .step-n { font-size: 92px; } .pslider::before { transform: rotate(-2.5deg) translate(-3px, 4px); } }
+/* about photo slider: softer shade, and a tilted card behind like a stack of prints */
+.pslider { position: relative; }
+.pslider::before { content: ""; position: absolute; inset: 0 0 18px; border-radius: 24px; border: 1px solid #ffffff2e; background: linear-gradient(160deg, #ffffff14, #ffffff05); transform: rotate(-3.5deg) translate(-6px, 4px); z-index: -1; transition: transform .8s var(--ease); }
+.pslider:hover::before { transform: rotate(-5.5deg) translate(-10px, 6px); }
+.ps-frame { z-index: 0; }
+.ps-frame::after { height: 24%; background: linear-gradient(transparent, #0000004d); }
+.ps-count { background: #0a0a0bb3; color: #fff; }

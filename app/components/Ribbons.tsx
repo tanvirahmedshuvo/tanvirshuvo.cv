@@ -1,19 +1,25 @@
-'use client';
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { stats } from '../data';
 
-export default function Ribbons() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const x = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['0%', '-30%']);
-  const words = [...stats, ...stats, ...stats];
+const skills = ['Motion graphics', 'Video editing', 'Kinetic typography', 'UI animation', 'Video ads', 'Reels & Shorts', 'Colour grading', 'Sound design', 'Product promos', 'Explainers'];
+
+function Row({ words, cls }: { words: string[]; cls: string }) {
+  // Two copies side by side; the track moves by half its width, so the loop never shows a seam.
+  const all = [...words, ...words];
   return (
-    <div ref={ref} className="ticker" aria-label={stats.join(', ')}>
-      <motion.div className="ticker-track" style={{ x }} aria-hidden="true">
-        {words.map((w, i) => <span key={i}>{w}<i>✦</i></span>)}
-      </motion.div>
+    <div className={`rb ${cls}`} aria-hidden="true">
+      <div className="rb-track">
+        {all.map((w, i) => <span key={i} className={i % 2 ? 'o' : ''}>{w}<i>✦</i></span>)}
+      </div>
+    </div>
+  );
+}
+
+/** Two crossing ribbons that scroll in opposite directions; they pause on hover. */
+export default function Ribbons() {
+  return (
+    <div className="ribbons" role="region" aria-label={`Highlights: ${stats.join(', ')}`}>
+      <Row words={stats} cls="rb-a" />
+      <Row words={skills} cls="rb-b" />
     </div>
   );
 }
