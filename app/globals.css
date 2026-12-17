@@ -561,3 +561,15 @@ p { text-wrap: pretty; }
   .lib-filters::-webkit-scrollbar { display: none; }
   .lib-filters button { flex: none; white-space: nowrap; scroll-snap-align: start; }
 }
+/* about: fill the right column on wide screens */
+.about-big { max-width: 22ch; }
+.about-copy { max-width: none; }
+@media (min-width: 1100px) {
+  .about-copy { columns: 2; column-gap: clamp(32px, 3.5vw, 56px); }
+  .about-copy p { break-inside: avoid; }
+  .about-copy .about-quote { column-span: all; max-width: 40ch; margin-top: 12px; }
+}
+@media (min-width: 1100px) {
+  .about-big { font-size: clamp(44px, 4.4vw, 68px); max-width: 24ch; }
+  .edu-text { max-width: 82ch; }
+}
