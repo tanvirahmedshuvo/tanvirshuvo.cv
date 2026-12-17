@@ -80,45 +80,55 @@ export const serviceTags: Record<string, string[]> = {
   '07': ['Figma', 'Interfaces', 'Graphics'],
 };
 
+export type Category = 'saas' | 'ads' | 'brand' | 'creator';
+
+/** Video categories, in the order the videos page shows them. */
+export const categories: { id: Category; name: string; blurb: string }[] = [
+  { id: 'saas', name: 'SaaS & product motion', blurb: 'Launch videos and animated UI for software and e-commerce products.' },
+  { id: 'ads', name: 'Video ads', blurb: 'Ads for social media and YouTube, with a strong hook and a clear offer.' },
+  { id: 'brand', name: 'Event & brand promos', blurb: 'Event intros and brand pieces with kinetic type and transitions.' },
+  { id: 'creator', name: 'Creator-style edits', blurb: 'YouTube and social edits with captions, graphics and fast pacing.' },
+];
+
 export type WorkItem = {
   slug: string; title: string; client: string; blurb: string; tags: string[];
-  length: string; lang?: string; poster: string; src: string; preview?: number;
+  length: string; lang?: string; poster: string; src: string; preview?: number; cat: Category;
 };
 
 /** Featured first; the rest appear in the grid. */
 export const works: WorkItem[] = [
-  { slug: 'proofwp', title: 'ProofWP', client: 'WooCommerce plugin launch',
+  { slug: 'proofwp', cat: 'saas', title: 'ProofWP', client: 'WooCommerce plugin launch',
     blurb: 'A launch video for a plugin that collects photo and video reviews: kinetic type, animated UI mock-ups and review-card walls.',
     tags: ['Motion graphics', 'UI animation', 'SaaS promo'], length: '0:55', poster: '/work/proofwp.webp', src: '/work/proofwp.mp4', preview: 4 },
-  { slug: 'reelwp', title: 'ReelWP', client: 'Shoppable video for WooCommerce',
+  { slug: 'reelwp', cat: 'saas', title: 'ReelWP', client: 'Shoppable video for WooCommerce',
     blurb: '“Today’s customers don’t read websites. They experience them.” A product video showing shoppable reels, carousels, grids and marquees on a store.',
     tags: ['Product promo', 'UI animation', 'Kinetic type'], length: '1:11', poster: '/work/reelwp.webp', src: '/work/reelwp.mp4', preview: 2 },
-  { slug: 'dspos', title: 'DS POS', client: 'Business management software ad',
+  { slug: 'dspos', cat: 'ads', title: 'DS POS', client: 'Business management software ad',
     blurb: 'A Bangla marketing ad for a POS system: stock, billing, reports and customer records, explained with animated UI and icons.',
     tags: ['Explainer', 'Bangla motion type', 'Software ad'], length: '1:07', lang: 'বাংলা', poster: '/work/dspos.webp', src: '/work/dspos.mp4', preview: 24 },
-  { slug: 'expo', title: 'Global Education Expo 2026', client: 'Maximus Education and Migration',
+  { slug: 'expo', cat: 'brand', title: 'Global Education Expo 2026', client: 'Maximus Education and Migration',
     blurb: 'An event intro with kinetic type and photo-card transitions across study destinations, ending on the expo identity.',
     tags: ['Event promo', 'Kinetic type', 'Brand intro'], length: '0:30', poster: '/work/expo.webp', src: '/work/expo.mp4', preview: 6 },
-  { slug: 'course-ad', title: 'Tech career course ad', client: 'Long-form talking-head ad',
+  { slug: 'course-ad', cat: 'ads', title: 'Tech career course ad', client: 'Long-form talking-head ad',
     blurb: 'A Bangla presenter-led ad cut with motion graphics callouts, animated captions and B-roll to keep a long video moving.',
     tags: ['Talking head', 'Motion callouts', 'Long-form ad'], length: '2:44', lang: 'বাংলা', poster: '/work/course-ad.webp', src: '/work/course-ad.mp4', preview: 40 },
 ];
 
 /** Vertical 9:16 reels. */
 export const reels: WorkItem[] = [
-  { slug: 'praava', title: 'Praava Health', client: 'Complete Body Check package',
+  { slug: 'praava', cat: 'ads', title: 'Praava Health', client: 'Complete Body Check package',
     blurb: 'A Bangla health-care ad: a relatable hook, an animated body scan and a wall of 17 tests, ending on the booking number.',
     tags: ['Health ad', 'Bangla type'], length: '1:01', lang: 'বাংলা', poster: '/work/reels/praava.webp', src: '/work/reels/praava.mp4', preview: 2 },
-  { slug: 'unipass', title: 'UniPass Global', client: 'Study in South Korea',
+  { slug: 'unipass', cat: 'ads', title: 'UniPass Global', client: 'Study in South Korea',
     blurb: 'A presenter-led reel for a March intake, with bold animated callouts, university logos and an application walkthrough.',
     tags: ['Talking head', 'Callouts'], length: '1:11', poster: '/work/reels/unipass.webp', src: '/work/reels/unipass.mp4', preview: 4 },
-  { slug: 'proofwp-reel', title: 'ProofWP', client: 'Vertical cut for Reels',
+  { slug: 'proofwp-reel', cat: 'saas', title: 'ProofWP', client: 'Vertical cut for Reels',
     blurb: 'The ProofWP launch, re-built for 9:16: punchy type, floating widget cards and a growth chart.',
     tags: ['SaaS promo', 'UI animation'], length: '0:34', poster: '/work/reels/proofwp-reel.webp', src: '/work/reels/proofwp-reel.mp4', preview: 15 },
-  { slug: 'creator-edit', title: 'Creator-style edit', client: 'Practice edit',
+  { slug: 'creator-edit', cat: 'creator', title: 'Creator-style edit', client: 'Practice edit',
     blurb: 'A YouTube-creator style edit with kinetic captions, animated UI and graph moments between talking-head shots.',
     tags: ['Kinetic captions', 'Motion graphics'], length: '0:26', poster: '/work/reels/creator-edit.webp', src: '/work/reels/creator-edit.mp4', preview: 2 },
-  { slug: 'goals-edit', title: 'Goals reel', client: 'Practice edit',
+  { slug: 'goals-edit', cat: 'creator', title: 'Goals reel', client: 'Practice edit',
     blurb: 'A clean, mint-and-white motivational edit: cut-out presenter, animated clock, phone mock-ups and sticky-note steps.',
     tags: ['Cut-outs', 'Clean motion'], length: '0:30', poster: '/work/reels/goals-edit.webp', src: '/work/reels/goals-edit.mp4', preview: 7 },
 ];

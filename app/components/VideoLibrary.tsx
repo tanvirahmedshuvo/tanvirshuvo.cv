@@ -3,18 +3,20 @@ import { useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import Label from './Label';
 import { Card, Player } from './Work';
-import { links, reels, works, type WorkItem } from '../data';
+import { categories, links, reels, works, type Category, type WorkItem } from '../data';
 
-type Filter = 'all' | 'wide' | 'reels';
-const filters: [Filter, string, number][] = [
-  ['all', 'All videos', works.length + reels.length],
-  ['wide', 'Promos & ads · 16:9', works.length],
-  ['reels', 'Reels · 9:16', reels.length],
-];
+type Filter = 'all' | Category;
+const all = [...works.map(item => ({ item, vertical: false })), ...reels.map(item => ({ item, vertical: true }))];
 
 export default function VideoLibrary() {
   const [f, setF] = useState<Filter>('all');
   const [open, setOpen] = useState<{ item: WorkItem; vertical: boolean } | null>(null);
+  const tabs: [Filter, string, number][] = [
+    ['all', 'All videos', all.length],
+    ...categories.map(c => [c.id, c.name, all.filter(v => v.item.cat === c.id).length] as [Filter, string, number]),
+  ];
+  const shown = categories.filter(c => f === 'all' || f === c.id);
+
   return (
     <section className="lib sec" id="videos">
       <a className="lib-back btn-text" href="/#work"><span>←</span> Back to home</a>
@@ -23,12 +25,12 @@ export default function VideoLibrary() {
         <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
           All my work, <span className="outline">in one place</span>
         </motion.h1>
-        <p className="muted">Product launches, software ads, explainers, event intros and short-form reels. Hover a card to preview, click to watch with sound.</p>
+        <p className="muted">SaaS launches, video ads, event promos and creator-style edits. Hover a card to preview, click to watch with sound.</p>
       </div>
 
       <LayoutGroup>
-        <div className="lib-filters" role="tablist" aria-label="Filter videos">
-          {filters.map(([k, t, n]) => (
+        <div className="lib-filters" role="tablist" aria-label="Filter videos by category">
+          {tabs.map(([k, t, n]) => (
             <button key={k} role="tab" aria-selected={f === k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>
               {f === k && <motion.span layoutId="lib-pill" className="lib-pill" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
               <span className="lib-t">{t}</span><span className="lib-n">{n}</span>
@@ -37,22 +39,28 @@ export default function VideoLibrary() {
         </div>
       </LayoutGroup>
 
-      {f !== 'reels' && (
-        <div className="lib-group">
-          <h2 className="lib-h">Promos, ads &amp; explainers</h2>
-          <ul className="lib-grid">
-            {works.map((w, i) => <Card key={w.slug} item={w} i={i} onOpen={item => setOpen({ item, vertical: false })} />)}
-          </ul>
-        </div>
-      )}
-      {f !== 'wide' && (
-        <div className="lib-group">
-          <h2 className="lib-h">Short-form reels</h2>
-          <ul className="lib-grid reels-grid">
-            {reels.map((r, i) => <Card key={r.slug} item={r} i={i} reel onOpen={item => setOpen({ item, vertical: true })} />)}
-          </ul>
-        </div>
-      )}
+      {shown.map(c => {
+        const wide = all.filter(v => v.item.cat === c.id && !v.vertical);
+        const tall = all.filter(v => v.item.cat === c.id && v.vertical);
+        return (
+          <div className="lib-group" key={c.id} id={`cat-${c.id}`}>
+            <div className="lib-ghead">
+              <h2 className="lib-h">{c.name}</h2>
+              <p className="muted">{c.blurb}</p>
+            </div>
+            {wide.length > 0 && (
+              <ul className="lib-grid">
+                {wide.map((v, i) => <Card key={v.item.slug} item={v.item} i={i} onOpen={item => setOpen({ item, vertical: false })} />)}
+              </ul>
+            )}
+            {tall.length > 0 && (
+              <ul className={`lib-grid reels-grid${wide.length ? ' after' : ''}`}>
+                {tall.map((v, i) => <Card key={v.item.slug} item={v.item} i={i} reel onOpen={item => setOpen({ item, vertical: true })} />)}
+              </ul>
+            )}
+          </div>
+        );
+      })}
 
       <a className="more-card lib-more" href={links.drive} target="_blank" rel="noopener" data-cursor="Open">
         <span className="more-k">Even more on Google Drive</span>
