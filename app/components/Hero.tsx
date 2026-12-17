@@ -66,7 +66,7 @@ export default function Hero() {
 
       <div className="hero-bottom">
         <motion.div className="hero-left" initial={reduce ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.9, ease }}>
-          <span className="trusted"><i>✦</i>Freelancing on Upwork since 2022</span>
+          <span className="trusted"><i>✦</i>100% Job Success on Upwork · 32 jobs</span>
           <p className="tagline">Motion that makes people stop scrolling</p>
           <div className="hero-btns">
             <a className="btn-pill" href="#contact">Start a project<span className="arr">↗</span></a>

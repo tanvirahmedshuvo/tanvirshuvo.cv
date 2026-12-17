@@ -47,7 +47,12 @@ export const tools = [
 
 export const marquee = ['Motion graphics', 'Video editing', 'Short-form reels', 'Product promos', 'Kinetic type', 'Social creatives', 'Brand stories'];
 
-export const stats = ['Freelancing on Upwork since 2022', 'Motion graphics', '3 studio & brand roles', 'Video editing', 'Designing since 2021', 'Short-form reels', 'After Effects · Premiere Pro'];
+export const stats = ['100% Job Success on Upwork', 'Motion graphics', '32 Upwork jobs', 'Video editing', 'Freelancing since 2022', 'Short-form reels & ads', '3 studio & brand roles', 'After Effects · Premiere Pro'];
+
+export const upwork = {
+  title: 'Video Editor & Motion Designer | Short-Form Content, Ads & Reels',
+  jss: '100%', jobs: 32, hours: 58, earnings: '$1K+',
+};
 
 export const process = [
   { n: '01', t: 'Brief & research', pts: ['Goals and audience', 'Brand and references', 'Platforms and formats'], icon: 'search' },
@@ -59,7 +64,7 @@ export const process = [
 export const serviceTags: Record<string, string[]> = {
   '01': ['Logo animation', 'Kinetic type', 'Explainers', 'UI animation'],
   '02': ['Story & pacing', 'Colour', 'Sound design', 'Captions'],
-  '03': ['Reels', 'TikTok', 'Shorts', 'Hooks'],
+  '03': ['Reels', 'TikTok', 'Shorts', 'Video ads', 'Hooks'],
   '04': ['Ad creatives', 'Thumbnails', 'Banners'],
   '05': ['Campaigns', 'Brand systems', 'Product launches'],
   '06': ['Figma', 'Interfaces', 'Graphics'],
