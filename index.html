@@ -3,351 +3,349 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Md Tanvir Ahmed Shuvo</title>
-<meta name="claude:search" content="A personal portfolio website for a computer science graduate who works as a motion designer and video editor. It shows a profile, a machine learning research project on plant leaf disease detection, work experience on a timeline, skills, education and contact links. Deep green and corn yellow design with an illustrated leaf being scanned by a neural network, like a developer or designer resume site.">
-<meta name="description" content="Portfolio of Md Tanvir Ahmed Shuvo: computer science graduate, machine learning, motion design and video editing.">
+<title>Tanvir Shuvo — Motion designer</title>
+<meta name="claude:search" content="A modern portfolio website for a motion designer and video editor. A dark cinematic first screen shows a portrait inside a video player frame with a running timecode and an animated editing timeline with layers and keyframes. Below are services, a showreel link, work experience, the creative toolkit, education and contact details, like a video editor's or animator's personal site.">
+<meta name="description" content="Md Tanvir Ahmed Shuvo: motion designer and video editor in Dhaka. Motion graphics, promotional videos, short-form reels and social creatives.">
 <link rel="canonical" href="https://tanvirshuvo.cv/">
-<meta property="og:title" content="Md Tanvir Ahmed Shuvo">
-<meta property="og:description" content="Computer science graduate: machine learning, motion design and video editing.">
+<meta property="og:title" content="Tanvir Shuvo — Motion designer & video editor">
+<meta property="og:description" content="Motion graphics, promotional videos, short-form reels and social creatives, made in Dhaka.">
 <meta property="og:url" content="https://tanvirshuvo.cv/">
-<meta property="og:image" content="https://tanvirshuvo.cv/photo.webp">
-<link rel="icon" href="photo.webp">
+<meta property="og:image" content="https://tanvirshuvo.cv/me-cut.webp">
+<link rel="icon" href="me-cut.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---deep:#0d2b1e;--deep2:#143a29;--corn:#f2c230;--rust:#e0663a;--leaf:#5fae5a;
---bg:light-dark(#fbfaf6,#0b1712);--card:light-dark(#fff,#11241a);--ink:light-dark(#13201a,#e9efe9);--mute:light-dark(#4d5b53,#a6b5ab);--line:light-dark(#e1e4dc,#22392c);--acc:light-dark(#9a6b00,#f2c230)}
+--dark:#0b0b0d;--dark2:#17181c;--red:#ff3b2f;--blue:#2448ff;--white:#fff;
+--bg:light-dark(#ffffff,#0b0b0d);--card:light-dark(#fff,#17191e);--ink:light-dark(#141519,#eceae6);--mute:light-dark(#5a5c63,#a3a5ab);--line:light-dark(#e3e4e8,#26282e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
-h2{font-size:clamp(30px,4vw,44px);font-weight:700;margin-bottom:12px}
-h3{font-size:19px;font-weight:700}
-p{margin:0 0 12px;max-width:68ch}
-.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.lead{color:var(--mute);font-size:17px;margin-bottom:36px}
+.lead{color:var(--mute);font-size:17px;margin-bottom:40px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:1px solid #ffffff1a}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
-nav b{font-family:Sora,sans-serif;font-size:18px;margin-right:auto;white-space:nowrap}
-nav b span{color:var(--corn)}
-nav .links{display:flex;gap:4px;overflow-x:auto}
-nav .links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:#d6e3da}
-nav .links a:hover,nav .links a:focus-visible{background:#ffffff14;color:#fff}
-@media(max-width:720px){nav b{display:none}nav .wrap{padding-block:6px}}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--dark) 88%,transparent);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+nav .links{display:flex;gap:2px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:#c9cad0}
+nav .links a:hover{color:#fff;background:#ffffff12}
+nav .cta{flex:none;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px;font-size:15px}
+@media(max-width:760px){nav .links{display:none}}
 
 /* hero */
-.hero{background:radial-gradient(120% 90% at 85% 40%,#1f5238 0%,var(--deep) 60%);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
-.role{font-size:clamp(18px,2vw,22px);color:var(--corn);font-weight:600;margin-bottom:18px}
-.hero p{color:#cfe0d5;font-size:17px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid #ffffff55;color:#fff}
-.btn.main{background:var(--corn);border-color:var(--corn);color:#1d1600}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--corn);outline-offset:3px}
-.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;color:#cfe0d5;font-size:15px}
-.facts strong{display:block;font-family:Sora,sans-serif;font-size:26px;color:#fff}
-.art{width:100%;height:auto;max-height:560px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{max-height:380px}}
+.hero{background:var(--dark);color:#fff;padding-bottom:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 40%;height:90%;background:radial-gradient(closest-side,#2448ff40,transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#c9cad0;border:1px solid #ffffff26;border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:24px}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.2s steps(2) infinite}
+.hero h1{font-size:clamp(40px,5.6vw,76px);font-weight:800;line-height:.95;margin-bottom:22px}
+.hero h1 span{display:block;color:#8e9099;font-weight:700;font-size:.42em;line-height:1.2;margin-top:14px;letter-spacing:0}
+.hero p{color:#c9cad0;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid #ffffff40;color:#fff;transition:transform .2s}
+.btn.main{background:var(--red);border-color:var(--red)}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
 
-/* about */
-.about .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
-.photo{width:220px;aspect-ratio:1;border-radius:50%;object-fit:cover;border:6px solid var(--corn);box-shadow:0 18px 40px -18px #0d2b1e88}
-.about p{font-size:17px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500}
-@media(max-width:640px){.about .wrap{grid-template-columns:1fr}.photo{width:160px}}
+/* player frame */
+.player{position:relative;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 80px -30px #000;aspect-ratio:4/5;max-height:620px;margin-inline:auto;width:100%}
+.player{background:radial-gradient(75% 60% at 50% 42%,#ff5a45 0%,#ff3b2f 38%,#8a140c 80%,#2a0605 100%)}
+.player{container-type:inline-size}
+.player .word{position:absolute;inset:16% 0 auto;text-align:center;font-family:Syne,sans-serif;font-weight:800;font-size:11cqw;line-height:1;color:transparent;-webkit-text-stroke:1.5px #ffffff85;letter-spacing:-.02em;user-select:none}
+.player img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:92%;width:auto;max-width:none;filter:drop-shadow(0 24px 30px #0008)}
+.player::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 70%,#000b)}
+.hud{position:absolute;z-index:2;color:#fff;font-size:13px;display:flex;align-items:center;gap:8px}
+.hud.tl{top:16px;left:18px}.hud.tr{top:16px;right:18px}.hud.bl{bottom:16px;left:18px;right:18px;justify-content:space-between}
+.hud .rec{width:10px;height:10px;border-radius:50%;background:var(--red);animation:blink 1.2s steps(2) infinite}
+.corner{position:absolute;z-index:2;width:26px;height:26px;border:2px solid #ffffffb0}
+.c1{top:44px;left:18px;border-right:0;border-bottom:0}.c2{top:44px;right:18px;border-left:0;border-bottom:0}
+.c3{bottom:46px;left:18px;border-right:0;border-top:0}.c4{bottom:46px;right:18px;border-left:0;border-top:0}
 
-/* research */
-.research{background:var(--deep);color:#fff}
-.research .lead{color:#b9cfc1}
-.meta{color:var(--corn);font-weight:600;margin-bottom:8px}
-.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 40px;counter-reset:s}
-.step{background:var(--deep2);border:1px solid #ffffff1f;border-radius:16px;padding:22px 20px;position:relative}
-.step h3{margin-bottom:6px;font-size:18px}
-.step p{color:#b9cfc1;font-size:15px;margin:0}
-.step i{display:block;width:40px;height:40px;border-radius:12px;background:var(--corn);margin-bottom:14px;position:relative}
-.step i svg{position:absolute;inset:8px;width:24px;height:24px}
-.step:not(:last-child)::after{content:"";position:absolute;top:40px;right:-14px;width:14px;height:2px;background:var(--corn)}
-@media(max-width:860px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.step::after{display:none}}
-@media(max-width:480px){.pipe{grid-template-columns:1fr}}
-.res-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
-.res-grid ul{margin:0;padding-left:20px;color:#dbe7df}
-.res-grid li{margin-bottom:10px}
-.classes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cls{border-radius:12px;padding:14px;background:#ffffff0d;border:1px solid #ffffff1f;font-size:15px}
-.cls b{display:block;font-family:Sora,sans-serif;font-size:15px}
-.cls span{display:block;height:6px;border-radius:3px;margin-top:10px}
-@media(max-width:760px){.res-grid{grid-template-columns:1fr}}
+/* timeline */
+.hero .tlrow{display:block}
+.tlwrap{margin-top:clamp(40px,6vw,72px);background:var(--dark2);border:1px solid #ffffff14;border-bottom:0;border-radius:18px 18px 0 0;padding:14px 0 18px;position:relative}
+.tlhead{display:flex;justify-content:space-between;padding:0 18px 10px;font-size:12px;color:#8e9099;border-bottom:1px solid #ffffff10}
+.tracks{position:relative;padding:8px 0 0}
+.trk{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;height:34px}
+.trk b{font-weight:500;font-size:13px;color:#c9cad0;padding-left:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane{position:relative;height:22px;margin-right:18px}
+.clip{position:absolute;top:0;bottom:0;border-radius:6px;font-size:12px;color:#111;padding:0 8px;line-height:22px;white-space:nowrap;overflow:hidden;font-weight:600}
+.kf{position:absolute;top:50%;width:10px;height:10px;background:#fff;transform:translate(-50%,-50%) rotate(45deg);border-radius:1px}
+.ph{position:absolute;top:0;bottom:-18px;left:150px;width:2px;background:var(--red);animation:play 9s linear infinite}
+.ph::before{content:"";position:absolute;top:-6px;left:-6px;border:7px solid transparent;border-top:9px solid var(--red)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.player{max-width:420px}.trk{grid-template-columns:96px minmax(0,1fr)}.ph{left:96px}}
+
+/* marquee */
+.marq{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,30px)}
+.marq div{display:inline-flex;gap:40px;padding-right:40px;animation:marq 32s linear infinite}
+.marq span::after{content:"✦";margin-left:40px;opacity:.6}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.s:hover{transform:translateY(-4px);border-color:var(--blue)}
+.s .ic{width:56px;height:56px;border-radius:16px;background:var(--dark);display:grid;place-items:center;margin-bottom:22px}
+.s .ic svg{width:28px;height:28px}
+.s p{color:var(--mute);margin:8px 0 0;font-size:15px}
+
+/* reel */
+.reel{background:var(--dark);color:#fff}
+.reelcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:26px;overflow:hidden;background:var(--dark2);border:1px solid #ffffff14;text-decoration:none}
+.screen{position:relative;min-height:340px;background:linear-gradient(135deg,#25272f,#15161b);display:grid;place-items:center;overflow:hidden}
+.screen .bars{position:absolute;inset:0;display:flex}
+.screen .bars span{flex:1;opacity:.85}
+.screen .play{position:relative;width:96px;height:96px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 14px #ff3b2f40;transition:transform .25s}
+.reelcard:hover .play{transform:scale(1.08)}
+.screen .play svg{width:34px;height:34px;margin-left:5px}
+.reeltxt{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.reeltxt p{color:#c9cad0}
+.reeltxt .go{margin-top:18px;color:var(--red);font-weight:600}
+@media(max-width:760px){.reelcard{grid-template-columns:1fr}.screen{min-height:240px}}
 
 /* experience */
-.tl{position:relative;margin-top:8px}
-.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin:0 0 10px;padding-left:min(38%,360px)}
-.row{display:grid;grid-template-columns:min(38%,360px) minmax(0,1fr);align-items:center;gap:0;padding:18px 0;border-top:1px solid var(--line)}
-.row h3{font-size:18px}
+.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin:0 0 8px;padding-left:min(40%,380px)}
+.row{display:grid;grid-template-columns:min(40%,380px) minmax(0,1fr);align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.row h3{font-size:19px}
 .row .co{color:var(--mute);font-size:15px}
-.row .d{font-size:14px;color:var(--acc);font-weight:600;margin-top:2px}
-.track{position:relative;height:14px;background:var(--line);border-radius:7px;margin-left:16px}
-.bar{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--deep2)}
-.bar.now{background:var(--corn)}
+.row .d{font-size:13px;color:var(--red);font-weight:600;margin-top:4px}
+.track{position:relative;height:16px;background:var(--line);border-radius:8px;margin-left:16px}
+.bar{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--blue)}
+.bar.now{background:var(--red)}
 .row p{grid-column:1/-1;color:var(--mute);margin:10px 0 0;font-size:15px}
 @media(max-width:640px){.row{grid-template-columns:1fr}.track{margin:12px 0 0}.axis{padding-left:0}}
 
-/* skills */
-.skills{background:light-dark(#f1efe6,#0f1f17)}
-.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-.box h3{margin-bottom:14px}
-.box .chips{margin-top:0}
-.box .chip{background:var(--bg)}
+/* toolkit */
+.kit{background:var(--blue);color:#fff}
+.kit .lead{color:#dfe5ff}
+.kit .tool{background:#fff;color:#0b0b0d;border-color:#fff}
+.kit .tool small{color:#5a5c63}
+.kit .tool .ab{background:#0b0b0d}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.tool .ab{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:Syne,sans-serif;font-weight:800;font-size:17px;background:var(--dark);color:#fff}
+.tool b{font-weight:600;font-size:15px}
+.tool small{color:var(--mute);font-size:13px;display:block}
+.kit h3{margin:36px 0 14px}
 
-/* edu */
-.edu .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
-.big{font-family:Sora,sans-serif;font-size:clamp(48px,7vw,76px);font-weight:800;color:var(--acc);line-height:1}
-.gpa{height:12px;border-radius:6px;background:var(--line);margin:14px 0 6px;overflow:hidden}
-.gpa span{display:block;height:100%;width:85.75%;background:var(--corn)}
-.small{color:var(--mute);font-size:14px}
-.kv{display:grid;gap:14px}
-.kv div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.kv b{display:block;font-family:Sora,sans-serif;margin-bottom:2px}
-@media(max-width:760px){.edu .wrap{grid-template-columns:1fr}}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.fact strong{display:block;font-family:Syne,sans-serif;font-size:clamp(30px,3.6vw,42px);line-height:1;margin-bottom:8px}
+.fact.r strong{color:var(--red)}
+.fact.b{background:var(--blue);border-color:var(--blue);color:#fff}.fact.b span{color:#dfe5ff}
+.fact span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
 
 /* contact */
-.contact{background:var(--corn);color:#1d1600}
-.contact h2{font-size:clamp(34px,5vw,56px)}
-.contact p{font-size:18px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
-.cards a{display:block;text-decoration:none;background:#fff8dc;border-radius:16px;padding:20px 22px;border:1.5px solid #1d160022}
-.cards a:hover{background:#fff}
-.cards small{display:block;font-size:14px;opacity:.75}
-.cards strong{font-family:Sora,sans-serif;font-size:17px;overflow-wrap:anywhere}
-.contact a:focus-visible{outline-color:#1d1600}
-footer{background:var(--deep);color:#a9c0b1;font-size:14px;padding:22px max(5vw,16px);text-align:center}
+.contact{background:var(--red);color:#fff}
+.contact h2{font-size:clamp(40px,7vw,88px);line-height:.95;margin-bottom:22px}
+.contact p{font-size:19px;color:#fff;opacity:.92}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:36px}
+.cards a{display:block;text-decoration:none;background:#ffffff1f;border:1.5px solid #ffffff40;border-radius:18px;padding:22px;transition:background .2s}
+.cards a:hover{background:#ffffff33}
+.cards small{display:block;font-size:14px;opacity:.85}
+.cards strong{font-family:Syne,sans-serif;font-size:18px;overflow-wrap:anywhere}
+.contact a:focus-visible{outline-color:#fff}
+footer{background:var(--dark);color:#8e9099;font-size:14px;padding:24px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art *{animation:none!important}.btn:hover{transform:none}}
-@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(300px)}}
-@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
-.scan{animation:scan 6s ease-in-out infinite}
-.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.15}}
+@keyframes play{from{left:150px}to{left:calc(100% - 18px)}}
+@media(max-width:820px){@keyframes play{from{left:96px}to{left:calc(100% - 18px)}}}
+@keyframes marq{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Main">
   <div class="wrap">
-    <b>Tanvir <span>Shuvo</span></b>
-    <div class="links">
-      <a href="#about">About</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
-    </div>
+    <a class="logo" href="#top"><i></i>Tanvir Shuvo</a>
+    <div class="links"><a href="#services">Services</a><a href="#reel">Showreel</a><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#about">About</a></div>
+    <a class="cta" href="#contact">Contact</a>
   </div>
 </nav>
 
-<header class="band hero">
+<header class="band hero" id="top">
   <div class="wrap">
     <div>
-      <div class="role">Machine learning · Motion design · Video</div>
-      <h1>Md Tanvir Ahmed Shuvo</h1>
-      <p>Computer Science &amp; Engineering graduate who trained a neural network to spot disease on corn leaves, and now makes motion graphics and videos for brands in Dhaka. I'm working toward the place where computation meets biology.</p>
+      <div class="tag"><i></i>Now at SkyCommerce · Dhaka</div>
+      <h1>Md Tanvir Ahmed Shuvo<span>Motion designer &amp; video editor</span></h1>
+      <p>Motion graphics, promotional videos and short-form reels for e-commerce, education and brand campaigns, cut and animated in After Effects and Premiere Pro.</p>
       <div class="btns">
-        <a class="btn main" href="https://drive.google.com/drive/folders/1H7ge1ZLA7cAHyEKePxEFjhUFHJQSznrO" target="_blank" rel="noopener">Watch my video work</a>
-        <a class="btn" href="#research">See the ML project</a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </div>
-      <div class="facts">
-        <div><strong>3.43</strong>CGPA out of 4.00</div>
-        <div><strong>4</strong>leaf classes in my CNN</div>
-        <div><strong>BSc</strong>CSE, Daffodil Int'l University</div>
+        <a class="btn main" href="https://drive.google.com/drive/folders/1H7ge1ZLA7cAHyEKePxEFjhUFHJQSznrO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg>Watch my work</a>
+        <a class="btn" href="#contact">Start a project</a>
       </div>
     </div>
+    <div class="player">
+      <div class="word" aria-hidden="true">MOTION<br>VIDEO</div>
+      <img src="me-cut.webp" alt="Portrait of Md Tanvir Ahmed Shuvo in a navy suit" width="440" height="653">
+      <div class="hud tl mono"><span class="rec"></span>REC</div>
+      <div class="hud tr mono">4K · 25fps</div>
+      <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      <div class="hud bl mono"><span id="tc">00:00:00:00</span><span>Shuvo_v3_final.mp4</span></div>
+    </div>
+  </div>
 
-    <svg class="art" viewBox="0 0 520 520" role="img" aria-label="Illustration of a corn leaf being scanned by a convolutional neural network, with detection boxes on diseased spots">
-      <defs>
-        <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd06a"/><stop offset="1" stop-color="#3f8f45"/></linearGradient>
-        <linearGradient id="lf2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f7438"/><stop offset="1" stop-color="#4f9e4b"/></linearGradient>
-        <linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c230" stop-opacity="0"/><stop offset="1" stop-color="#f2c230" stop-opacity=".55"/></linearGradient>
-        <clipPath id="frame"><rect x="60" y="40" width="400" height="400" rx="26"/></clipPath>
-      </defs>
-      <!-- frame / screen -->
-      <rect x="60" y="40" width="400" height="400" rx="26" fill="#0a2318" stroke="#2c5c42" stroke-width="2"/>
-      <g clip-path="url(#frame)">
-        <g stroke="#ffffff10">
-          <path d="M60 90h400M60 140h400M60 190h400M60 240h400M60 290h400M60 340h400M60 390h400M110 40v400M160 40v400M210 40v400M260 40v400M310 40v400M360 40v400M410 40v400"/>
-        </g>
-        <!-- leaf -->
-        <ellipse cx="270" cy="470" rx="180" ry="18" fill="#000" opacity=".25"/>
-        <path d="M120 450 C150 330 230 170 400 70 C380 200 300 360 160 460 Z" fill="url(#lf)"/>
-        <path d="M120 450 C230 360 310 230 400 70 C300 360 260 400 160 460 Z" fill="url(#lf2)" opacity=".75"/>
-        <path d="M128 452 C210 350 300 220 398 74" stroke="#d9f0b8" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <g stroke="#bfe39b" stroke-width="1.2" opacity=".55" fill="none">
-          <path d="M175 380 C200 360 215 350 240 345"/><path d="M215 320 C240 300 262 292 290 288"/><path d="M262 250 C285 232 305 225 332 222"/><path d="M305 185 C325 170 345 163 370 160"/>
-          <path d="M175 380 C170 400 168 415 172 430"/><path d="M215 320 C205 345 200 365 202 385"/><path d="M262 250 C250 280 245 300 246 320"/>
-        </g>
-        <!-- disease spots -->
-        <g fill="#c8662d"><ellipse cx="236" cy="300" rx="9" ry="5" transform="rotate(-40 236 300)"/><ellipse cx="252" cy="290" rx="6" ry="3.5" transform="rotate(-40 252 290)"/><ellipse cx="226" cy="316" rx="5" ry="3" transform="rotate(-40 226 316)"/></g>
-        <g fill="#8a5a2b" opacity=".9"><ellipse cx="330" cy="196" rx="13" ry="4" transform="rotate(-50 330 196)"/><ellipse cx="318" cy="214" rx="9" ry="3" transform="rotate(-50 318 214)"/></g>
-        <!-- scan line -->
-        <g class="scan"><rect x="60" y="20" width="400" height="60" fill="url(#sc)"/><rect x="60" y="78" width="400" height="2.5" fill="#f2c230"/></g>
-      </g>
-      <!-- detection boxes -->
-      <g fill="none" stroke="#f2c230" stroke-width="2.5">
-        <rect x="204" y="268" width="70" height="66" rx="6"/>
-        <rect x="296" y="168" width="64" height="70" rx="6"/>
-      </g>
-      <g font-family="Inter,sans-serif" font-size="13" font-weight="600">
-        <rect x="204" y="244" width="94" height="22" rx="5" fill="#f2c230"/><text x="212" y="260" fill="#1d1600">disease found</text>
-        <rect x="296" y="144" width="94" height="22" rx="5" fill="#f2c230"/><text x="304" y="160" fill="#1d1600">disease found</text>
-      </g>
-      <!-- network layers -->
-      <g transform="translate(0 0)">
-        <g fill="#f2c230" class="pulse"><circle cx="30" cy="150" r="7"/><circle cx="30" cy="190" r="7"/><circle cx="30" cy="230" r="7"/><circle cx="30" cy="270" r="7"/></g>
-        <path d="M37 150 60 200M37 190 60 200M37 230 60 240M37 270 60 240" stroke="#f2c230" stroke-opacity=".5"/>
-      </g>
-      <g font-family="Inter,sans-serif" font-size="14" fill="#cfe0d5">
-        <text x="60" y="476">Input image → CNN</text>
-        <text x="460" y="476" text-anchor="end" fill="#f2c230" font-weight="600">TensorFlow · Keras</text>
-      </g>
-      <g font-family="Sora,sans-serif" font-size="12" fill="#cfe0d5">
-        <rect x="372" y="380" width="78" height="44" rx="10" fill="#0d2b1e" stroke="#2c5c42"/>
-        <text x="383" y="398">classes</text><text x="383" y="415" fill="#fff" font-weight="700" font-size="15">3 + healthy</text>
-      </g>
-    </svg>
+  <div class="wrap tlrow">
+    <div class="tlwrap" aria-label="Decorative editing timeline">
+      <div class="tlhead mono"><span>Timeline · Brand reel</span><span id="tc2">00:00:00:00</span></div>
+      <div class="tracks" id="tracks"></div>
+    </div>
   </div>
 </header>
 
-<section id="about" class="band about">
+<div class="marq" aria-hidden="true"><div id="mq"></div><div id="mq2"></div></div>
+
+<section class="band" id="services">
   <div class="wrap">
-    <img class="photo" src="photo.webp" alt="Portrait of Md Tanvir Ahmed Shuvo" width="220" height="220">
-    <div>
-      <h2>About me</h2>
-      <p>I'm a Computer Science and Engineering graduate (CGPA 3.43/4.00) with hands-on machine learning experience, including a CNN-based plant disease detection system built with Python, TensorFlow and Keras.</p>
-      <p>Today I work in digital media, where I combine technical and visual skills every day: motion graphics, promotional videos and short-form reels for brands.</p>
-      <p>My goal is to work at the intersection of computation and biology, using data science, machine learning and modelling to better understand living systems.</p>
-      <div class="chips"><span class="chip">Based in Dhaka, Bangladesh</span><span class="chip">Bengali (native)</span><span class="chip">English (degree taught in English)</span></div>
-    </div>
+    <h2>What I do</h2>
+    <p class="lead">From a raw brief to a finished, on-brand video, ready for every platform.</p>
+    <div class="svc" id="svc"></div>
   </div>
 </section>
 
-<section id="research" class="band research">
+<section class="band reel" id="reel">
   <div class="wrap">
-    <div class="meta">Research project · Aug 2020 – Jan 2021</div>
-    <h2>Corn leaf disease detection using a CNN</h2>
-    <p class="lead">Undergraduate final-year project at Daffodil International University: an image classifier that detects three corn leaf diseases and tells them apart from healthy leaves.</p>
-
-    <div class="pipe">
-      <div class="step"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1d1600" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 7"/></svg></i><h3>Dataset</h3><p>Labelled corn leaf images from Kaggle.</p></div>
-      <div class="step"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1d1600" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h6"/></svg></i><h3>Image processing</h3><p>Prepared the images for training and testing.</p></div>
-      <div class="step"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1d1600" stroke-width="2"><rect x="3" y="3" width="6" height="18" rx="1"/><rect x="11" y="6" width="4" height="12" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1"/></svg></i><h3>CNN model</h3><p>Built and trained in Python with TensorFlow and Keras.</p></div>
-      <div class="step"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1d1600" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg></i><h3>Classification</h3><p>Tuned for the best accuracy on training and test data.</p></div>
-    </div>
-
-    <div class="res-grid">
-      <div>
-        <h3 style="margin-bottom:14px">What I did</h3>
-        <ul>
-          <li>Built an image-classification system that detects three corn leaf diseases and distinguishes them from healthy leaves.</li>
-          <li>Trained and tested a Convolutional Neural Network in Python with TensorFlow and Keras, using a Kaggle image dataset.</li>
-          <li>Tuned the model for maximum detection accuracy across training and test data.</li>
-        </ul>
+    <a class="reelcard" href="https://drive.google.com/drive/folders/1H7ge1ZLA7cAHyEKePxEFjhUFHJQSznrO" target="_blank" rel="noopener">
+      <div class="screen">
+        <div class="bars"><span style="background:#fff"></span><span style="background:#0b0b0d"></span><span style="background:#ff3b2f"></span><span style="background:#2448ff"></span><span style="background:#fff"></span><span style="background:#2448ff"></span><span style="background:#0b0b0d"></span></div>
+        <div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3v18l15-9z"/></svg></div>
       </div>
-      <div>
-        <h3 style="margin-bottom:14px">What the model sorts</h3>
-        <div class="classes">
-          <div class="cls"><b>Disease 1</b><span style="background:#c8662d"></span></div>
-          <div class="cls"><b>Disease 2</b><span style="background:#8a5a2b"></span></div>
-          <div class="cls"><b>Disease 3</b><span style="background:#e0a43a"></span></div>
-          <div class="cls"><b>Healthy leaf</b><span style="background:#5fae5a"></span></div>
-        </div>
+      <div class="reeltxt">
+        <h2>Showreel &amp; selected work</h2>
+        <p>Promos, reels, motion graphics and social creatives, collected in one folder. Open it to watch the videos in full quality.</p>
+        <span class="go">Open the video portfolio →</span>
       </div>
-    </div>
+    </a>
   </div>
 </section>
 
-<section id="experience" class="band">
+<section class="band" id="experience">
   <div class="wrap">
     <h2>Experience</h2>
-    <p class="lead">From interface design at a tech company to full-time motion design and video editing.</p>
-    <div class="tl">
-      <div class="axis" id="axis"></div>
-      <div id="jobs"></div>
-    </div>
+    <p class="lead">Full-time, on-site roles at studios and brands across Dhaka.</p>
+    <div class="axis" id="axis"></div>
+    <div id="jobs"></div>
   </div>
 </section>
 
-<section id="skills" class="band skills">
+<section class="band kit" id="toolkit">
   <div class="wrap">
-    <h2>Skills</h2>
-    <p class="lead">Code and models on one side, design and video tools on the other.</p>
-    <div class="sk" id="sk"></div>
+    <h2>Toolkit</h2>
+    <p class="lead">The software I animate, edit and design with every day.</p>
+    <div class="tools" id="tools"></div>
+    <h3>AI tools I use</h3>
+    <div class="tools" id="ai"></div>
   </div>
 </section>
 
-<section id="education" class="band edu">
+<section class="band about" id="about">
   <div class="wrap">
     <div>
-      <h2>Education</h2>
-      <h3 style="margin-top:18px">BSc in Computer Science &amp; Engineering</h3>
-      <p class="small" style="font-size:16px">Daffodil International University, Dhaka · 2017 – 2021 · taught in English</p>
-      <div class="big" style="margin-top:22px">3.43</div>
-      <div class="gpa" aria-hidden="true"><span></span></div>
-      <div class="small">CGPA out of 4.00</div>
+      <h2>A designer who also codes</h2>
+      <p>I have a BSc in Computer Science &amp; Engineering from Daffodil International University. For my final-year project I trained a neural network (CNN) in Python, TensorFlow and Keras to detect diseases on corn leaves.</p>
+      <p>I bring that technical, problem-solving side to every edit and animation, alongside the visual craft.</p>
+      <p>Away from the timeline I'm into data science, gardening and cooking.</p>
     </div>
-    <div class="kv">
-      <div><b>Languages</b>Bengali (native) · English (bachelor's degree completed in English)</div>
-      <div><b>Volunteering</b>DIU Gaming Competition</div>
-      <div><b>Interests</b>Data science, machine learning, gardening, cooking</div>
+    <div class="facts">
+      <div class="fact r"><strong>3</strong><span>studio and brand roles in motion and video</span></div>
+      <div class="fact"><strong>BSc</strong><span>Computer Science &amp; Engineering, 2017 – 2021</span></div>
+      <div class="fact b"><strong>3.43</strong><span>CGPA out of 4.00</span></div>
+      <div class="fact"><strong>2</strong><span>languages: Bengali (native) and English</span></div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="band contact">
+<section class="band contact" id="contact">
   <div class="wrap">
-    <h2>Let's work together</h2>
-    <p>Open to roles in machine learning, data science and computational biology, and to motion design and video projects.</p>
+    <h2>Have a video in mind?</h2>
+    <p>Tell me about your brand, your product or your next campaign.</p>
     <div class="cards">
       <a href="mailto:tanvir.ahmed96421@gmail.com"><small>Email</small><strong>tanvir.ahmed96421@gmail.com</strong></a>
-      <a href="https://www.linkedin.com/in/shuvo-2b5046200" target="_blank" rel="noopener"><small>LinkedIn</small><strong>linkedin.com/in/shuvo-2b5046200</strong></a>
-      <a href="https://drive.google.com/drive/folders/1H7ge1ZLA7cAHyEKePxEFjhUFHJQSznrO" target="_blank" rel="noopener"><small>Video portfolio</small><strong>Google Drive folder</strong></a>
+      <a href="https://www.linkedin.com/in/shuvo-2b5046200" target="_blank" rel="noopener"><small>LinkedIn</small><strong>shuvo-2b5046200</strong></a>
+      <a href="https://drive.google.com/drive/folders/1H7ge1ZLA7cAHyEKePxEFjhUFHJQSznrO" target="_blank" rel="noopener"><small>Video portfolio</small><strong>Google Drive</strong></a>
     </div>
   </div>
 </section>
 
-<footer>© <span id="yr">2026</span> Md Tanvir Ahmed Shuvo · Dhaka, Bangladesh</footer>
+<footer><span>© <span id="yr">2026</span> Md Tanvir Ahmed Shuvo</span><span>Motion design &amp; video editing · Dhaka, Bangladesh</span></footer>
 
 <script>
 {
+  const $=id=>document.getElementById(id);
+  const now=new Date();
+
+  // timeline tracks: [label, clips[[start%,width%,colour,text]], keyframes%]
+  const tracks=[
+    ["Title",[[4,30,"#ffffff","Logo reveal"],[58,34,"#ffffff","Call to action"]],[4,18,34]],
+    ["Motion",[[10,46,"#ff3b2f","Shape animation"],[60,26,"#ff3b2f","Kinetic type"]],[10,30,56,74]],
+    ["Video",[[0,38,"#5b78ff","Product shot A"],[38,30,"#5b78ff","B-roll"],[68,32,"#5b78ff","Product shot B"]],[]],
+    ["Music",[[0,100,"#9aa0ad","Soundtrack · beat-synced"]],[]],
+  ];
+  $('tracks').innerHTML=tracks.map(([n,cl,k])=>`<div class="trk"><b>${n}</b><div class="lane">${cl.map(([l,w,c,t])=>`<span class="clip" style="left:${l}%;width:${w}%;background:${c}">${t}</span>`).join('')}${k.map(x=>`<span class="kf" style="left:${x}%"></span>`).join('')}</div></div>`).join('')+'<span class="ph"></span>';
+
+  // running timecode
+  const t0=performance.now(),pad=n=>String(n).padStart(2,'0');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tick=()=>{const f=Math.floor((performance.now()-t0)/40),s=Math.floor(f/25);
+    const tc=`00:${pad(Math.floor(s/60)%60)}:${pad(s%60)}:${pad(f%25)}`;$('tc').textContent=tc;$('tc2').textContent=tc;
+    if(!reduce)requestAnimationFrame(tick)};
+  tick();
+
+  const mq=["Motion graphics","Video editing","Short-form reels","Promotional videos","Social creatives","Brand storytelling","Thumbnails & banners"];
+  $('mq').innerHTML=$('mq2').innerHTML=mq.map(x=>`<span>${x}</span>`).join('');
+
+  const ic={
+    motion:'<path d="M4 18c4 0 4-12 8-12s4 12 8 12" stroke="#2448ff" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="4" cy="18" r="2" fill="#fff"/><circle cx="20" cy="18" r="2" fill="#fff"/>',
+    edit:'<rect x="3" y="6" width="18" height="12" rx="2" stroke="#fff" stroke-width="2" fill="none"/><path d="M10 9v6l5-3z" fill="#ff3b2f"/>',
+    reels:'<rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="#fff" stroke-width="2" fill="none"/><path d="M11 9v6l4-3z" fill="#ff3b2f"/>',
+    social:'<rect x="3" y="3" width="8" height="8" rx="2" fill="#ff3b2f"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="#fff" stroke-width="2" fill="none"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="#fff" stroke-width="2" fill="none"/><rect x="13" y="13" width="8" height="8" rx="2" stroke="#fff" stroke-width="2" fill="none"/>',
+    brand:'<path d="M4 20V8l8-4 8 4v12" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="12" cy="13" r="3" fill="#ff3b2f"/>',
+    design:'<path d="M4 20l4-1 11-11-3-3L5 16z" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M14 6l3 3" stroke="#2448ff" stroke-width="2.2"/>'
+  };
+  const svc=[
+    ["motion","Motion graphics","Animated logos, kinetic typography, explainers and animated product highlights."],
+    ["edit","Promotional video editing","Story-led cuts with pacing, colour, sound and captions that sell the product."],
+    ["reels","Short-form reels","Vertical videos for Reels, TikTok and Shorts, built to stop the scroll."],
+    ["social","Social media creatives","Posts, thumbnails, banners and ad creatives that stay true to the brand."],
+    ["brand","Brand content","Visual storytelling for campaigns and digital platforms, consistent across every video."],
+    ["design","UI & graphic design","Interface and graphic design, from my time in a development team."]
+  ];
+  $('svc').innerHTML=svc.map(([i,h,p])=>`<div class="s"><div class="ic"><svg viewBox="0 0 24 24">${ic[i]}</svg></div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
   const jobs=[
-    {t:"Motion Designer & Video Editor",c:"SkyCommerce, Uttara, Dhaka",d:"Oct 2026 – Present",s:[2026,9],e:null,p:"Create motion graphics and edit promotional videos and short-form reels for the company's e-commerce brands."},
-    {t:"Video Editor & Graphic Designer",c:"Maximus Education and Migration, Banani, Dhaka",d:"Jul 2026 – Sep 2026",s:[2026,6],e:[2026,8],p:"Produced video content, motion graphics, social media creatives, thumbnails, banners and marketing assets in line with the brand identity."},
+    {t:"Motion Designer & Video Editor",c:"SkyCommerce, Uttara",d:"Oct 2026 – Present",s:[2026,9],e:null,p:"Create motion graphics and edit promotional videos and short-form reels for the company's e-commerce brands."},
+    {t:"Video Editor & Graphic Designer",c:"Maximus Education and Migration, Banani",d:"Jul 2026 – Sep 2026",s:[2026,6],e:[2026,8],p:"Produced video content, motion graphics, social media creatives, thumbnails, banners and marketing assets in line with the brand identity."},
     {t:"Motion Designer & Video Editor",c:"Debuggers Studio, Dhaka",d:"Jan 2026 – Jul 2026",s:[2026,0],e:[2026,6],p:"Delivered motion graphics, video editing and visual storytelling for digital platforms, marketing campaigns and brand content."},
     {t:"Intern, Development & Innovation",c:"Edesh Limited, Dhaka",d:"Aug 2021 – Mar 2022",s:[2021,7],e:[2022,2],p:"Worked in the development and innovation team on interface and graphic design."}
   ];
-  const now=new Date(),m=([y,mo])=>y*12+mo;
-  const start=m([2021,0]),end=Math.max(m([now.getFullYear(),now.getMonth()])+1,m([2027,0])),span=end-start;
-  const years=[];for(let y=2021;y*12<=end;y++)years.push(y);
-  document.getElementById('axis').innerHTML=years.map(y=>`<span>${y}</span>`).join('');
-  document.getElementById('jobs').innerHTML=jobs.map(j=>{
-    const a=m(j.s),b=j.e?m(j.e)+1:m([now.getFullYear(),now.getMonth()])+1;
-    const l=(a-start)/span*100,w=Math.max((b-a)/span*100,1.5);
-    return `<div class="row"><div><h3>${j.t}</h3><div class="co">${j.c}</div><div class="d">${j.d}</div></div>
-      <div class="track" aria-hidden="true"><div class="bar${j.e?'':' now'}" style="left:${l}%;width:${w}%"></div></div><p>${j.p}</p></div>`}).join('');
+  const m=([y,mo])=>y*12+mo,cur=m([now.getFullYear(),now.getMonth()])+1;
+  const start=m([2021,0]),end=Math.max(cur,m([2027,0])),span=end-start;
+  const yrs=[];for(let y=2021;y*12<=end;y++)yrs.push(y);
+  $('axis').innerHTML=yrs.map(y=>`<span>${y}</span>`).join('');
+  $('jobs').innerHTML=jobs.map(j=>{const a=m(j.s),b=j.e?m(j.e)+1:cur,l=(a-start)/span*100,w=Math.max((b-a)/span*100,1.5);
+    return `<div class="row"><div><h3>${j.t}</h3><div class="co">${j.c}</div><div class="d">${j.d}</div></div><div class="track" aria-hidden="true"><div class="bar${j.e?'':' now'}" style="left:${l}%;width:${w}%"></div></div><p>${j.p}</p></div>`}).join('');
 
-  const sk=[
-    ["Programming",["Python","C/C++","Java","JavaScript","PHP","Dart/Flutter","HTML/CSS"]],
-    ["Machine learning",["TensorFlow","Keras","Convolutional Neural Networks","Image data processing"]],
-    ["Creative software",["After Effects","Premiere Pro","Photoshop","Illustrator","InDesign","Figma"]],
-    ["AI & everyday tools",["ChatGPT","Google Gemini","Midjourney","Leonardo AI","Visual Studio Code","MS Office"]]
-  ];
-  document.getElementById('sk').innerHTML=sk.map(([h,l])=>`<div class="box"><h3>${h}</h3><div class="chips">${l.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('');
-  document.getElementById('yr').textContent=now.getFullYear();
+  const tool=([a,n,u])=>`<div class="tool"><span class="ab">${a}</span><div><b>${n}</b><small>${u}</small></div></div>`;
+  $('tools').innerHTML=[["Ae","After Effects","Motion graphics"],["Pr","Premiere Pro","Video editing"],["Ps","Photoshop","Image editing"],["Ai","Illustrator","Vector design"],["Id","InDesign","Layout"],["Fg","Figma","UI design"]].map(tool).join('');
+  $('ai').innerHTML=[["Gp","ChatGPT","Scripts & ideas"],["Ge","Google Gemini","Research"],["Mj","Midjourney","Image generation"],["Le","Leonardo AI","Image generation"]].map(tool).join('');
+
+  $('yr').textContent=now.getFullYear();
 }
 </script>
 </body>
