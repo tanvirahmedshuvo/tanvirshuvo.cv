@@ -1,12 +1,16 @@
 'use client';
 import Reveal from './Reveal';
 import Label from './Label';
+import PhotoSlider from './PhotoSlider';
 
 export default function About() {
   return (
     <section className="about sec" id="about">
       <div className="about-grid">
-        <Reveal><Label>About me</Label></Reveal>
+        <div className="about-side">
+          <Reveal><Label>About me</Label></Reveal>
+          <Reveal delay={0.08}><PhotoSlider /></Reveal>
+        </div>
         <div>
           <Reveal as="p" className="about-big">
             Hey, I’m Tanvir Ahmed Shuvo, a motion designer and video editor from Dhaka. I turn products, ideas and brands into videos people actually watch: kinetic type, animated UI, product promos and reels with a clear story and a strong hook.

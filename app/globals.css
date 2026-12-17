@@ -500,3 +500,25 @@ p { text-wrap: pretty; }
 @media (max-width: 760px) { .more-wrap { grid-template-columns: 1fr; } }
 /* hero copy stays readable where it meets the ring */
 .hero-left .tagline, .hero-left .trusted { text-shadow: 0 2px 18px #000, 0 0 2px #000; }
+
+/* about: photo slider */
+.about-grid { align-items: start; }
+.about-side { position: sticky; top: 100px; }
+.pslider { width: min(100%, 400px); outline: none; }
+.ps-frame { position: relative; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: #141416; border: 1px solid var(--line); isolation: isolate; touch-action: pan-y; box-shadow: 0 40px 80px -40px #000; }
+.ps-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: grab; user-select: none; }
+.ps-frame img:active { cursor: grabbing; }
+.ps-frame::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, #000a); pointer-events: none; z-index: 1; }
+.ps-count { position: absolute; left: 16px; top: 16px; z-index: 2; padding: 6px 10px; border-radius: 999px; background: #000a; backdrop-filter: blur(8px); }
+.ps-arrows { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: flex; gap: 8px; }
+.ps-arrows button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #ffffff40; background: #0a0a0b99; backdrop-filter: blur(8px); color: #fff; font-size: 16px; transition: background .3s, color .3s, transform .3s var(--ease); }
+.ps-arrows button:hover { background: #fff; color: #0a0a0b; transform: scale(1.06); }
+.ps-dots { display: flex; gap: 6px; margin-top: 14px; }
+.ps-dots button { position: relative; flex: 1; height: 4px; padding: 0; border: 0; border-radius: 4px; background: #ffffff26; overflow: hidden; }
+.ps-dots button::before { content: ""; position: absolute; inset: -10px 0; }
+.ps-dots button.on { background: #ffffff40; }
+.ps-fill { position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: ps-fill linear forwards; }
+.ps-fill.hold { animation: none; transform: scaleX(1); }
+@keyframes ps-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 860px) { .about-side { position: static; } .pslider { width: 100%; max-width: 420px; margin: 0 auto 28px; } }
+@media (prefers-reduced-motion: reduce) { .ps-dots button.on { background: var(--accent); } }

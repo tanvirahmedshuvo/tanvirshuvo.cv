@@ -1,0 +1,62 @@
+'use client';
+import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+
+const photos = [
+  { src: '/photos/shuvo-1.webp', alt: 'Md Tanvir Ahmed Shuvo in a green panjabi, smiling at the camera' },
+  { src: '/photos/shuvo-2.webp', alt: 'Md Tanvir Ahmed Shuvo in a navy blazer and sunglasses' },
+  { src: '/photos/shuvo-3.webp', alt: 'Md Tanvir Ahmed Shuvo in a navy blazer in front of a flower wall' },
+];
+const DELAY = 4500;
+
+/** Photo slider: autoplays, pauses on hover or focus, swipe or arrows to move. */
+export default function PhotoSlider() {
+  const reduce = useReducedMotion();
+  const [[i, dir], set] = useState<[number, number]>([0, 1]);
+  const [paused, setPaused] = useState(false);
+  const go = useCallback((d: number) => set(([c]) => [(c + d + photos.length) % photos.length, d]), []);
+  const to = (n: number) => set(([c]) => [n, n > c ? 1 : -1]);
+
+  useEffect(() => {
+    if (paused || reduce) return;
+    const t = setTimeout(() => go(1), DELAY);
+    return () => clearTimeout(t);
+  }, [i, paused, reduce, go]);
+
+  return (
+    <div className="pslider" role="region" aria-roledescription="carousel" aria-label="Photos of Md Tanvir Ahmed Shuvo"
+      onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
+      onKeyDown={e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); }}>
+      <div className="ps-frame">
+        {/* preload the others so slides change instantly */}
+        {photos.map(p => <link key={p.src} rel="preload" as="image" href={p.src} />)}
+        <AnimatePresence initial={false} custom={dir}>
+          <motion.img key={i} src={photos[i].src} alt={photos[i].alt} width={960} height={1200} draggable={false}
+            custom={dir}
+            variants={{
+              enter: (d: number) => ({ x: reduce ? 0 : `${d * 100}%`, scale: 1.08, opacity: reduce ? 0 : 1 }),
+              show: { x: '0%', scale: 1, opacity: 1 },
+              exit: (d: number) => ({ x: reduce ? 0 : `${d * -30}%`, scale: 0.94, opacity: 0 }),
+            }}
+            initial="enter" animate="show" exit="exit"
+            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+            drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25}
+            onDragEnd={(_, info) => { if (info.offset.x < -60) go(1); else if (info.offset.x > 60) go(-1); }} />
+        </AnimatePresence>
+        <span className="ps-count mono" aria-live="polite">{String(i + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}</span>
+        <div className="ps-arrows">
+          <button onClick={() => go(-1)} aria-label="Previous photo">←</button>
+          <button onClick={() => go(1)} aria-label="Next photo">→</button>
+        </div>
+      </div>
+      <div className="ps-dots" role="tablist" aria-label="Choose photo">
+        {photos.map((p, n) => (
+          <button key={p.src} role="tab" aria-selected={n === i} aria-label={`Photo ${n + 1}`} onClick={() => to(n)} className={n === i ? 'on' : ''}>
+            {n === i && !reduce && <span key={`${i}-${paused}`} className={`ps-fill${paused ? ' hold' : ''}`} style={{ animationDuration: `${DELAY}ms` }} />}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
