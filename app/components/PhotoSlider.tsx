@@ -3,9 +3,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 const photos = [
-  { src: '/photos/shuvo-1.webp', alt: 'Md Tanvir Ahmed Shuvo in a green panjabi, smiling at the camera' },
-  { src: '/photos/shuvo-2.webp', alt: 'Md Tanvir Ahmed Shuvo in a navy blazer and sunglasses' },
-  { src: '/photos/shuvo-3.webp', alt: 'Md Tanvir Ahmed Shuvo in a navy blazer in front of a flower wall' },
+  { src: '/photos/shuvo-1.webp', alt: 'Md Tanvir Ahmed Shuvo in a navy checked blazer and black shirt, smiling' },
+  { src: '/photos/shuvo-2.webp', alt: 'Md Tanvir Ahmed Shuvo in a green panjabi, hands clasped, smiling at the camera' },
+  { src: '/photos/shuvo-3.webp', alt: 'Md Tanvir Ahmed Shuvo in a navy suit and white shirt' },
+  { src: '/photos/shuvo-4.webp', alt: 'Md Tanvir Ahmed Shuvo in a navy suit and sunglasses' },
 ];
 const DELAY = 4500;
 
