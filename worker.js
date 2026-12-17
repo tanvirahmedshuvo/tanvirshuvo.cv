@@ -41,8 +41,12 @@ const SECURITY = {
   'cross-origin-resource-policy': 'same-origin',
 };
 
-function notFound() {
-  return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', ...SECURITY } });
+async function notFound() {
+  // The site's own "page not found" page, with a 404 status so search engines drop the address.
+  const page = await fetch(SRC + '/404.html', { cf: { cacheEverything: true, cacheTtl: 3600 } });
+  const body = page.ok ? page.body : 'Not found';
+  const type = page.ok ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8';
+  return new Response(body, { status: 404, headers: { 'content-type': type, 'cache-control': 'public, max-age=300', ...SECURITY } });
 }
 
 export default {
@@ -58,6 +62,19 @@ export default {
 
     let path;
     try { path = decodeURIComponent(url.pathname); } catch { return notFound(); }
+
+    // One address per page, so search engines never see duplicates:
+    // /videos -> /videos/ and /index.html or /videos/index.html -> the folder address.
+    const last = url.pathname.split('/').pop();
+    if (url.pathname.endsWith('/index.html')) {
+      url.pathname = url.pathname.slice(0, -'index.html'.length);
+      return Response.redirect(url.toString(), 301);
+    }
+    if (last && !last.includes('.')) {
+      url.pathname += '/';
+      return Response.redirect(url.toString(), 301);
+    }
+
     if (path.endsWith('/')) path += 'index.html';
     else if (!path.split('/').pop().includes('.')) path += '/index.html';
     if (path.includes('..') || /\/\./.test(path) || HIDDEN.has(path)) return notFound();

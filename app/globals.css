@@ -651,3 +651,8 @@ html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(v
   body::before { content: ''; position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 150; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); animation: read-progress linear both; animation-timeline: scroll(root); pointer-events: none; }
   @keyframes read-progress { to { transform: scaleX(1); } }
 }
+/* 404 page */
+.nf { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 40px var(--pad); text-align: center; }
+.nf-code { color: var(--accent); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.nf h1 { font-size: clamp(44px, 8vw, 120px); line-height: .95; max-width: 14ch; }
+.nf .muted { font-size: 17px; }
