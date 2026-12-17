@@ -481,3 +481,22 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
 @keyframes in-up { from { opacity: 0; transform: translateY(40px); } }
 @keyframes in-fade { from { opacity: 0; transform: translateX(-16px); } }
 @media (prefers-reduced-motion: reduce) { .in-rise, .in-up, .in-fade { animation: none; } }
+
+/* ===== design polish ===== */
+/* headings break into even lines instead of leaving one word alone */
+h1, h2, h3, .about-big, .tagline { text-wrap: balance; }
+p { text-wrap: pretty; }
+/* calmer rhythm between sections */
+.sec { padding-block: clamp(70px, 8vw, 120px); }
+/* about intro: still big, but easier to read */
+.about-big { font-size: clamp(24px, 2.3vw, 36px); line-height: 1.22; max-width: 34ch; }
+/* process: big numbers sit behind the list, never on top of it */
+.step { min-height: 320px; }
+.step > *:not(.step-n) { position: relative; z-index: 1; }
+.step-n { z-index: 0; opacity: .32; }
+/* the two "more" links side by side on wide screens */
+.more-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.more-wrap .all-btn { margin-bottom: 0; }
+@media (max-width: 760px) { .more-wrap { grid-template-columns: 1fr; } }
+/* hero copy stays readable where it meets the ring */
+.hero-left .tagline, .hero-left .trusted { text-shadow: 0 2px 18px #000, 0 0 2px #000; }
