@@ -62,8 +62,8 @@ const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '
 const clean = (v, max) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n').trim().slice(0, max) : '');
 
 // At most 5 messages per visitor per hour, counted in the edge cache.
-async function overLimit(ip) {
-  const key = new Request(`${SITE}/__ratelimit/contact/${encodeURIComponent(ip)}`);
+async function overLimit(ip, bucket = 'contact') {
+  const key = new Request(`${SITE}/__ratelimit/${bucket}/${encodeURIComponent(ip)}`);
   const cache = caches.default;
   const hit = await cache.match(key);
   const n = hit ? Number(await hit.text()) || 0 : 0;
@@ -179,12 +179,12 @@ function thankYouHtml({ first, msgHtml, kinds }) {
 }
 
 // The thank-you email: Resend if a key is saved, otherwise Cloudflare's send_email binding.
-async function sendReply(env, { to, subject, text, html }) {
+async function sendReply(env, { to, subject, text, html, headers }) {
   if (env.RESEND_API_KEY) {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: `Md Tanvir Ahmed Shuvo <${SENDER}>`, to: [to], reply_to: OWNER, subject, text, html }),
+      body: JSON.stringify({ from: `Md Tanvir Ahmed Shuvo <${SENDER}>`, to: [to], reply_to: OWNER, subject, text, html, ...(headers ? { headers } : {}) }),
     });
     if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`);
     return;
@@ -263,6 +263,193 @@ async function contact(req, env) {
   return json({ ok: true, autoReply });
 }
 
+// ---- Newsletter: POST /api/subscribe, GET/POST /api/unsubscribe ----
+// Subscribers are saved as contacts in Resend (Audience), so Tanvir can send
+// newsletters from the Resend dashboard (Broadcasts). Tanvir also gets an email for each new subscriber,
+// so the list is never lost even if Resend refuses the save.
+const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
+
+async function resendApi(env, method, path, body) {
+  const r = await fetch('https://api.resend.com' + path, {
+    method,
+    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await r.text();
+  return { ok: r.ok, status: r.status, text };
+}
+
+// Save or re-subscribe a contact. Returns '' on success, or the reason it failed.
+async function saveContact(env, email) {
+  if (!env.RESEND_API_KEY) return 'no Resend key';
+  const made = await resendApi(env, 'POST', '/contacts', { email, unsubscribed: false });
+  if (made.ok) return '';
+  // Already on the list (perhaps unsubscribed earlier): subscribe again.
+  const upd = await resendApi(env, 'PATCH', `/contacts/${encodeURIComponent(email)}`, { unsubscribed: false });
+  if (upd.ok) return '';
+  return `Resend ${made.status}: ${made.text.slice(0, 200)}`;
+}
+
+// Unsubscribe links carry a signature, so nobody can unsubscribe someone else.
+async function signEmail(env, email) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('unsub:' + (env.RESEND_API_KEY || SITE)),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(email.toLowerCase()));
+  return [...new Uint8Array(mac)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function unsubUrl(env, email) {
+  return `${SITE}/api/unsubscribe?e=${encodeURIComponent(email)}&t=${await signEmail(env, email)}`;
+}
+
+function welcomeHtml(unsub) {
+  const F = "font-family:Inter,'Segoe UI',Arial,Helvetica,sans-serif";
+  const D = "font-family:Antonio,'Arial Narrow','Helvetica Neue',Arial,sans-serif";
+  const M = "font-family:'JetBrains Mono',Menlo,Consolas,'Courier New',monospace";
+  const item = (n, t, sub) => `<tr><td valign="top" width="54" style="${M};font-size:12px;letter-spacing:1px;color:#ff3b2f;padding:14px 0 0">${n}</td>
+    <td style="padding:14px 0 0;border-bottom:1px solid #26262c"><div style="${F};font-size:15px;font-weight:700;color:#fff">${t}</div>
+    <div style="${F};font-size:14px;line-height:1.5;color:#a3a3ab;padding:3px 0 14px">${sub}</div></td></tr>`;
+  const work = (img, title, sub) => `<td width="50%" valign="top" style="padding:0 6px">
+      <a href="${SITE}/videos/" style="text-decoration:none"><img src="${IMG}/${img}" width="258" alt="${title}: ${sub}" style="display:block;width:100%;max-width:258px;height:auto;border:0;border-radius:12px"></a>
+      <div style="${F};font-size:13px;color:#a3a3ab;padding-top:8px">${sub}</div></td>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>You're on the list</title>
+<style>@media (max-width:620px){.px{padding-left:20px!important;padding-right:20px!important}.stack td{display:block!important;width:100%!important;padding:0 0 16px!important}.h1{font-size:34px!important}}</style></head>
+<body style="margin:0;padding:0;background:#08080a" bgcolor="#08080a">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Thanks for subscribing. New reels, motion pieces and behind-the-scenes, a few times a month at most.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#08080a" style="background:#08080a"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px">
+<tr><td style="padding:0 4px 14px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>
+  <td style="${D};font-size:20px;letter-spacing:1px;color:#ffffff;font-weight:700">TANVIR<span style="color:#ff3b2f">.</span></td>
+  <td align="right" style="${M};font-size:11px;letter-spacing:1.5px;color:#7a7a82">THE CUT &middot; NEWSLETTER</td></tr></table></td></tr>
+<tr><td bgcolor="#141417" style="background:#141417;border:1px solid #26262c;border-radius:20px;overflow:hidden">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tr><td class="px" style="padding:38px 40px 6px">
+  <div style="${M};font-size:12px;letter-spacing:2px;color:#ff3b2f">&#9679; SUBSCRIBED &middot; WELCOME ABOARD</div>
+  <h1 class="h1" style="margin:12px 0 0;${D};font-size:44px;line-height:1.05;font-weight:700;color:#ffffff;text-transform:uppercase">You're on the list. Welcome to the cut.</h1>
+  <p style="margin:18px 0 0;${F};font-size:16px;line-height:1.65;color:#d6d6db">Thanks for subscribing! I'm Tanvir, a motion designer and video editor from Dhaka. A few times a month at most, I'll send you:</p>
+</td></tr>
+<tr><td class="px" style="padding:8px 40px 0"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+  ${item('01', 'Fresh work', 'New reels, promos and motion pieces, the moment they are out.')}
+  ${item('02', 'Behind the edit', 'How a video was planned, cut and animated.')}
+  ${item('03', 'Open slots', 'When I can take new projects, so you can book first.')}
+</table></td></tr>
+<tr><td class="px" style="padding:30px 34px 0">
+  <div style="${M};font-size:11px;letter-spacing:2px;color:#7a7a82;padding:0 6px 12px">START HERE</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="stack"><tr>
+    ${work('work-proofwp-v1.jpg', 'ProofWP', 'SaaS launch &middot; motion graphics')}
+    ${work('work-reelwp-v1.jpg', 'ReelWP', 'Product promo &middot; UI animation')}
+  </tr></table>
+</td></tr>
+<tr><td align="center" style="padding:26px 40px 34px">
+  <a href="${SITE}/videos/" style="display:inline-block;background:#ff3b2f;color:#ffffff;${F};font-size:15px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px">Watch all my work &rarr;</a>
+  <p style="margin:18px 0 0;${F};font-size:14px;line-height:1.6;color:#a3a3ab">Have a project in mind? Just reply to this email.</p>
+</td></tr>
+</table></td></tr>
+<tr><td align="center" style="padding:22px 10px 6px;${F};font-size:13px">
+  <a href="${SITE}/" style="color:#ffffff;text-decoration:none">Portfolio</a> <span style="color:#3a3a42">&nbsp;/&nbsp;</span>
+  <a href="${LINKS.upwork}" style="color:#ffffff;text-decoration:none">Upwork</a> <span style="color:#3a3a42">&nbsp;/&nbsp;</span>
+  <a href="${LINKS.linkedin}" style="color:#ffffff;text-decoration:none">LinkedIn</a>
+</td></tr>
+<tr><td align="center" style="padding:6px 20px 0;${F};font-size:12px;line-height:1.6;color:#6a6a72">You're getting this because you subscribed at tanvirshuvo.cv.<br>
+<a href="${esc(unsub)}" style="color:#9a9aa2">Unsubscribe</a> any time with one click.</td></tr>
+</table></td></tr></table></body></html>`;
+}
+
+async function subscribe(req, env) {
+  if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
+  const origin = req.headers.get('origin');
+  if (origin && origin !== SITE) return json({ ok: false, error: 'Not allowed' }, 403);
+  if (!(req.headers.get('content-type') || '').includes('application/json')) return json({ ok: false, error: 'Bad request' }, 415);
+  const raw = await req.text();
+  if (raw.length > 2000) return json({ ok: false, error: 'Bad request' }, 413);
+  let d;
+  try { d = JSON.parse(raw); } catch { return json({ ok: false, error: 'Bad request' }, 400); }
+  if (d.website || Number(d.elapsed) < 1500) return json({ ok: true });
+
+  const email = clean(d.email, 120).toLowerCase();
+  if (!EMAIL_RE.test(email)) return json({ ok: false, error: 'Please check your email address.' }, 400);
+  const ip = req.headers.get('cf-connecting-ip') || 'unknown';
+  if (await overLimit(ip, 'subscribe')) return json({ ok: false, error: 'Too many tries. Please try again in an hour.' }, 429);
+
+  const problem = await saveContact(env, email);
+  if (problem) console.error('subscribe: contact not saved', problem);
+
+  // Tanvir hears about every new subscriber.
+  let told = true;
+  try {
+    await env.EMAIL.send({
+      from: { email: SENDER, name: 'Portfolio newsletter' },
+      to: OWNER,
+      subject: `New newsletter subscriber: ${email}`,
+      text: `${email} subscribed to your newsletter at tanvirshuvo.cv.\nCountry: ${req.cf?.country || ''}\n${problem ? `\nNote: it was NOT saved to your Resend contacts (${problem}). Add it there by hand.` : '\nSaved to your Resend contacts.'}`,
+      html: emailShell('New newsletter subscriber',
+        `<p style="margin:0 0 12px"><b style="color:#fff">${esc(email)}</b> subscribed at tanvirshuvo.cv.<br><b style="color:#fff">Country:</b> ${esc(req.cf?.country || '')}</p>
+<p style="margin:0;color:${problem ? '#ff8a80' : '#9a9aa2'}">${problem ? `Not saved to your Resend contacts (${esc(problem)}). Add it there by hand.` : 'Saved to your Resend contacts.'}</p>`),
+    });
+  } catch (e) {
+    told = false;
+    console.error('subscribe: owner email failed', e && e.message);
+  }
+  if (problem && !told) return json({ ok: false, error: 'Sorry, that did not work. Please try again later.' }, 502);
+
+  // Welcome email, with a one-click unsubscribe.
+  try {
+    const unsub = await unsubUrl(env, email);
+    await sendReply(env, {
+      to: email,
+      subject: "You're on the list! Welcome to the cut",
+      text: `Thanks for subscribing!\n\nI'm Tanvir, a motion designer and video editor from Dhaka. A few times a month at most, I'll send you new reels and motion pieces, behind-the-edit notes, and news when I have open slots for projects.\n\nStart here: ${SITE}/videos/\n\nHave a project in mind? Just reply to this email.\n\nMd Tanvir Ahmed Shuvo\n${SITE}\n\nUnsubscribe: ${unsub}`,
+      html: welcomeHtml(unsub),
+      headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+    });
+  } catch (e) {
+    console.error('subscribe: welcome email failed', e && e.message);
+  }
+  return json({ ok: true });
+}
+
+function plainPage(title, body, status = 200) {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>${title} · Tanvir</title></head>
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#08080a;color:#e8e8ec;font:16px/1.6 Inter,'Segoe UI',Arial,sans-serif;padding:24px;box-sizing:border-box">
+<main style="max-width:460px;text-align:center"><div style="font:700 22px Antonio,'Arial Narrow',Arial,sans-serif;letter-spacing:1px">TANVIR<span style="color:#ff3b2f">.</span></div>
+<h1 style="font:700 34px/1.1 Antonio,'Arial Narrow',Arial,sans-serif;text-transform:uppercase;margin:28px 0 12px">${title}</h1>${body}</main></body></html>`;
+  return new Response(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...SECURITY } });
+}
+
+async function unsubscribe(req, env) {
+  const url = new URL(req.url);
+  const email = (url.searchParams.get('e') || '').toLowerCase();
+  const t = url.searchParams.get('t') || '';
+  if (!EMAIL_RE.test(email) || t !== await signEmail(env, email)) {
+    return plainPage('Link not valid', `<p style="color:#a3a3ab">This unsubscribe link is broken or out of date. Email <a style="color:#fff" href="mailto:${OWNER}">${OWNER}</a> and I'll take you off the list.</p>`, 400);
+  }
+  // Opening the link only asks; the button (or a mail app's one-click unsubscribe) does it.
+  // Mail scanners open links, so a plain visit must never unsubscribe anyone.
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    return plainPage('Unsubscribe?', `<p style="color:#a3a3ab">Stop newsletter emails to <b style="color:#fff">${esc(email)}</b>?</p>
+<form method="post" action="${esc(url.pathname + url.search)}"><button style="margin-top:14px;font:700 15px Inter,Arial,sans-serif;color:#fff;background:#ff3b2f;border:0;border-radius:999px;padding:14px 28px;cursor:pointer">Yes, unsubscribe me</button></form>
+<p style="margin-top:22px"><a style="color:#a3a3ab" href="${SITE}/">No, take me to the portfolio</a></p>`);
+  }
+  if (req.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: SECURITY });
+  let ok = false;
+  if (env.RESEND_API_KEY) {
+    const r = await resendApi(env, 'PATCH', `/contacts/${encodeURIComponent(email)}`, { unsubscribed: true });
+    ok = r.ok || r.status === 404;
+    if (!r.ok) console.error('unsubscribe failed', r.status, r.text.slice(0, 200));
+  }
+  try {
+    await env.EMAIL.send({
+      from: { email: SENDER, name: 'Portfolio newsletter' }, to: OWNER,
+      subject: `Newsletter unsubscribe: ${email}`,
+      text: `${email} unsubscribed from your newsletter.${ok ? '' : ' Resend could not be updated: mark them unsubscribed there by hand.'}`,
+    });
+    ok = true;
+  } catch (e) { console.error('unsubscribe: owner email failed', e && e.message); }
+  if (!ok) return plainPage('Something went wrong', `<p style="color:#a3a3ab">Please try again, or email <a style="color:#fff" href="mailto:${OWNER}">${OWNER}</a>.</p>`, 502);
+  return plainPage("You're unsubscribed", `<p style="color:#a3a3ab">You won't get newsletter emails from me any more. Sorry to see you go!</p><p style="margin-top:22px"><a style="color:#fff" href="${SITE}/">Back to the portfolio &rarr;</a></p>`);
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -271,6 +458,8 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname === '/api/contact') return contact(req, env);
+    if (url.pathname === '/api/subscribe') return subscribe(req, env);
+    if (url.pathname === '/api/unsubscribe') return unsubscribe(req, env);
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD', ...SECURITY } });
     }

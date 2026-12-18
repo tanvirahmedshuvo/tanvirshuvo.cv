@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import Reveal from './Reveal';
 import ContactForm from './ContactForm';
+import Newsletter from './Newsletter';
 import { links } from '../data';
 
 export default function Contact() {
@@ -29,6 +30,7 @@ export default function Contact() {
       <ul className="ct-socials">
         {socials.map(([t, h]) => <li key={t}><a href={h} target="_blank" rel="noopener">{t}<span>↗</span></a></li>)}
       </ul>
+      <Reveal delay={0.05}><Newsletter /></Reveal>
       <div className="giant" aria-hidden="true"><motion.span initial={reduce ? false : { y: '100%' }} whileInView={{ y: '0%' }} viewport={{ once: true }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}>MD TANVIR AHMED SHUVO</motion.span></div>
       <footer className="foot">
         <span>© {new Date().getFullYear()} Md Tanvir Ahmed Shuvo</span>
