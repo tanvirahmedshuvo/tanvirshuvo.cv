@@ -919,3 +919,30 @@ h1, h2, h3, .about-big, .about-quote, .tagline { text-wrap: balance; }
 @media (max-width: 980px) { .rv-write { grid-template-columns: 1fr; } .rv-how { position: static; } }
 .rv-who > span:nth-child(2) { flex: 1 1 auto; }
 .rv-who time { flex: none; }
+
+/* ---- Responsive & touch polish ---- */
+/* Review page: form and "how it works" side by side only when there is room for both */
+@media (max-width: 1100px) { .rv-write { grid-template-columns: 1fr; } .rv-how { position: static; max-width: 760px; } .rv-how ol { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+.rv-upwork { white-space: normal; }
+/* Phones: homepage shows the 3 newest reviews, "See all" opens the rest */
+.rv-more-phone { display: none; }
+@media (max-width: 700px) {
+  .rv-home .rv-grid > li:nth-child(n+4) { display: none; }
+  .rv-more-phone { display: inline-flex; }
+  .rv-kind { font-size: 12px; }
+  .rv-card blockquote { font-size: 15.5px; }
+}
+/* Touch screens: every button at least about 44px to tap */
+@media (pointer: coarse) {
+  .rv-src { padding: 9px 12px; }
+  .rv-rate label { padding: 4px 3px; }
+  .cf-kinds button { min-height: 44px; }
+  .ct-mail button { min-height: 44px; }
+  .ps-dots button { position: relative; }
+  .ps-dots button::after { content: ""; position: absolute; inset: -18px 0; }
+  .pills a { padding-block: 10px; }
+}
+/* Video filters on phones: fade at the edge shows the row can be swiped */
+@media (max-width: 760px) {
+  .lib-filters { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 28px; }
+}

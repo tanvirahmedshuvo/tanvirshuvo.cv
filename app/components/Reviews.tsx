@@ -62,7 +62,7 @@ export default function Reviews() {
         <Reveal as="h2" delay={0.05}>What clients say</Reveal>
       </div>
       {list && <ReviewSummary list={list} />}
-      {list && list.length > 0 && <ReviewCards list={list} limit={6} />}
+      {list && list.length > 0 && <div className="rv-home"><ReviewCards list={list} limit={6} /></div>}
       {list && list.length === 0 && (
         <Reveal className="rv-empty">
           <Stars n={5} big />
@@ -71,7 +71,7 @@ export default function Reviews() {
       )}
       <Reveal className="rv-actions" delay={0.05}>
         <a className="btn-pill white" href="/reviews/#write" data-cursor="Thanks!">Write a review<span className="arr">↗</span></a>
-        {list && list.length > 6 && <a className="btn-text" href="/reviews/">See all {list.length} reviews<span>↘</span></a>}
+        {list && list.length > 3 && <a className={`btn-text${list.length > 6 ? '' : ' rv-more-phone'}`} href="/reviews/#all">See all {list.length} reviews<span>↘</span></a>}
       </Reveal>
     </section>
   );
