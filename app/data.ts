@@ -132,3 +132,9 @@ export const reels: WorkItem[] = [
     blurb: 'A clean, mint-and-white motivational edit: cut-out presenter, animated clock, phone mock-ups and sticky-note steps.',
     tags: ['Cut-outs', 'Clean motion'], length: '0:30', poster: '/work/reels/goals-edit.webp', src: '/work/reels/goals-edit.mp4', preview: 7 },
 ];
+
+/** A client review. `source: 'upwork'` marks one copied word for word from Tanvir's Upwork profile. */
+export type Review = { id: string; name: string; role: string; kind: string; rating: number; text: string; date: string; source?: 'upwork' };
+
+/** Best reviews from Upwork, copied exactly as clients wrote them (shown first, with an Upwork badge). */
+export const upworkReviews: Review[] = [];

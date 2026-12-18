@@ -10,6 +10,7 @@ import Credits from './components/Credits';
 import Toolkit from './components/Toolkit';
 import About from './components/About';
 import Contact from './components/Contact';
+import Reviews from './components/Reviews';
 import Process from './components/Process';
 import { links } from './data';
 
@@ -82,6 +83,7 @@ export default function Home() {
         <Process />
         <Freelance />
         <Credits />
+        <Reviews />
         <Toolkit />
         <Contact />
       </main>

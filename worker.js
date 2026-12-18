@@ -450,6 +450,141 @@ async function unsubscribe(req, env) {
   return plainPage("You're unsubscribed", `<p style="color:#a3a3ab">You won't get newsletter emails from me any more. Sorry to see you go!</p><p style="margin-top:22px"><a style="color:#fff" href="${SITE}/">Back to the portfolio &rarr;</a></p>`);
 }
 
+// ---- Client reviews: POST /api/review, GET /api/reviews, approve/remove links for Tanvir ----
+// A review is stored as pending in the REVIEWS KV store and emailed to Tanvir with Approve and Delete
+// buttons. Only reviews he approves are listed on the site.
+const PUBLIC_REVIEW = r => ({ id: r.id, name: r.name, role: r.role, kind: r.kind, rating: r.rating, text: r.text, date: r.date });
+
+async function sign(env, msg) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('review:' + (env.RESEND_API_KEY || SITE)),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(msg));
+  return [...new Uint8Array(mac)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function approvedReviews(env) {
+  return (await env.REVIEWS.get('approved', 'json')) || [];
+}
+
+async function listReviews(env) {
+  const list = env.REVIEWS ? (await approvedReviews(env)).map(PUBLIC_REVIEW) : [];
+  return new Response(JSON.stringify({ ok: true, reviews: list }), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60', ...SECURITY },
+  });
+}
+
+async function submitReview(req, env) {
+  if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
+  const origin = req.headers.get('origin');
+  if (origin && origin !== SITE) return json({ ok: false, error: 'Not allowed' }, 403);
+  if (!(req.headers.get('content-type') || '').includes('application/json')) return json({ ok: false, error: 'Bad request' }, 415);
+  if (!env.REVIEWS) return json({ ok: false, error: 'Reviews are not open yet.' }, 503);
+  const raw = await req.text();
+  if (raw.length > 6000) return json({ ok: false, error: 'Review is too long.' }, 413);
+  let d;
+  try { d = JSON.parse(raw); } catch { return json({ ok: false, error: 'Bad request' }, 400); }
+  if (d.website || Number(d.elapsed) < 4000) return json({ ok: true });
+
+  const name = clean(d.name, 60).replace(/\n/g, ' ');
+  const role = clean(d.role, 80).replace(/\n/g, ' ');
+  const email = clean(d.email, 120).toLowerCase();
+  const text = clean(d.text, 600).replace(/\n{3,}/g, '\n\n');
+  const kind = KINDS.has(d.kind) ? d.kind : '';
+  const rating = Math.round(Number(d.rating));
+  if (!name) return json({ ok: false, error: 'Please add your name.' }, 400);
+  if (!EMAIL_RE.test(email)) return json({ ok: false, error: 'Please check your email address.' }, 400);
+  if (!(rating >= 1 && rating <= 5)) return json({ ok: false, error: 'Please choose a star rating.' }, 400);
+  if (text.length < 20) return json({ ok: false, error: 'Please write a little more (at least 20 characters).' }, 400);
+  if (d.consent !== true) return json({ ok: false, error: 'Please tick the box to let me show your review.' }, 400);
+  const ip = req.headers.get('cf-connecting-ip') || 'unknown';
+  if (await overLimit(ip, 'review')) return json({ ok: false, error: 'Too many reviews from here. Please try again in an hour.' }, 429);
+
+  const id = crypto.randomUUID().slice(0, 12);
+  const date = new Date().toISOString().slice(0, 10);
+  const review = { id, name, role, email, kind, rating, text, date, country: req.cf?.country || '' };
+  await env.REVIEWS.put('p:' + id, JSON.stringify(review), { expirationTtl: 60 * 60 * 24 * 60 });
+
+  const t = await sign(env, 'approve:' + id);
+  const tr = await sign(env, 'remove:' + id);
+  const approve = `${SITE}/api/review/approve?id=${id}&t=${t}`;
+  const remove = `${SITE}/api/review/remove?id=${id}&t=${tr}`;
+  const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+  try {
+    await env.EMAIL.send({
+      from: { email: SENDER, name: 'Portfolio reviews' },
+      to: OWNER,
+      replyTo: { email, name },
+      subject: `New ${rating}-star review from ${name}: approve it?`,
+      text: `New review on tanvirshuvo.cv (not public yet)\n\n${stars}\n${name}${role ? ', ' + role : ''}\nEmail: ${email}\nProject: ${kind || 'Not given'}\nCountry: ${review.country}\n\n"${text}"\n\nApprove (show on the site): ${approve}\nDelete: ${remove}`,
+      html: emailShell(`New ${rating}-star review from ${esc(name)}`,
+        `<p style="margin:0 0 6px;font-size:22px;letter-spacing:2px;color:#ffb020">${stars}</p>
+<p style="margin:0 0 14px"><b style="color:#fff">${esc(name)}</b>${role ? ' · ' + esc(role) : ''}<br>
+<b style="color:#fff">Email:</b> ${esc(email)} <span style="color:#7a7a82">(never shown)</span><br>
+<b style="color:#fff">Project:</b> ${esc(kind || 'Not given')} · <b style="color:#fff">Country:</b> ${esc(review.country)}</p>
+<div style="background:#0d0d10;border:1px solid #2a2a30;border-left:3px solid #ff3b2f;border-radius:12px;padding:16px;color:#e8e8ec;word-break:break-word;overflow-wrap:anywhere">${esc(text).replace(/\n/g, '<br>')}</div>
+<p style="margin:18px 0 0">It is <b style="color:#fff">not public yet</b>. Check it really is from your client, then:</p>
+<p style="margin:14px 0 0"><a href="${approve}" style="display:inline-block;background:#ff3b2f;color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px">Approve &amp; show on site</a>
+&nbsp; <a href="${remove}" style="display:inline-block;color:#d6d6db;text-decoration:none;padding:12px 18px;border:1px solid #3a3a42;border-radius:999px">Delete</a></p>
+<p style="margin:14px 0 0;color:#7a7a82;font-size:13px">Pending reviews are kept for 60 days. Reply to this email to write to ${esc(name)}.</p>`),
+    });
+  } catch (e) {
+    console.error('review: owner email failed', e && e.message);
+    await env.REVIEWS.delete('p:' + id);
+    return json({ ok: false, error: 'Sorry, the review could not be sent. Please try again later.' }, 502);
+  }
+  try {
+    const first = name.split(' ')[0];
+    await sendReply(env, {
+      to: email,
+      subject: `Thank you for the review, ${first}!`,
+      text: `Hi ${first},\n\nThank you so much for taking the time to review my work. It really means a lot. Your review will appear on tanvirshuvo.cv once I've checked it.\n\nIf you ever need another video, just reply to this email.\n\nMd Tanvir Ahmed Shuvo\nMotion Designer & Video Editor\n${SITE}`,
+      html: emailShell(`Thank you, ${esc(first)}!`,
+        `<p style="margin:0 0 12px">Thank you so much for taking the time to review my work. It really means a lot.</p>
+<p style="margin:0 0 12px">Your review will appear on <a style="color:#fff" href="${SITE}/reviews/">tanvirshuvo.cv/reviews</a> once I've checked it.</p>
+<p style="margin:0">If you ever need another video, just reply to this email.<br><br>Md Tanvir Ahmed Shuvo</p>`),
+    });
+  } catch (e) {
+    console.error('review: thank-you email failed', e && e.message);
+  }
+  return json({ ok: true });
+}
+
+// Approve / delete links from Tanvir's email. Opening the link shows a button; the button does it,
+// so mail scanners that open links change nothing.
+async function moderateReview(req, env, action) {
+  const url = new URL(req.url);
+  const id = (url.searchParams.get('id') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
+  const t = url.searchParams.get('t') || '';
+  if (!env.REVIEWS || !id || t !== await sign(env, action + ':' + id)) return plainPage('Link not valid', '<p style="color:#a3a3ab">This link is broken or out of date.</p>', 400);
+  const pending = await env.REVIEWS.get('p:' + id, 'json');
+  const list = await approvedReviews(env);
+  const live = list.find(r => r.id === id);
+  const review = pending || live;
+  if (!review) return plainPage('Already handled', '<p style="color:#a3a3ab">This review was already deleted, or it expired.</p>');
+  const card = `<div style="text-align:left;background:#141417;border:1px solid #26262c;border-radius:14px;padding:16px 18px;margin:18px 0">
+<div style="color:#ffb020;letter-spacing:2px">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
+<p style="margin:8px 0;color:#e8e8ec">${esc(review.text).replace(/\n/g, '<br>')}</p><div style="color:#a3a3ab;font-size:14px">${esc(review.name)}${review.role ? ' · ' + esc(review.role) : ''}</div></div>`;
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    if (action === 'approve' && live) return plainPage('Already on the site', `${card}<p><a style="color:#fff" href="${SITE}/reviews/">See it on the site &rarr;</a></p>`);
+    const verb = action === 'approve' ? 'Show this review on your site?' : (live ? 'Remove this review from your site?' : 'Delete this review?');
+    const btn = action === 'approve' ? 'Yes, approve it' : 'Yes, delete it';
+    return plainPage(verb, `${card}<form method="post" action="${esc(url.pathname + url.search)}"><button style="font:700 15px Inter,Arial,sans-serif;color:#fff;background:#ff3b2f;border:0;border-radius:999px;padding:14px 28px;cursor:pointer">${btn}</button></form>`);
+  }
+  if (req.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: SECURITY });
+  if (action === 'approve') {
+    if (!live) {
+      const { email, country, ...pub } = review;
+      list.unshift(pub);
+      await env.REVIEWS.put('approved', JSON.stringify(list.slice(0, 200)));
+      await env.REVIEWS.put('mail:' + id, JSON.stringify({ email, country }));
+    }
+    await env.REVIEWS.delete('p:' + id);
+    return plainPage('Approved', `${card}<p style="color:#a3a3ab">It's live now (the site may take a minute to show it).</p><p><a style="color:#fff" href="${SITE}/reviews/">See it on the site &rarr;</a></p>`);
+  }
+  if (live) await env.REVIEWS.put('approved', JSON.stringify(list.filter(r => r.id !== id)));
+  await env.REVIEWS.delete('p:' + id);
+  return plainPage('Deleted', '<p style="color:#a3a3ab">The review is gone from your site.</p>');
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -460,6 +595,10 @@ export default {
     if (url.pathname === '/api/contact') return contact(req, env);
     if (url.pathname === '/api/subscribe') return subscribe(req, env);
     if (url.pathname === '/api/unsubscribe') return unsubscribe(req, env);
+    if (url.pathname === '/api/reviews') return listReviews(env);
+    if (url.pathname === '/api/review') return submitReview(req, env);
+    if (url.pathname === '/api/review/approve') return moderateReview(req, env, 'approve');
+    if (url.pathname === '/api/review/remove') return moderateReview(req, env, 'remove');
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD', ...SECURITY } });
     }

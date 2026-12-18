@@ -3,12 +3,12 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { links } from '../data';
 
-const items = [['About', '#about'], ['Work', '#work'], ['Videos', '/videos/'], ['Services', '#services'], ['Experience', '#credits'], ['Contact', '#contact']];
+const items = [['About', '#about'], ['Work', '#work'], ['Videos', '/videos/'], ['Services', '#services'], ['Experience', '#credits'], ['Reviews', '#reviews'], ['Contact', '#contact']];
 
-export default function Nav({ home = true }: { home?: boolean }) {
+export default function Nav({ home = true, page = '/videos/' }: { home?: boolean; page?: string }) {
   const to = (h: string) => (h.startsWith('#') && !home ? '/' + h : h);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(home ? '#about' : '/videos/');
+  const [active, setActive] = useState(home ? '#about' : page === '/reviews/' ? '#reviews' : page);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     if (!home) { const on = () => setScrolled(scrollY > 40); on(); addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on); }
