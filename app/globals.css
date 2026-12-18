@@ -826,3 +826,7 @@ main p, .lib p { text-align: left; hyphens: manual; text-wrap: pretty; }
 .contact p, .hero p, .nf p, .cf p { text-align: inherit; }
 h1, h2, h3, .about-big, .about-quote, .tagline { text-wrap: balance; }
 .work-meta p, .edu-text { max-width: 68ch; }
+/* body paragraphs: justified on every screen; hyphenation keeps word gaps small */
+.about-copy p:not(.about-quote), .edu-text, .work-meta p, .card-txt p, .svc p, .fl-copy p:not(.fl-title), .job p, .lib-head p {
+  text-align: justify; text-align-last: left; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3;
+}
