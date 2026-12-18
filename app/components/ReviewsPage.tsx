@@ -11,7 +11,7 @@ export default function ReviewsPage() {
     <>
       <section className="rv-hero sec">
         <Reveal><Label>Reviews</Label></Reveal>
-        <Reveal as="h2" delay={0.05}>Worked with me? Leave a review.</Reveal>
+        <Reveal as="h1" delay={0.05}>Worked with me? Leave a review.</Reveal>
         <Reveal as="p" delay={0.1}>A few honest words about our project help the next client decide. It takes about a minute, and I read every one.</Reveal>
       </section>
       <section className="rv-write" id="write">

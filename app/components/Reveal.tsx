@@ -2,7 +2,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 
 export default function Reveal({ children, delay = 0, y = 40, className, as = 'div' }:
-  { children: React.ReactNode; delay?: number; y?: number; className?: string; as?: 'div' | 'li' | 'p' | 'h2' }) {
+  { children: React.ReactNode; delay?: number; y?: number; className?: string; as?: 'div' | 'li' | 'p' | 'h1' | 'h2' }) {
   const reduce = useReducedMotion();
   const M = motion[as];
   return (

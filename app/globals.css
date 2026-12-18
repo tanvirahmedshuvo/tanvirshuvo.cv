@@ -888,7 +888,7 @@ h1, h2, h3, .about-big, .about-quote, .tagline { text-wrap: balance; }
 .rv-none { color: var(--mute); }
 /* review page */
 .rv-hero { padding-top: clamp(130px, 14vw, 190px); padding-bottom: clamp(30px, 4vw, 50px); max-width: 1000px; }
-.rv-hero h2 { font-size: clamp(44px, 6.4vw, 96px); margin: 18px 0 16px; text-wrap: balance; }
+.rv-hero h1 { font-size: clamp(44px, 6.4vw, 96px); margin: 18px 0 16px; text-wrap: balance; }
 .rv-hero p { max-width: 56ch; color: #c4c4ca; font-size: 18px; text-align: left; }
 .rv-write { padding: 0 var(--pad); }
 .rv-write .cf { max-width: 760px; }
