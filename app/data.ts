@@ -137,4 +137,21 @@ export const reels: WorkItem[] = [
 export type Review = { id: string; name: string; role: string; kind: string; rating: number; text: string; date: string; source?: 'upwork' };
 
 /** Best reviews from Upwork, copied exactly as clients wrote them (shown first, with an Upwork badge). */
-export const upworkReviews: Review[] = [];
+export const upworkReviews: Review[] = [
+  { id: 'up-video-editor', source: 'upwork', rating: 5, date: '2023-12-13', kind: 'Video editing', name: 'Video editing', role: 'Upwork client',
+    text: "Amazing experience MD Tanvir is the best freelancer I've ever dealt with He is so professional and very patient Thanks…" },
+  { id: 'up-canva', source: 'upwork', rating: 5, date: '2024-12-05', kind: 'Template design', name: 'GIMP to Canva template', role: 'Upwork client',
+    text: 'I cannot recommend this freelancer more highly. He responded very quickly to my request, provided exactly what I wanted and…' },
+  { id: 'up-handbags', source: 'upwork', rating: 5, date: '2025-01-03', kind: 'Product visuals', name: 'Luxury handbag colour conversions', role: 'Upwork client',
+    text: 'MD Tanvir, provided superior work which several other freelancers were unable to provide such as Product Color Conversions, AI and…' },
+  { id: 'up-book', source: 'upwork', rating: 5, date: '2024-06-28', kind: 'Illustration', name: "Children's book illustrations", role: 'Upwork client',
+    text: 'I regularly work with Tanvir on the illustrations for my children’s book series and each time his work is excellent.…' },
+  { id: 'up-zoom', source: 'upwork', rating: 5, date: '2024-03-23', kind: 'Graphic design', name: 'Zoom backgrounds for a company', role: 'Upwork client',
+    text: 'Great job! Completed the work in only a couple of days. Worked with me on a very custom project.' },
+  { id: 'up-lectures', source: 'upwork', rating: 5, date: '2023-09-30', kind: 'Template design', name: 'Lecture promo template', role: 'Upwork client',
+    text: 'Tanvir did a fantastic job on our project. Communication was easy, he was polite, helpful and knowledgeable. He advised me…' },
+  { id: 'up-photoshop', source: 'upwork', rating: 5, date: '2024-01-12', kind: 'Photo editing', name: 'Product photo editing', role: 'Upwork client',
+    text: 'Tanvir was excellent and very fast on photoshopping my photos. Very professionel and quite competent. I will definitely work with…' },
+  { id: 'up-insta', source: 'upwork', rating: 5, date: '2024-04-02', kind: 'Ad design', name: 'Instagram ad image', role: 'Upwork client',
+    text: 'Great job! Will hire again!' },
+];

@@ -917,3 +917,5 @@ h1, h2, h3, .about-big, .about-quote, .tagline { text-wrap: balance; }
 .rv-how li span { color: #b9b9c0; font-size: 15px; line-height: 1.55; }
 .rv-how p { color: var(--mute); font-size: 14px; margin: 0 0 12px; text-align: left; }
 @media (max-width: 980px) { .rv-write { grid-template-columns: 1fr; } .rv-how { position: static; } }
+.rv-who > span:nth-child(2) { flex: 1 1 auto; }
+.rv-who time { flex: none; }
