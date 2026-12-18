@@ -51,7 +51,7 @@ export default function Videos() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoList) }} />
       <Cursor />
       <Nav home={false} />
-      <main>
+      <main id="main">
         <VideoLibrary />
         <Contact />
       </main>

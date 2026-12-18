@@ -24,7 +24,7 @@ export default function Reviews() {
     <>
       <Cursor />
       <Nav home={false} page="/reviews/" />
-      <main>
+      <main id="main">
         <ReviewsPage />
         <Contact />
       </main>

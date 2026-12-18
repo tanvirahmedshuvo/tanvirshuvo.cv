@@ -74,7 +74,7 @@ export default function Home() {
       <Loader />
       <Cursor />
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
         <Ribbons />
         <About />

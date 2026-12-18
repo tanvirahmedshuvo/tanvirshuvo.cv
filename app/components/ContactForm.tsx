@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const kinds = ['Video ad', 'Motion graphics', 'SaaS / product promo', 'Video editing', 'Reels', 'Something else'];
 type State = 'idle' | 'sending' | 'sent' | 'error';
@@ -12,8 +12,33 @@ export default function ContactForm() {
   const [kind, setKind] = useState<string[]>([]);
   const [len, setLen] = useState(0);
   const started = useRef(Date.now());
+  const form = useRef<HTMLFormElement>(null);
 
-  const toggle = (k: string) => setKind(v => (v.includes(k) ? v.filter(x => x !== k) : [...v, k]));
+  // Unsent text is kept on this device, so leaving to watch a video doesn't lose the message.
+  const KEY = 'cf-draft';
+  useEffect(() => {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      const f = form.current;
+      if (!d || !f) return;
+      for (const n of ['name', 'email', 'message'] as const) {
+        const el = f.elements.namedItem(n) as HTMLInputElement | null;
+        if (el && typeof d[n] === 'string' && !el.value) el.value = d[n];
+      }
+      if (Array.isArray(d.kind)) setKind(d.kind.filter((k: string) => kinds.includes(k)));
+      if (typeof d.message === 'string') setLen(d.message.length);
+    } catch {}
+  }, []);
+  const save = (k = kind) => {
+    const f = form.current; if (!f) return;
+    const v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement | null)?.value || '';
+    try {
+      if (!v('name') && !v('email') && !v('message') && !k.length) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, JSON.stringify({ name: v('name'), email: v('email'), message: v('message'), kind: k }));
+    } catch {}
+  };
+
+  const toggle = (k: string) => setKind(v => { const n = v.includes(k) ? v.filter(x => x !== k) : [...v, k]; save(n); return n; });
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -31,6 +56,7 @@ export default function ContactForm() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
       setState('sent');
+      try { localStorage.removeItem(KEY); } catch {}
     } catch (x) {
       setErr(x instanceof Error ? x.message : 'Something went wrong.');
       setState('error');
@@ -49,7 +75,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="cf" id="message" onSubmit={submit} noValidate={false}>
+    <form className="cf" id="message" ref={form} onSubmit={submit} onInput={() => save()} noValidate={false}>
       <div className="cf-head">
         <span className="cf-dot" aria-hidden="true" />
         <span className="mono">New message</span>

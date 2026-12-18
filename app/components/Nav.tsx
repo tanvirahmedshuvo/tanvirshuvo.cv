@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { links } from '../data';
+import QuickBar from './QuickBar';
 
 const items = [['About', '#about'], ['Work', '#work'], ['Videos', '/videos/'], ['Services', '#services'], ['Experience', '#credits'], ['Reviews', '#reviews'], ['Contact', '#contact']];
 
@@ -42,6 +43,7 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
   }, [open]);
   return (
     <>
+      <a className="skip" href="#main">Skip to content</a>
       <header className={`nav${scrolled ? ' solid' : ''}`}>
         <a href={home ? '#top' : '/'} className="logo" aria-label="Md Tanvir Ahmed Shuvo, back to top">MD TANVIR AHMED SHUVO</a>
         <nav aria-label="Main" className="pills">
@@ -83,6 +85,7 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
           </motion.nav>
         )}
       </AnimatePresence>
+      <QuickBar />
     </>
   );
 }
