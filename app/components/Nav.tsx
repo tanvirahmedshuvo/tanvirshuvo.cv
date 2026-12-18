@@ -68,15 +68,17 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
               {items.map(([t, h], i) => (
                 <motion.li key={h} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.15 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}>
                   <a href={to(h)} onClick={e => go(e, h)} className={active === h ? 'on' : ''} aria-current={active === h ? 'true' : undefined}>
-                    <small className="mono">0{i + 1}</small><span className="menu-t">{t}</span><span className="menu-arr" aria-hidden="true">↗</span>
+                    <small className="mono">0{i + 1}</small><span className="menu-t">{t}</span>
+                    {active === h && <em className="menu-here mono">You&rsquo;re here</em>}
+                    <span className="menu-arr" aria-hidden="true">{home && h.startsWith('#') ? '↓' : '↗'}</span>
                   </a>
                 </motion.li>
               ))}
             </ul>
             <motion.div className="menu-foot" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
               <a className="btn-pill" href={to('#contact')} onClick={e => go(e, '#contact')}>Start a project<span className="arr">↗</span></a>
-              <a className="menu-mail" href={`mailto:${links.email}`}>{links.email}</a>
               <div className="menu-soc">
+                <a className="menu-mail" href={`mailto:${links.email}`}>Email</a>
                 <a href={links.upwork} target="_blank" rel="noopener">Upwork ↗</a>
                 <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
                 <a href={links.drive} target="_blank" rel="noopener">Drive ↗</a>
