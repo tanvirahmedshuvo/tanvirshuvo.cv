@@ -800,3 +800,27 @@ html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(v
 }
 @media (max-width: 380px) { .ct-mail { font-size: 13.5px; gap: 8px; } }
 @media (max-width: 900px) { .rs-name { font-size: max(11px, calc(var(--cw) * .15)); line-height: 1.05; } }
+/* phone menu: listed rows, current section marked, contact at the bottom */
+html.menu-open, html.menu-open body { overflow: hidden; }
+.menu { justify-content: flex-start; gap: 0; padding: 96px var(--pad) max(28px, env(safe-area-inset-bottom)); overflow-y: auto;
+  background: radial-gradient(70% 45% at 100% 0%, #ff3b2f40, transparent 70%), radial-gradient(60% 40% at 0% 100%, #ffffff12, transparent 70%), #0b0b0d; }
+.menu-k { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #8a8a92; margin-bottom: 10px; }
+.menu-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #ffffff1f; }
+.menu-list li { border-bottom: 1px solid #ffffff1f; }
+.menu a { font: inherit; display: flex; align-items: center; gap: 0; }
+.menu-list a { gap: 16px; padding: clamp(10px, 2.2vh, 16px) 2px; font: 400 clamp(36px, 10.5vw, 64px)/1 var(--display); color: #fff; transition: color .3s, padding .4s var(--ease); }
+.menu-list a small { align-self: flex-start; margin-top: .35em; font-size: 12px; color: #8a8a92; opacity: 1; min-width: 22px; }
+.menu-t { flex: 1; }
+.menu-arr { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #ffffff2e; display: grid; place-items: center; font: 500 16px/1 var(--f-body); color: #fff; transition: background .3s, color .3s, transform .35s var(--ease); }
+.menu-list a:active .menu-arr, .menu-list a:hover .menu-arr { background: #fff; color: #0a0a0b; transform: rotate(45deg); }
+.menu-list a.on { color: #fff; }
+.menu-list a.on small { color: var(--accent); }
+.menu-list a.on .menu-t::after { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-left: 12px; vertical-align: .55em; box-shadow: 0 0 12px var(--accent); }
+.menu-list a:not(.on) { color: #d9d9de; }
+.menu-foot { margin-top: auto; padding-top: 28px; display: grid; gap: 14px; justify-items: start; }
+.menu-foot .btn-pill { font: 500 16px/1 var(--f-body); }
+.menu-mail { font: 400 15px/1.4 var(--f-body) !important; color: #c9c9cf; }
+.menu-soc { display: flex; flex-wrap: wrap; gap: 8px; }
+.menu-soc a { font: 400 14px/1 var(--f-body); color: #e5e5ea; padding: 10px 14px; border: 1px solid #ffffff26; border-radius: 999px; background: #ffffff0a; }
+@media (max-height: 640px) { .menu-list a { font-size: 34px; padding: 8px 2px; } .menu-foot { padding-top: 18px; } }
+.menu-foot .btn-pill { gap: 12px; padding-right: 8px; }
