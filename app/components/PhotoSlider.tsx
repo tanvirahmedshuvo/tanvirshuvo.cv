@@ -42,7 +42,7 @@ export default function PhotoSlider() {
             }}
             initial="enter" animate="show" exit="exit"
             transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-            drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25}
+            drag="x" dragDirectionLock dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25}
             onDragEnd={(_, info) => { if (info.offset.x < -60) go(1); else if (info.offset.x > 60) go(-1); }} />
         </AnimatePresence>
         <span className="ps-count mono" aria-live="polite">{String(i + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}</span>

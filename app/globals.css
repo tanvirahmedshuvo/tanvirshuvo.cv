@@ -731,10 +731,7 @@ html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(v
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 /* section headings: the small label sits on the heading's last line */
 .head-row { align-items: last baseline; }
-/* body copy: justified, with hyphenation so lines don't open big gaps */
-.about-copy p:not(.about-quote), .edu-text, .work-meta p, .card-txt p, .svc p, .fl-copy p:not(.fl-title), .job p {
-  text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto;
-}
+
 /* process cards: the big number stays clear of the text */
 .step { padding-bottom: clamp(96px, 9vw, 130px); }
 .step-n { font-size: clamp(90px, 8vw, 130px); }
@@ -785,8 +782,6 @@ html:not(.no-ld) .hero :is(.in-rise, .in-up, .in-fade) { animation-delay: calc(v
   .hero-bottom { margin-top: -4vw; }
 }
 @media (max-width: 700px) {
-  /* justified text opens big gaps on narrow screens: keep it left-aligned there */
-  .about-copy p:not(.about-quote), .edu-text, .work-meta p, .card-txt p, .svc p, .fl-copy p:not(.fl-title), .job p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
   /* about facts: big numbers fit inside their cards */
   .fact { padding: 20px 18px; }
   .fact strong { font-size: clamp(40px, 12vw, 56px); }
@@ -824,3 +819,10 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .menu-soc a { font: 400 14px/1 var(--f-body); color: #e5e5ea; padding: 10px 14px; border: 1px solid #ffffff26; border-radius: 999px; background: #ffffff0a; }
 @media (max-height: 640px) { .menu-list a { font-size: 34px; padding: 8px 2px; } .menu-foot { padding-top: 18px; } }
 .menu-foot .btn-pill { gap: 12px; padding-right: 8px; }
+/* the open menu keeps its own scrolling; nothing leaks to the page behind */
+.menu { overscroll-behavior: contain; }
+/* body copy on every screen: left-aligned, even word spacing, balanced line breaks (no lonely last words) */
+main p, .lib p { text-align: left; hyphens: manual; text-wrap: pretty; }
+.contact p, .hero p, .nf p, .cf p { text-align: inherit; }
+h1, h2, h3, .about-big, .about-quote, .tagline { text-wrap: balance; }
+.work-meta p, .edu-text { max-width: 68ch; }
