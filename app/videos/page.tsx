@@ -22,7 +22,7 @@ const videoList = {
       description: v.blurb,
       thumbnailUrl: base + v.poster,
       contentUrl: base + v.src,
-      uploadDate: '2026-12-16',
+      uploadDate: '2026-12-16T12:00:00+06:00',
       duration: iso(v.length),
       creator: { '@type': 'Person', name: 'Md Tanvir Ahmed Shuvo', url: base + '/' },
       keywords: v.tags.join(', '),
