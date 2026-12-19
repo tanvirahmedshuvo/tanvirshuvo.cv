@@ -13,10 +13,19 @@ export default function Cursor() {
   useEffect(() => {
     if (!matchMedia('(pointer: fine)').matches) return;
     setOn(true);
+    let lastMag: HTMLElement | null = null;
     const move = (e: PointerEvent) => {
       x.set(e.clientX); y.set(e.clientY);
       const el = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor], a, button');
       setLabel(el ? el.dataset.cursor ?? '•' : '');
+      // magnetic pill buttons: drift a few pixels toward the pointer
+      const mag = (e.target as HTMLElement).closest<HTMLElement>('.btn-pill, .cta, .rv-arrows button, .reel-btn');
+      if (lastMag && lastMag !== mag) lastMag.style.translate = '';
+      if (mag) {
+        const r = mag.getBoundingClientRect();
+        mag.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.3}px`;
+      }
+      lastMag = mag;
       // red spotlight that follows the pointer inside cards
       const card = (e.target as HTMLElement).closest<HTMLElement>(SPOT);
       if (card) {
@@ -29,7 +38,8 @@ export default function Cursor() {
     return () => window.removeEventListener('pointermove', move);
   }, [x, y]);
   if (!on) return null;
-  const big = label && label !== '•';
+  // only videos get a special cursor; other links just get a light ring
+  const big = false;
   const play = label === 'Play';
   return (
     <motion.div className={`cursor${label ? ' hover' : ''}${big ? ' big' : ''}${play ? ' play' : ''}`} style={{ x: sx, y: sy }} aria-hidden="true">
