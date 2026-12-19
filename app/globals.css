@@ -1278,3 +1278,12 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 /* labelled buttons (Hi!, Hire, Open, Send, Join, Thanks!): the old white label circle, medium size */
 .cursor.big.mid { width: 54px; height: 54px; margin: -27px 0 0 -27px; background: var(--red); border-color: var(--red); box-shadow: none; mix-blend-mode: normal; }
 .cursor.big.mid span { font-size: 13px; letter-spacing: .05em; }
+/* numbers: solid white text (Safari can cut gradient-filled text at the bottom) */
+.flx-num strong, .fact strong, .flx-num strong span, .fact strong span {
+  background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  color: #f4f4f6 !important; -webkit-text-fill-color: #f4f4f6 !important; }
+.flx-num strong, .fact strong { line-height: 1.1; padding: 0; text-shadow: 0 2px 30px #e8112d33; }
+/* rating star: red, vertically centred beside the number */
+.flx-num strong span { display: inline-flex; align-items: center; gap: .08em; }
+.cu-star { font-style: normal; font-size: .62em; line-height: 1; color: var(--accent) !important; -webkit-text-fill-color: var(--accent) !important;
+  text-shadow: 0 0 24px #e8112d77; transform: translateY(-.02em); }
