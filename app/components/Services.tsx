@@ -3,28 +3,40 @@ import Reveal from './Reveal';
 import Label from './Label';
 import { services, serviceTags } from '../data';
 
+/** Moves the card's spotlight to the pointer. */
+const spot = (e: React.PointerEvent<HTMLElement>) => {
+  const el = e.currentTarget, r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  el.style.setProperty('--my', `${e.clientY - r.top}px`);
+};
+
 export default function Services() {
   return (
     <section className="services sec" id="services">
-      <div className="svc-grid">
-        <div className="svc-side">
-          <Reveal><Label>My services</Label></Reveal>
-          <Reveal as="h2" delay={0.05}>How I help brands grow</Reveal>
-          <Reveal as="p" delay={0.1} className="muted">From a raw brief to a finished, on-brand video, ready for every platform.</Reveal>
-        </div>
-        <ol className="svc-list">
-          {services.map((s, i) => (
-            <Reveal as="li" key={s.n} delay={i * 0.04} className="svc">
-              <span className="svc-n mono">{s.n}</span>
-              <div>
-                <h3>{s.t}</h3>
-                <p>{s.d}</p>
-                <div className="tags">{serviceTags[s.n].map(t => <span key={t}>{t}</span>)}</div>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+      <div className="head-row">
+        <Reveal><Label>My services</Label></Reveal>
+        <Reveal as="h2" delay={0.05}>How I help brands grow</Reveal>
       </div>
+      <ol className="svc-cards">
+        {services.map((s, i) => (
+          <Reveal as="li" key={s.n} delay={(i % 4) * 0.06} className="svc-card">
+            <a className="svc-in" href="#contact" onPointerMove={spot} aria-label={`${s.t}: start a project`}>
+              <div className="svc-top"><span className="svc-num mono">{s.n}</span><span className="svc-arr" aria-hidden="true">↗</span></div>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+              <div className="tags">{serviceTags[s.n].map(t => <span key={t}>{t}</span>)}</div>
+            </a>
+          </Reveal>
+        ))}
+        <Reveal as="li" delay={0.18} className="svc-card svc-cta">
+          <a className="svc-in" href="#contact" onPointerMove={spot}>
+            <div className="svc-top"><span className="svc-num mono">08</span><span className="svc-arr" aria-hidden="true">↗</span></div>
+            <h3>Your project</h3>
+            <p>From a raw brief to a finished, on-brand video, ready for every platform.</p>
+            <span className="btn-pill white">Start a project<span className="arr">↗</span></span>
+          </a>
+        </Reveal>
+      </ol>
     </section>
   );
 }
