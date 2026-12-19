@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 
-export const SPOT = '.fact, .step, .about-card, .all-btn, .more-card, .cf, .news, .tk .tool';
+export const SPOT = '.fact, .step, .about-card, .all-btn, .more-card, .cf, .news, .tk .tool, .flx';
 
 /** A ring that trails the pointer and shows a label over [data-cursor] elements. */
 export default function Cursor() {
@@ -30,9 +30,16 @@ export default function Cursor() {
   }, [x, y]);
   if (!on) return null;
   const big = label && label !== '•';
+  const play = label === 'Play';
   return (
-    <motion.div className={`cursor${label ? ' hover' : ''}${big ? ' big' : ''}`} style={{ x: sx, y: sy }} aria-hidden="true">
-      {big && <span>{label}</span>}
+    <motion.div className={`cursor${label ? ' hover' : ''}${big ? ' big' : ''}${play ? ' play' : ''}`} style={{ x: sx, y: sy }} aria-hidden="true">
+      {play ? (
+        <>
+          <svg className="cur-ring" viewBox="0 0 100 100"><defs><path id="cur-p" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+            <text><textPath href="#cur-p" textLength="236" lengthAdjust="spacing">PLAY · WATCH · PLAY · WATCH ·</textPath></text></svg>
+          <i className="cur-tri" />
+        </>
+      ) : big && <span>{label}</span>}
     </motion.div>
   );
 }

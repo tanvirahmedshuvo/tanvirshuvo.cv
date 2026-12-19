@@ -32,7 +32,7 @@ const spot = (e: React.PointerEvent<HTMLElement>) => {
 };
 
 /* number counts up once when it scrolls into view */
-function CountUp({ to, suf }: { to: number; suf: string }) {
+export function CountUp({ to, suf, dec = 0 }: { to: number; suf: string; dec?: number }) {
   const ref = useRef<HTMLElement>(null);
   const [v, setV] = useState(to);
   useEffect(() => {
@@ -46,7 +46,7 @@ function CountUp({ to, suf }: { to: number; suf: string }) {
       const t0 = performance.now(), dur = 1400;
       const tick = (t: number) => {
         const k = Math.min(1, (t - t0) / dur);
-        setV(Math.round(to * (1 - Math.pow(1 - k, 3))));
+        const f = 10 ** dec; setV(Math.round(to * (1 - Math.pow(1 - k, 3)) * f) / f);
         if (k < 1) raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
@@ -54,7 +54,7 @@ function CountUp({ to, suf }: { to: number; suf: string }) {
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [to]);
-  return <strong ref={ref} aria-label={`${to}${suf}`}><span aria-hidden="true">{v}{suf}</span></strong>;
+  return <strong ref={ref} aria-label={`${to}${suf}`}><span aria-hidden="true">{v.toFixed(dec)}{suf}</span></strong>;
 }
 
 export default function About() {
