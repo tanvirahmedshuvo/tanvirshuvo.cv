@@ -19,6 +19,18 @@ const FACTS: { n: number; pre?: string; suf: string; label: string }[] = [
   { n: 3, suf: '', label: 'Studio & brand roles' },
 ];
 
+const GAINS: [string, string][] = [
+  ['Systems thinking', 'Breaking a brief into clear, simple steps'],
+  ['Technical edge', 'Fast, tidy work in After Effects and animated UI'],
+  ['Quick learner', 'Picking up new tools and AI workflows easily'],
+];
+
+const spot = (e: React.PointerEvent<HTMLElement>) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+};
+
 /* number counts up once when it scrolls into view */
 function CountUp({ to, suf }: { to: number; suf: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -95,21 +107,35 @@ export default function About() {
           <Reveal key={f.label} className="fact" delay={i * 0.06}><CountUp to={f.n} suf={f.suf} /><span>{f.label}</span></Reveal>
         ))}
       </div>
-      <Reveal className="edu">
-        <div className="edu-k"><Label>Education</Label></div>
-        <div className="edu-main">
-          <h3>BSc in Computer Science &amp; Engineering</h3>
-          <p className="edu-school">Daffodil International University · Dhaka</p>
-          <p className="edu-text">
-            My degree taught me to think in systems, logic and structure. That background now helps me work fast in After Effects, build clean animated UI, and pick up new tools and AI workflows easily.
-          </p>
-          <div className="edu-proj">
-            <span className="edu-proj-k mono">Final-year project</span>
-            <p>A neural network (CNN) that detects diseases on corn leaves from photos.</p>
-            <div className="tags">{['Python', 'TensorFlow', 'Keras', 'CNN'].map((t) => <span key={t}>{t}</span>)}</div>
+      <div className="edu">
+        <Reveal className="edu-head"><Label>Education</Label></Reveal>
+        <Reveal className="edu-card" delay={0.06}>
+          <div className="edu-in" onPointerMove={spot}>
+            <div className="edu-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z" /><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" /><path d="M22 9v6" /></svg>
+              <span className="edu-deg">BSc</span>
+              <span className="edu-deg-k mono">Bachelor of Science</span>
+            </div>
+            <div className="edu-main">
+              <h3>Computer Science &amp; Engineering</h3>
+              <p className="edu-school">Daffodil International University · Dhaka</p>
+              <p className="edu-text">
+                My degree taught me to think in systems, logic and structure. I bring that to every edit and animation.
+              </p>
+              <ul className="edu-gains">
+                {GAINS.map(([t, d], i) => (
+                  <li key={t}><span className="mono">0{i + 1}</span><b>{t}</b><small>{d}</small></li>
+                ))}
+              </ul>
+              <div className="edu-proj">
+                <span className="edu-proj-k mono">Final-year project</span>
+                <p>A neural network (CNN) that detects diseases on corn leaves from photos.</p>
+                <div className="tags">{['Python', 'TensorFlow', 'Keras', 'CNN'].map((t) => <span key={t}>{t}</span>)}</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
     </section>
   );
 }

@@ -1149,3 +1149,40 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 .edu-text { text-align: left !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
 @media (max-width: 1100px) { .about-body { grid-template-columns: 1fr; } .about-card { max-width: 560px; } }
 @media (max-width: 480px) { .about-card { padding: 18px 16px 4px; } .about-card dl div { grid-template-columns: 78px minmax(0, 1fr); } .about-card dd { font-size: 14px; } }
+
+/* ===== Education v2: one card, degree badge, what the degree gave me, project ===== */
+.edu { display: block; margin-top: clamp(56px, 7vw, 100px); padding-top: 0; border-top: 0; }
+.edu-head { margin-bottom: 22px; }
+.edu-card { display: flex; }
+.edu-in { position: relative; flex: 1; display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px);
+  padding: clamp(22px, 3.2vw, 44px); border: 1px solid var(--line); border-radius: 26px; overflow: hidden; isolation: isolate;
+  background: linear-gradient(150deg, #ffffff10, #ffffff03 60%); box-shadow: inset 0 1px 0 #ffffff1a; }
+.edu-in::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #e8112d1f, transparent 60%); }
+@media (hover: hover) { .edu-in:hover::before { opacity: 1; } }
+.edu-badge { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 240px;
+  padding: 22px; border-radius: 20px; overflow: hidden; color: #fff;
+  background: radial-gradient(120% 90% at 100% 0%, #e8112d55, transparent 55%), linear-gradient(160deg, #2a0a0f, #120608 70%);
+  border: 1px solid #e8112d40; }
+.edu-badge svg { color: var(--accent); }
+.edu-deg { font: 600 clamp(88px, 9vw, 140px)/.85 var(--display); letter-spacing: -.01em;
+  background: linear-gradient(180deg, #fff, #ffffff55); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.edu-deg-k { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #ffb3bd; }
+.edu-main h3 { font-size: clamp(32px, 3.4vw, 52px); line-height: 1; margin: 0 0 12px; }
+.edu-main .edu-school { margin-bottom: 18px; color: var(--accent); }
+.edu-main .edu-text { max-width: 60ch; color: #c4c4ca; }
+.edu-gains { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.edu-gains li { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: #ffffff06; }
+.edu-gains li span { font-size: 11px; color: var(--accent); letter-spacing: .08em; }
+.edu-gains b { font-weight: 600; font-size: 15px; color: #fff; }
+.edu-gains small { font-size: 13.5px; line-height: 1.45; color: var(--mute); }
+.edu-main .edu-proj { max-width: none; margin-top: 12px; }
+@media (max-width: 1100px) { .edu-gains { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .edu-in { grid-template-columns: 1fr; }
+  .edu-badge { min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; padding: 16px 18px; }
+  .edu-deg { font-size: 64px; }
+  .edu-badge svg { order: 3; margin-left: auto; }
+}
+@media (min-width: 640px) and (max-width: 1100px) { .edu-gains { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .edu-main .edu-school { font-size: 10.5px; letter-spacing: .04em; } .edu-gains li { padding: 12px 14px; } }
