@@ -38,8 +38,8 @@ export default function Cursor() {
     return () => window.removeEventListener('pointermove', move);
   }, [x, y]);
   if (!on) return null;
-  // only 'Watch' (See all videos) and videos get a labelled cursor; every other link gets the glass circle
-  const big = label === 'Watch' || label === 'Play';
+  // only videos get a special cursor; every other link gets the glass circle
+  const big = label === 'Play';
   const play = label === 'Play';
   const mid = false;
   return (
