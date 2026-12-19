@@ -38,68 +38,83 @@ function CardBody({ r }: { r: Review }) {
   );
 }
 
-/** Homepage: one swipeable row of review cards. Slides on its own every few seconds, and stops while someone hovers, touches or tabs into it. */
+/** Homepage: one row of review cards gliding slowly and endlessly. It stops while someone hovers, touches or tabs into it, and can be swiped or stepped with the arrows. */
 export function ReviewSlider({ list }: { list: Review[] }) {
   const track = useRef<HTMLUListElement>(null);
   const [at, setAt] = useState(0);
-  const [edge, setEdge] = useState({ start: true, end: false });
-  const hold = useRef(false);
+  const pos = useRef(0);          // exact scroll position (scrollLeft rounds to whole pixels)
+  const hold = useRef(false);     // hovered, touched or focused
+  const until = useRef(0);        // pause after an arrow, dot or swipe
+  const n = list.length;
 
-  const cards = () => Array.from(track.current?.children ?? []) as HTMLElement[];
-  const go = useCallback((i: number) => {
-    const t = track.current, c = cards();
-    if (!t || !c.length) return;
-    const n = (i + c.length) % c.length;
-    t.scrollTo({ left: c[n].offsetLeft - c[0].offsetLeft, behavior: 'smooth' });
-  }, []);
-
-  // Which card sits at the left edge, and whether the row can scroll further
-  const onScroll = () => {
-    const t = track.current, c = cards();
-    if (!t || !c.length) return;
-    const x = t.scrollLeft, base = c[0].offsetLeft;
-    let best = 0;
-    c.forEach((el, i) => { if (Math.abs(el.offsetLeft - base - x) < Math.abs(c[best].offsetLeft - base - x)) best = i; });
-    const end = x + t.clientWidth >= t.scrollWidth - 4;
-    setAt(end ? c.length - 1 : best);
-    setEdge({ start: x < 4, end });
+  const metrics = () => {
+    const t = track.current; if (!t || t.children.length < n + 1) return null;
+    const c = t.children as HTMLCollectionOf<HTMLElement>;
+    return { t, step: c[1].offsetLeft - c[0].offsetLeft, half: c[n].offsetLeft - c[0].offsetLeft };
   };
+  const mark = (x: number) => { const m = metrics(); if (m) setAt(Math.round(x / m.step) % n); };
+
+  const go = useCallback((dir: number | null, to?: number) => {
+    const m = metrics(); if (!m) return;
+    let x = m.t.scrollLeft;
+    if (dir === -1 && x < m.step * 0.5) { x += m.half; m.t.scrollLeft = x; }   // wrap before going back
+    const idx = Math.round(x / m.step);
+    const target = to != null ? to * m.step : (idx + (dir ?? 0)) * m.step;
+    until.current = performance.now() + 2500;
+    m.t.scrollTo({ left: target, behavior: 'smooth' });
+    pos.current = target;
+    mark(target);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [n]);
 
   useEffect(() => {
-    onScroll();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = window.setInterval(() => {
-      const t = track.current;
-      if (!t || hold.current || document.hidden) return;
-      const r = t.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4) t.scrollTo({ left: 0, behavior: 'smooth' });
-      else go(at + 1);
-    }, 4500);
-    return () => window.clearInterval(id);
-  }, [at, go]);
+    let raf = 0, last = performance.now(), seen = true;
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; });
+    if (track.current) io.observe(track.current);
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 50); last = now;
+      const m = metrics();
+      if (m && seen && !hold.current && now > until.current && !document.hidden) {
+        if (Math.abs(m.t.scrollLeft - pos.current) > 2) pos.current = m.t.scrollLeft;   // user moved it
+        const speed = innerWidth < 700 ? 22 : 30;                                        // pixels per second
+        pos.current += speed * dt / 1000;
+        if (pos.current >= m.half) pos.current -= m.half;
+        m.t.scrollLeft = pos.current;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [n]);
 
-  const pause = () => { hold.current = true; };
-  const resume = () => { hold.current = false; };
+  const onScroll = () => {
+    const m = metrics(); if (!m) return;
+    if (m.t.scrollLeft >= m.half) { m.t.scrollLeft -= m.half; pos.current = m.t.scrollLeft; }   // swiped past the end
+    const i = Math.round(m.t.scrollLeft / m.step) % n;
+    if (i !== at) setAt(i);
+  };
 
   return (
     <Reveal className="rv-slider">
-      <div className={`rv-viewport${edge.start ? ' at-start' : ''}${edge.end ? ' at-end' : ''}`}
-        onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={resume}
-        onTouchStart={pause} onTouchEnd={() => window.setTimeout(resume, 6000)}>
+      <div className="rv-viewport"
+        onMouseEnter={() => { hold.current = true; }} onMouseLeave={() => { hold.current = false; }}
+        onFocus={() => { hold.current = true; }} onBlur={() => { hold.current = false; }}
+        onTouchStart={() => { hold.current = true; }} onTouchEnd={() => { hold.current = false; until.current = performance.now() + 3000; }}>
         <ul ref={track} className="rv-track" onScroll={onScroll} aria-label="Client reviews" tabIndex={0}>
-          {list.map((r, i) => (
-            <li key={r.id} className="rv-card" aria-roledescription="slide" aria-label={`${i + 1} of ${list.length}`}><CardBody r={r} /></li>
-          ))}
+          {[...list, ...list].map((r, i) => i < n
+            ? <li key={r.id} className="rv-card" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`}><CardBody r={r} /></li>
+            : <li key={r.id + '-loop'} className="rv-card" aria-hidden="true" inert><CardBody r={r} /></li>)}
         </ul>
       </div>
       <div className="rv-ctrl">
         <div className="ps-dots rv-dots" role="group" aria-label="Choose a review">
-          {list.map((r, i) => <button key={r.id} type="button" className={i === at ? 'on' : ''} aria-label={`Show review ${i + 1}`} aria-current={i === at} onClick={() => go(i)} />)}
+          {list.map((r, i) => <button key={r.id} type="button" className={i === at ? 'on' : ''} aria-label={`Show review ${i + 1}`} aria-current={i === at} onClick={() => go(null, i)} />)}
         </div>
         <div className="rv-arrows">
-          <button type="button" aria-label="Previous review" disabled={edge.start} onClick={() => go(at - 1)}>←</button>
-          <button type="button" aria-label="Next review" onClick={() => (edge.end ? go(0) : go(at + 1))}>→</button>
+          <button type="button" aria-label="Previous review" onClick={() => go(-1)}>←</button>
+          <button type="button" aria-label="Next review" onClick={() => go(1)}>→</button>
         </div>
       </div>
     </Reveal>
