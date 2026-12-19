@@ -19,12 +19,6 @@ const FACTS: { n: number; pre?: string; suf: string; label: string }[] = [
   { n: 3, suf: '', label: 'Studio & brand roles' },
 ];
 
-const GAINS: [string, string][] = [
-  ['Faster in After Effects', 'I set up projects with clear logic and structure'],
-  ['Animated UI', 'I designed interfaces inside a development team'],
-  ['New tools and AI', 'I pick up new software and AI workflows quickly'],
-];
-
 const spot = (e: React.PointerEvent<HTMLElement>) => {
   const r = e.currentTarget.getBoundingClientRect();
   e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -122,11 +116,6 @@ export default function About() {
               <p className="edu-text">
                 My degree taught me to think in systems and to break a problem into steps before I start.
               </p>
-              <ul className="edu-gains">
-                {GAINS.map(([t, d], i) => (
-                  <li key={t}><span className="mono">0{i + 1}</span><b>{t}</b><small>{d}</small></li>
-                ))}
-              </ul>
               <div className="edu-proj">
                 <span className="edu-proj-k mono">Final-year project</span>
                 <p>A neural network (CNN) that detects diseases on corn leaves from photos.</p>
