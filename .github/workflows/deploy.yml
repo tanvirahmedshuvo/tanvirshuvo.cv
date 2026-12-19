@@ -24,11 +24,16 @@ jobs:
         # old hashed files means that page still loads instead of failing on missing scripts.
         run: |
           if git fetch -q --depth=1 origin live; then
-            mkdir -p /tmp/prev && git --work-tree=/tmp/prev checkout FETCH_HEAD -- _next/static 2>/dev/null || true
-            if [ -d /tmp/prev/_next/static ]; then
-              mkdir -p out/_next/static
-              cp -rn /tmp/prev/_next/static/. out/_next/static/
-            fi
+            mkdir -p /tmp/prev && git archive FETCH_HEAD | tar -x -C /tmp/prev
+            # Only the files the previous build's pages used (and the scripts they load), so old builds don't pile up.
+            cd /tmp/prev
+            grep -rhoE '/_next/static/[A-Za-z0-9_./~-]+' --include='*.html' . 2>/dev/null | sort -u > /tmp/keep.txt || true
+            for f in $(grep '\.js$' /tmp/keep.txt); do [ -f ".$f" ] && grep -hoE 'static/(chunks|media|css)/[A-Za-z0-9_./~-]+' ".$f" | sed 's#^#/_next/#'; done | sort -u >> /tmp/keep.txt || true
+            cd "$GITHUB_WORKSPACE"
+            sort -u /tmp/keep.txt | while read -r f; do
+              src="/tmp/prev$f"; dst="out$f"
+              if [ -f "$src" ] && [ ! -e "$dst" ]; then mkdir -p "$(dirname "$dst")"; cp "$src" "$dst"; fi
+            done
           fi
       - name: Publish out/ to the live branch
         run: |
