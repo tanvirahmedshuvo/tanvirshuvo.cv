@@ -1186,3 +1186,7 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 }
 @media (min-width: 640px) and (max-width: 1100px) { .edu-gains { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .edu-main .edu-school { font-size: 10.5px; letter-spacing: .04em; } .edu-gains li { padding: 12px 14px; } }
+/* BSc badge: room above and below so the letters are never cut */
+.edu-deg { display: inline-block; line-height: 1.2; padding: .04em .06em .04em 0; overflow: visible; }
+.edu-badge { overflow: visible; }
+@media (max-width: 860px) { .edu-deg { font-size: 60px; } }
