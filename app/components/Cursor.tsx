@@ -38,11 +38,12 @@ export default function Cursor() {
     return () => window.removeEventListener('pointermove', move);
   }, [x, y]);
   if (!on) return null;
-  // only videos get a special cursor; other links just get a light ring
-  const big = false;
+  // labelled buttons get a medium circle; 'Watch' shows just the dot
+  const big = !!label && label !== '•' && label !== 'Watch';
   const play = label === 'Play';
+  const mid = big && !play;
   return (
-    <motion.div className={`cursor${label ? ' hover' : ''}${big ? ' big' : ''}${play ? ' play' : ''}`} style={{ x: sx, y: sy }} aria-hidden="true">
+    <motion.div className={`cursor${label ? ' hover' : ''}${big ? ' big' : ''}${play ? ' play' : ''}${mid ? ' mid' : ''}`} style={{ x: sx, y: sy }} aria-hidden="true">
       {play ? (
         <>
           <svg className="cur-ring" viewBox="0 0 100 100"><defs><path id="cur-p" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
