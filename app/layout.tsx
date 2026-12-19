@@ -45,6 +45,10 @@ export const viewport: Viewport = { themeColor: '#0a0a0c', colorScheme: 'dark' }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <head>
+        {/* If a page cached from an older deploy asks for script files that no longer exist, reload once to get the current page. */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var k='chunk-retry';function go(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.src||'').indexOf('/_next/static/')>-1)go()},true);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&/ChunkLoadError|Loading chunk|dynamically imported module|Importing a module script failed/.test((r.name||'')+' '+(r.message||'')))go()});addEventListener('load',function(){setTimeout(function(){if(/This page couldn.t load/.test(document.body&&document.body.innerText||''))return go();try{sessionStorage.removeItem(k)}catch(e){}},2500)})})();` }} />
+      </head>
       <body>{children}</body>
     </html>
   );

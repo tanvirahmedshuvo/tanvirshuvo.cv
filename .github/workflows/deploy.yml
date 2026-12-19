@@ -19,6 +19,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Keep the previous build's script files
+        # A browser or edge cache can hold an older page for a few minutes. Keeping the
+        # old hashed files means that page still loads instead of failing on missing scripts.
+        run: |
+          if git fetch -q --depth=1 origin live; then
+            mkdir -p /tmp/prev && git --work-tree=/tmp/prev checkout FETCH_HEAD -- _next/static 2>/dev/null || true
+            if [ -d /tmp/prev/_next/static ]; then
+              mkdir -p out/_next/static
+              cp -rn /tmp/prev/_next/static/. out/_next/static/
+            fi
+          fi
       - name: Publish out/ to the live branch
         run: |
           cd out

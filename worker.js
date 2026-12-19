@@ -628,7 +628,7 @@ export default {
 
     // Built scripts and styles have content hashes in their names, so they never change.
     const immutable = path.startsWith('/_next/static/');
-    const edgeTtl = immutable ? 31536000 : ext === 'html' || ext === 'txt' || ext === 'xml' ? 300 : 3600;
+    const edgeTtl = immutable ? 31536000 : ext === 'html' || ext === 'txt' || ext === 'xml' ? 60 : 3600;
     const range = req.headers.get('range');
     const upstream = await fetch(SRC + path.split('/').map(encodeURIComponent).join('/'), {
       headers: range ? { range } : {},
