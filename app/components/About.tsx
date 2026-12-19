@@ -20,9 +20,9 @@ const FACTS: { n: number; pre?: string; suf: string; label: string }[] = [
 ];
 
 const GAINS: [string, string][] = [
-  ['Systems thinking', 'Breaking a brief into clear, simple steps'],
-  ['Technical edge', 'Fast, tidy work in After Effects and animated UI'],
-  ['Quick learner', 'Picking up new tools and AI workflows easily'],
+  ['Faster in After Effects', 'I set up projects with clear logic and structure'],
+  ['Animated UI', 'I designed interfaces inside a development team'],
+  ['New tools and AI', 'I pick up new software and AI workflows quickly'],
 ];
 
 const spot = (e: React.PointerEvent<HTMLElement>) => {
@@ -120,7 +120,7 @@ export default function About() {
               <h3>Computer Science &amp; Engineering</h3>
               <p className="edu-school">Daffodil International University · Dhaka</p>
               <p className="edu-text">
-                My degree taught me to think in systems, logic and structure. I bring that to every edit and animation.
+                My degree taught me to think in systems and to break a problem into steps before I start.
               </p>
               <ul className="edu-gains">
                 {GAINS.map(([t, d], i) => (

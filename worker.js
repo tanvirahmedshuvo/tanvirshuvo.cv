@@ -76,7 +76,7 @@ function emailShell(title, bodyHtml) {
   return `<!doctype html><html><body style="margin:0;background:#0a0a0c;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#e8e8ec">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center">
 <table role="presentation" width="100%" style="max-width:560px;background:#141417;border:1px solid #2a2a30;border-radius:16px" cellspacing="0" cellpadding="0">
-<tr><td style="padding:28px 28px 8px"><div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#ff3b2f">tanvirshuvo.cv</div>
+<tr><td style="padding:28px 28px 8px"><div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e8112d">tanvirshuvo.cv</div>
 <h1 style="margin:10px 0 0;font-size:24px;line-height:1.25;color:#fff">${title}</h1></td></tr>
 <tr><td style="padding:12px 28px 28px;font-size:15px;line-height:1.6;color:#d6d6db">${bodyHtml}</td></tr>
 </table><p style="font-size:12px;color:#7a7a82;margin:16px 0 0">Md Tanvir Ahmed Shuvo · Motion Designer &amp; Video Editor · Dhaka, Bangladesh</p>
@@ -95,8 +95,8 @@ function thankYouHtml({ first, msgHtml, kinds }) {
   const M = "font-family:'JetBrains Mono',Menlo,Consolas,'Courier New',monospace";
   const chip = k => `<span style="${F};display:inline-block;margin:0 6px 6px 0;padding:5px 11px;border:1px solid #3a3a42;border-radius:999px;font-size:12px;color:#e8e8ec">${esc(k)}</span>`;
   const step = (n, t, sub, on) => `<td width="33%" valign="top" style="padding:0 4px">
-      <div style="height:6px;border-radius:3px;background:${on ? '#ff3b2f' : '#2a2a30'}"></div>
-      <div style="${M};font-size:11px;letter-spacing:1px;color:${on ? '#ff3b2f' : '#7a7a82'};padding-top:10px">${n}</div>
+      <div style="height:6px;border-radius:3px;background:${on ? '#e8112d' : '#2a2a30'}"></div>
+      <div style="${M};font-size:11px;letter-spacing:1px;color:${on ? '#e8112d' : '#7a7a82'};padding-top:10px">${n}</div>
       <div style="${F};font-size:15px;font-weight:700;color:#ffffff;padding-top:2px">${t}</div>
       <div style="${F};font-size:13px;line-height:1.45;color:#a3a3ab;padding-top:3px">${sub}</div></td>`;
   const work = (img, title, sub) => `<td width="50%" valign="top" style="padding:0 6px">
@@ -111,7 +111,7 @@ function thankYouHtml({ first, msgHtml, kinds }) {
 <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px">
 
 <tr><td style="padding:0 4px 14px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>
-  <td style="${D};font-size:20px;letter-spacing:1px;color:#ffffff;font-weight:700">TANVIR<span style="color:#ff3b2f">.</span></td>
+  <td style="${D};font-size:20px;letter-spacing:1px;color:#ffffff;font-weight:700">TANVIR<span style="color:#e8112d">.</span></td>
   <td align="right" style="${M};font-size:11px;letter-spacing:1.5px;color:#7a7a82">MOTION DESIGNER &amp; VIDEO EDITOR</td></tr></table></td></tr>
 
 <tr><td bgcolor="#141417" style="background:#141417;border:1px solid #26262c;border-radius:20px;overflow:hidden">
@@ -119,7 +119,7 @@ function thankYouHtml({ first, msgHtml, kinds }) {
 
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
 <tr><td class="px" style="padding:34px 40px 6px">
-  <div style="${M};font-size:12px;letter-spacing:2px;color:#ff3b2f">&#9679; SCENE 01 &middot; MESSAGE RECEIVED</div>
+  <div style="${M};font-size:12px;letter-spacing:2px;color:#e8112d">&#9679; SCENE 01 &middot; MESSAGE RECEIVED</div>
   <h1 class="h1" style="margin:12px 0 0;${D};font-size:42px;line-height:1.08;font-weight:700;color:#ffffff;text-transform:uppercase">Hi ${esc(first)}, your message just landed on my timeline.</h1>
   <p style="margin:18px 0 0;${F};font-size:16px;line-height:1.65;color:#d6d6db">Thank you for reaching out! I've received your message and <b style="color:#ffffff">I'll get back to you shortly</b>, usually within 24 hours, with ideas, a timeline and a quote.</p>
 </td></tr>
@@ -138,10 +138,10 @@ function thankYouHtml({ first, msgHtml, kinds }) {
   <tr><td style="padding:18px 20px 0">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>
       <td style="${M};font-size:11px;letter-spacing:2px;color:#7a7a82">YOUR BRIEF</td>
-      <td align="right" style="${M};font-size:11px;color:#ff3b2f">&#9679; REC</td></tr></table>
+      <td align="right" style="${M};font-size:11px;color:#e8112d">&#9679; REC</td></tr></table>
   </td></tr>
   ${kinds.length ? `<tr><td style="padding:12px 20px 0">${kinds.map(chip).join('')}</td></tr>` : ''}
-  <tr><td style="padding:12px 20px 20px;${F};font-size:15px;line-height:1.6;color:#e8e8ec;border-left:3px solid #ff3b2f;word-break:break-word;overflow-wrap:anywhere">${msgHtml}</td></tr>
+  <tr><td style="padding:12px 20px 20px;${F};font-size:15px;line-height:1.6;color:#e8e8ec;border-left:3px solid #e8112d;word-break:break-word;overflow-wrap:anywhere">${msgHtml}</td></tr>
   </table>
 </td></tr>
 
@@ -154,7 +154,7 @@ function thankYouHtml({ first, msgHtml, kinds }) {
 </td></tr>
 
 <tr><td align="center" style="padding:26px 40px 8px">
-  <a href="${SITE}/videos/" style="display:inline-block;background:#ff3b2f;color:#ffffff;${F};font-size:15px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px">Watch all my work &rarr;</a>
+  <a href="${SITE}/videos/" style="display:inline-block;background:#e8112d;color:#ffffff;${F};font-size:15px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px">Watch all my work &rarr;</a>
 </td></tr>
 
 <tr><td class="px" style="padding:30px 40px 34px">
@@ -305,7 +305,7 @@ function welcomeHtml(unsub) {
   const F = "font-family:Inter,'Segoe UI',Arial,Helvetica,sans-serif";
   const D = "font-family:Antonio,'Arial Narrow','Helvetica Neue',Arial,sans-serif";
   const M = "font-family:'JetBrains Mono',Menlo,Consolas,'Courier New',monospace";
-  const item = (n, t, sub) => `<tr><td valign="top" width="54" style="${M};font-size:12px;letter-spacing:1px;color:#ff3b2f;padding:14px 0 0">${n}</td>
+  const item = (n, t, sub) => `<tr><td valign="top" width="54" style="${M};font-size:12px;letter-spacing:1px;color:#e8112d;padding:14px 0 0">${n}</td>
     <td style="padding:14px 0 0;border-bottom:1px solid #26262c"><div style="${F};font-size:15px;font-weight:700;color:#fff">${t}</div>
     <div style="${F};font-size:14px;line-height:1.5;color:#a3a3ab;padding:3px 0 14px">${sub}</div></td></tr>`;
   const work = (img, title, sub) => `<td width="50%" valign="top" style="padding:0 6px">
@@ -319,12 +319,12 @@ function welcomeHtml(unsub) {
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#08080a" style="background:#08080a"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px">
 <tr><td style="padding:0 4px 14px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>
-  <td style="${D};font-size:20px;letter-spacing:1px;color:#ffffff;font-weight:700">TANVIR<span style="color:#ff3b2f">.</span></td>
+  <td style="${D};font-size:20px;letter-spacing:1px;color:#ffffff;font-weight:700">TANVIR<span style="color:#e8112d">.</span></td>
   <td align="right" style="${M};font-size:11px;letter-spacing:1.5px;color:#7a7a82">THE CUT &middot; NEWSLETTER</td></tr></table></td></tr>
 <tr><td bgcolor="#141417" style="background:#141417;border:1px solid #26262c;border-radius:20px;overflow:hidden">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
 <tr><td class="px" style="padding:38px 40px 6px">
-  <div style="${M};font-size:12px;letter-spacing:2px;color:#ff3b2f">&#9679; SUBSCRIBED &middot; WELCOME ABOARD</div>
+  <div style="${M};font-size:12px;letter-spacing:2px;color:#e8112d">&#9679; SUBSCRIBED &middot; WELCOME ABOARD</div>
   <h1 class="h1" style="margin:12px 0 0;${D};font-size:44px;line-height:1.05;font-weight:700;color:#ffffff;text-transform:uppercase">You're on the list. Welcome to the cut.</h1>
   <p style="margin:18px 0 0;${F};font-size:16px;line-height:1.65;color:#d6d6db">Thanks for subscribing! I'm Tanvir, a motion designer and video editor from Dhaka. A few times a month at most, I'll send you:</p>
 </td></tr>
@@ -341,7 +341,7 @@ function welcomeHtml(unsub) {
   </tr></table>
 </td></tr>
 <tr><td align="center" style="padding:26px 40px 34px">
-  <a href="${SITE}/videos/" style="display:inline-block;background:#ff3b2f;color:#ffffff;${F};font-size:15px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px">Watch all my work &rarr;</a>
+  <a href="${SITE}/videos/" style="display:inline-block;background:#e8112d;color:#ffffff;${F};font-size:15px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px">Watch all my work &rarr;</a>
   <p style="margin:18px 0 0;${F};font-size:14px;line-height:1.6;color:#a3a3ab">Have a project in mind? Just reply to this email.</p>
 </td></tr>
 </table></td></tr>
@@ -384,7 +384,7 @@ async function subscribe(req, env) {
       text: `${email} subscribed to your newsletter at tanvirshuvo.cv.\nCountry: ${req.cf?.country || ''}\n${problem ? `\nNote: it was NOT saved to your Resend contacts (${problem}). Add it there by hand.` : '\nSaved to your Resend contacts.'}`,
       html: emailShell('New newsletter subscriber',
         `<p style="margin:0 0 12px"><b style="color:#fff">${esc(email)}</b> subscribed at tanvirshuvo.cv.<br><b style="color:#fff">Country:</b> ${esc(req.cf?.country || '')}</p>
-<p style="margin:0;color:${problem ? '#ff8a80' : '#9a9aa2'}">${problem ? `Not saved to your Resend contacts (${esc(problem)}). Add it there by hand.` : 'Saved to your Resend contacts.'}</p>`),
+<p style="margin:0;color:${problem ? '#ff6b78' : '#9a9aa2'}">${problem ? `Not saved to your Resend contacts (${esc(problem)}). Add it there by hand.` : 'Saved to your Resend contacts.'}</p>`),
     });
   } catch (e) {
     told = false;
@@ -412,7 +412,7 @@ function plainPage(title, body, status = 200) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>${title} · Tanvir</title></head>
 <body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#08080a;color:#e8e8ec;font:16px/1.6 Inter,'Segoe UI',Arial,sans-serif;padding:24px;box-sizing:border-box">
-<main style="max-width:460px;text-align:center"><div style="font:700 22px Antonio,'Arial Narrow',Arial,sans-serif;letter-spacing:1px">TANVIR<span style="color:#ff3b2f">.</span></div>
+<main style="max-width:460px;text-align:center"><div style="font:700 22px Antonio,'Arial Narrow',Arial,sans-serif;letter-spacing:1px">TANVIR<span style="color:#e8112d">.</span></div>
 <h1 style="font:700 34px/1.1 Antonio,'Arial Narrow',Arial,sans-serif;text-transform:uppercase;margin:28px 0 12px">${title}</h1>${body}</main></body></html>`;
   return new Response(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...SECURITY } });
 }
@@ -428,7 +428,7 @@ async function unsubscribe(req, env) {
   // Mail scanners open links, so a plain visit must never unsubscribe anyone.
   if (req.method === 'GET' || req.method === 'HEAD') {
     return plainPage('Unsubscribe?', `<p style="color:#a3a3ab">Stop newsletter emails to <b style="color:#fff">${esc(email)}</b>?</p>
-<form method="post" action="${esc(url.pathname + url.search)}"><button style="margin-top:14px;font:700 15px Inter,Arial,sans-serif;color:#fff;background:#ff3b2f;border:0;border-radius:999px;padding:14px 28px;cursor:pointer">Yes, unsubscribe me</button></form>
+<form method="post" action="${esc(url.pathname + url.search)}"><button style="margin-top:14px;font:700 15px Inter,Arial,sans-serif;color:#fff;background:#e8112d;border:0;border-radius:999px;padding:14px 28px;cursor:pointer">Yes, unsubscribe me</button></form>
 <p style="margin-top:22px"><a style="color:#a3a3ab" href="${SITE}/">No, take me to the portfolio</a></p>`);
   }
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: SECURITY });
@@ -516,13 +516,13 @@ async function submitReview(req, env) {
       subject: `New ${rating}-star review from ${name}: approve it?`,
       text: `New review on tanvirshuvo.cv (not public yet)\n\n${stars}\n${name}${role ? ', ' + role : ''}\nEmail: ${email}\nProject: ${kind || 'Not given'}\nCountry: ${review.country}\n\n"${text}"\n\nApprove (show on the site): ${approve}\nDelete: ${remove}`,
       html: emailShell(`New ${rating}-star review from ${esc(name)}`,
-        `<p style="margin:0 0 6px;font-size:22px;letter-spacing:2px;color:#ffb020">${stars}</p>
+        `<p style="margin:0 0 6px;font-size:22px;letter-spacing:2px;color:#e8112d">${stars}</p>
 <p style="margin:0 0 14px"><b style="color:#fff">${esc(name)}</b>${role ? ' · ' + esc(role) : ''}<br>
 <b style="color:#fff">Email:</b> ${esc(email)} <span style="color:#7a7a82">(never shown)</span><br>
 <b style="color:#fff">Project:</b> ${esc(kind || 'Not given')} · <b style="color:#fff">Country:</b> ${esc(review.country)}</p>
-<div style="background:#0d0d10;border:1px solid #2a2a30;border-left:3px solid #ff3b2f;border-radius:12px;padding:16px;color:#e8e8ec;word-break:break-word;overflow-wrap:anywhere">${esc(text).replace(/\n/g, '<br>')}</div>
+<div style="background:#0d0d10;border:1px solid #2a2a30;border-left:3px solid #e8112d;border-radius:12px;padding:16px;color:#e8e8ec;word-break:break-word;overflow-wrap:anywhere">${esc(text).replace(/\n/g, '<br>')}</div>
 <p style="margin:18px 0 0">It is <b style="color:#fff">not public yet</b>. Check it really is from your client, then:</p>
-<p style="margin:14px 0 0"><a href="${approve}" style="display:inline-block;background:#ff3b2f;color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px">Approve &amp; show on site</a>
+<p style="margin:14px 0 0"><a href="${approve}" style="display:inline-block;background:#e8112d;color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px">Approve &amp; show on site</a>
 &nbsp; <a href="${remove}" style="display:inline-block;color:#d6d6db;text-decoration:none;padding:12px 18px;border:1px solid #3a3a42;border-radius:999px">Delete</a></p>
 <p style="margin:14px 0 0;color:#7a7a82;font-size:13px">Pending reviews are kept for 60 days. Reply to this email to write to ${esc(name)}.</p>`),
     });
@@ -561,13 +561,13 @@ async function moderateReview(req, env, action) {
   const review = pending || live;
   if (!review) return plainPage('Already handled', '<p style="color:#a3a3ab">This review was already deleted, or it expired.</p>');
   const card = `<div style="text-align:left;background:#141417;border:1px solid #26262c;border-radius:14px;padding:16px 18px;margin:18px 0">
-<div style="color:#ffb020;letter-spacing:2px">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
+<div style="color:#e8112d;letter-spacing:2px">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
 <p style="margin:8px 0;color:#e8e8ec">${esc(review.text).replace(/\n/g, '<br>')}</p><div style="color:#a3a3ab;font-size:14px">${esc(review.name)}${review.role ? ' · ' + esc(review.role) : ''}</div></div>`;
   if (req.method === 'GET' || req.method === 'HEAD') {
     if (action === 'approve' && live) return plainPage('Already on the site', `${card}<p><a style="color:#fff" href="${SITE}/reviews/">See it on the site &rarr;</a></p>`);
     const verb = action === 'approve' ? 'Show this review on your site?' : (live ? 'Remove this review from your site?' : 'Delete this review?');
     const btn = action === 'approve' ? 'Yes, approve it' : 'Yes, delete it';
-    return plainPage(verb, `${card}<form method="post" action="${esc(url.pathname + url.search)}"><button style="font:700 15px Inter,Arial,sans-serif;color:#fff;background:#ff3b2f;border:0;border-radius:999px;padding:14px 28px;cursor:pointer">${btn}</button></form>`);
+    return plainPage(verb, `${card}<form method="post" action="${esc(url.pathname + url.search)}"><button style="font:700 15px Inter,Arial,sans-serif;color:#fff;background:#e8112d;border:0;border-radius:999px;padding:14px 28px;cursor:pointer">${btn}</button></form>`);
   }
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: SECURITY });
   if (action === 'approve') {
