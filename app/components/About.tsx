@@ -13,23 +13,23 @@ export default function About() {
         </div>
         <div>
           <Reveal as="p" className="about-big">
-            Making ideas move, visuals speak, and stories stand out.
+            Making ideas move and stories stand out.
           </Reveal>
           <div className="about-copy">
             <Reveal as="p" delay={0.05}>
               Hey, I’m <strong>Tanvir Ahmed Shuvo</strong>, a Motion Designer, Video Editor, and Graphic Designer based in Dhaka, Bangladesh.
             </Reveal>
             <Reveal as="p" delay={0.08}>
-              I love turning ideas, products, and brands into compelling visual experiences. Whether it’s crafting engaging motion graphics, editing impactful videos, designing eye-catching visuals, animating user interfaces, or creating product promos and social media content, I focus on combining creativity, purpose, and storytelling to make every piece of content stand out.
+              I turn ideas, products and brands into motion graphics, edited videos, graphic design, animated user interfaces, product promos and social media content. Every piece needs a clear purpose and a story behind it.
             </Reveal>
             <Reveal as="p" delay={0.1}>
-              With a background in <strong>Computer Science &amp; Engineering from Daffodil International University</strong>, I bring a technical mindset, creative thinking, and a problem-solving approach to every project.
+              With a background in <strong>Computer Science &amp; Engineering from Daffodil International University</strong>, I come to creative work with an engineer’s habit of breaking problems down.
             </Reveal>
             <Reveal as="p" delay={0.12}>
-              Currently working full-time at <strong>SkyCommerce</strong> and freelancing on <strong>Upwork since 2022</strong>, I enjoy exploring new creative challenges, experimenting with visual styles, and helping brands communicate their ideas through effective design and storytelling.
+              Currently working full-time at <strong>SkyCommerce</strong> and freelancing on <strong>Upwork since 2022</strong>, I keep trying new visual styles and helping brands explain their ideas clearly.
             </Reveal>
             <Reveal as="p" className="about-quote" delay={0.14}>
-              For me, it’s not just about making things look good. It’s about creating visuals that capture attention, communicate ideas, and leave a lasting impression.
+              I want every video to catch attention, get the idea across and stay in people’s heads.
             </Reveal>
           </div>
           <Reveal className="hero-btns" delay={0.15}>
