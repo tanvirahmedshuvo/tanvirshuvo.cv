@@ -109,7 +109,7 @@ export default function Work() {
         <a className="more-card" href={links.drive} target="_blank" rel="noopener" data-cursor="Open">
           <span className="more-k">More work</span>
           <span className="more-t">Promos, reels and motion graphics in full quality on Google Drive</span>
-          <span className="arr big">↗</span>
+          <span className="arr big">→</span>
         </a>
       </Reveal>
 

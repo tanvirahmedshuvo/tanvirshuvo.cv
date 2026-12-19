@@ -24,17 +24,23 @@ export function Stars({ n, big }: { n: number; big?: boolean }) {
   return <span className={`stars${big ? ' big' : ''}`} role="img" aria-label={`${n} out of 5 stars`}>{[1, 2, 3, 4, 5].map(i => <i key={i} className={i <= n ? 'on' : ''}>★</i>)}</span>;
 }
 
+const spot = (e: React.PointerEvent<HTMLElement>) => {
+  const el = e.currentTarget, rect = el.getBoundingClientRect();
+  el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+};
+
 function CardBody({ r }: { r: Review }) {
   return (
-    <>
+    <div className="rv-in" onPointerMove={spot}>
+      <span className="rv-qm" aria-hidden="true">“</span>
       <div className="rv-top"><Stars n={r.rating} />{r.source === 'upwork' ? <a className="rv-kind rv-src mono" href={links.upwork} target="_blank" rel="noopener">Upwork ↗</a> : r.kind && <span className="rv-kind mono">{r.kind}</span>}</div>
       <blockquote>{r.text}</blockquote>
       <div className="rv-who">
         <span className="rv-av" aria-hidden="true">{r.name.trim().charAt(0).toUpperCase()}</span>
-        <span><b>{r.name}</b>{r.role && <small>{r.role}</small>}</span>
-        <time className="mono" dateTime={r.date}>{month(r.date)}</time>
+        <span className="rv-id"><b>{r.name}</b><small>{r.role}{r.role && month(r.date) && ' · '}<time dateTime={r.date}>{month(r.date)}</time></small></span>
       </div>
-    </>
+    </div>
   );
 }
 
