@@ -114,12 +114,17 @@ export default function About() {
               <h3>Computer Science &amp; Engineering</h3>
               <p className="edu-school">Daffodil International University · Dhaka</p>
               <p className="edu-text">
-                My degree taught me to think in systems and to break a problem into steps before I start.
+                I completed my BSc in Computer Science &amp; Engineering at Daffodil International University, where I developed a foundation in programming, technology, logical thinking, and problem-solving.
               </p>
               <div className="edu-proj">
                 <span className="edu-proj-k mono">Final-year project</span>
                 <p>A neural network (CNN) that detects diseases on corn leaves from photos.</p>
                 <div className="tags">{['Python', 'TensorFlow', 'Keras', 'CNN'].map((t) => <span key={t}>{t}</span>)}</div>
+              </div>
+              <div className="edu-why">
+                <span className="edu-proj-k mono">Why motion design</span>
+                <p>Although my academic background is in technology, my passion for creativity led me toward motion design, video editing, and visual storytelling. I chose this career because it allows me to combine technical knowledge with artistic expression, turning ideas into engaging visual experiences.</p>
+                <p>My background in CSE continues to shape how I approach creative challenges, think through problems, and bring concepts to life.</p>
               </div>
             </div>
           </div>

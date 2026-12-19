@@ -1246,3 +1246,8 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 /* hero tagline stays readable over the ring cards */
 .tagline { text-shadow: 0 2px 18px #000c, 0 0 2px #0008; position: relative; z-index: 2; }
 .edu-school, .edu-deg-k { text-wrap: balance; }
+/* Education: why I moved from CSE into motion design */
+.edu-why { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 68ch; }
+.edu-why p { margin: 8px 0 0; color: #c4c4ca; font-size: 16px; line-height: 1.7; }
+.edu-why p + p { margin-top: 12px; color: #fff; font: 400 clamp(20px, 1.7vw, 24px)/1.35 var(--display); padding-left: 16px; border-left: 3px solid var(--accent); }
+.edu-main .edu-text { max-width: 68ch; }
