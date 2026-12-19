@@ -1,0 +1,52 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3kd0gwfm-w7nu.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+c:"/_next/static/chunks/0tpuxtun-2g7t.js"
+d:"/_next/static/chunks/1ove9j4e4ah8e.js"
+e:"/_next/static/chunks/1_xpue1nytyma.js"
+f:"/_next/static/chunks/04-2m5if7aalq.js"
+10:I[9144,["$2","$c","$d","$e","$f"],"default"]
+11:I[54858,["$2","$c","$d","$e","$f"],"default"]
+12:I[11234,["$2","$c","$d","$e","$f"],"default"]
+13:I[10810,["$2","$c","$d","$e","$f"],"default"]
+19:"ViewportBoundary"
+1a:I[97367,["$2"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"$Sreact.suspense"
+:HL["/_next/static/chunks/2_9v5sxf777me.css","style"]
+6:X
+9:X
+9:C
+b:T593,{"@context":"https://schema.org","@type":"ItemList","name":"Video portfolio of Md Tanvir Ahmed Shuvo","itemListElement":[{"@type":"ListItem","position":1,"name":"ProofWP: WooCommerce plugin launch","url":"https://tanvirshuvo.cv/videos/proofwp/"},{"@type":"ListItem","position":2,"name":"ReelWP: Shoppable video for WooCommerce","url":"https://tanvirshuvo.cv/videos/reelwp/"},{"@type":"ListItem","position":3,"name":"DS POS: Business management software ad","url":"https://tanvirshuvo.cv/videos/dspos/"},{"@type":"ListItem","position":4,"name":"Global Education Expo 2026: Maximus Education and Migration","url":"https://tanvirshuvo.cv/videos/expo/"},{"@type":"ListItem","position":5,"name":"Tech career course ad: Long-form talking-head ad","url":"https://tanvirshuvo.cv/videos/course-ad/"},{"@type":"ListItem","position":6,"name":"Praava Health: Complete Body Check package","url":"https://tanvirshuvo.cv/videos/praava/"},{"@type":"ListItem","position":7,"name":"UniPass Global: Study in South Korea","url":"https://tanvirshuvo.cv/videos/unipass/"},{"@type":"ListItem","position":8,"name":"ProofWP: Vertical cut for Reels","url":"https://tanvirshuvo.cv/videos/proofwp-reel/"},{"@type":"ListItem","position":9,"name":"Creator-style edit: Practice edit","url":"https://tanvirshuvo.cv/videos/creator-edit/"},{"@type":"ListItem","position":10,"name":"Goals reel: Practice edit","url":"https://tanvirshuvo.cv/videos/goals-edit/"}]}a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$b"}}],["$","$L10",null,{}],["$","$L11",null,{"home":false}],["$","main",null,{"id":"main","children":[["$","$L12",null,{}],["$","$L13",null,{}]]}]],[["$","script","script-0",{"src":"/_next/static/chunks/0tpuxtun-2g7t.js","async":true}],"$L14","$L15","$L16"],"$L17"]}],"p":"$@18","v":null,"s":"$6"}}]]
+7:[["children",{"s":"videos","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2_9v5sxf777me.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3kd0gwfm-w7nu.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"_8GjdnG_variable axjRVq_variable _4TRGgG_variable","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var k='chunk-retry';function go(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.src||'').indexOf('/_next/static/')>-1)go()},true);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&/ChunkLoadError|Loading chunk|dynamically imported module|Importing a module script failed/.test((r.name||'')+' '+(r.message||'')))go()});addEventListener('load',function(){setTimeout(function(){if(/This page couldn.t load/.test(document.body&&document.body.innerText||''))return go();try{sessionStorage.removeItem(k)}catch(e){}},2500)})})();"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"nf","children":[["$","p",null,{"className":"nf-code mono","children":"Error 404 · Frame not found"}],["$","h1",null,{"children":["This shot didn’t make ",["$","span",null,{"className":"outline","children":"the final cut"}]]}],["$","p",null,{"className":"muted","children":"The page you are looking for has moved or never existed."}],["$","div",null,{"className":"hero-btns","children":[["$","a",null,{"className":"btn-pill","href":"/","children":["Back to home",["$","span",null,{"className":"arr","children":"↗"}]]}],["$","a",null,{"className":"btn-text","href":"/videos/","children":["See all videos",["$","span",null,{"children":"↘"}]]}]]}]]}],[]]}]}]]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0a0a0c"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Video portfolio: ads, SaaS promos, motion graphics & reels | Tanvir Shuvo, Motion Designer"}],["$","meta","1",{"name":"description","content":"Video portfolio of motion designer and video editor Md Tanvir Ahmed Shuvo: video ads, SaaS and product promos, motion graphics, event promos and short-form reels."}],["$","meta","2",{"name":"application-name","content":"Tanvir Shuvo Portfolio"}],["$","link","3",{"rel":"author","href":"https://tanvirshuvo.cv/"}],["$","meta","4",{"name":"author","content":"Md Tanvir Ahmed Shuvo"}],["$","meta","5",{"name":"keywords","content":"motion designer,video editor,motion graphics designer,motion designer Bangladesh,video editor Bangladesh,video editor Dhaka,freelance video editor,freelance motion designer,video ads,SaaS promo video,product promo video,explainer video,After Effects animator,Premiere Pro editor,short-form video editor,YouTube video editor,hire motion designer,hire video editor,motion graphics for SaaS,Bangla video editor,Md Tanvir Ahmed Shuvo,Tanvir Shuvo"}],["$","meta","6",{"name":"creator","content":"Md Tanvir Ahmed Shuvo"}],["$","meta","7",{"name":"robots","content":"index, follow"}],["$","meta","8",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","9",{"name":"category","content":"design"}],["$","link","10",{"rel":"canonical","href":"https://tanvirshuvo.cv/videos/"}],["$","meta","11",{"property":"og:title","content":"Video portfolio · Md Tanvir Ahmed Shuvo"}],["$","meta","12",{"property":"og:description","content":"Product launches, software ads, explainers, event intros and short-form reels."}],["$","meta","13",{"property":"og:url","content":"https://tanvirshuvo.cv/videos/"}],"$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a"]}]}],null]}],"$L2b"]}],"p":"$@2c","v":null,"s":"$6"}},"u":"$@2d","b":"8yhhfP971ygdoIKjpfZbp"}
+2e:I[97367,["$2"],"OutletBoundary"]
+30:I[27201,["$2"],"IconMark"]
+14:["$","script","script-1",{"src":"/_next/static/chunks/1ove9j4e4ah8e.js","async":true}]
+15:["$","script","script-2",{"src":"/_next/static/chunks/1_xpue1nytyma.js","async":true}]
+16:["$","script","script-3",{"src":"/_next/static/chunks/04-2m5if7aalq.js","async":true}]
+17:["$","$L2e",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
+1e:["$","meta","14",{"property":"og:site_name","content":"Md Tanvir Ahmed Shuvo"}]
+1f:["$","meta","15",{"property":"og:image","content":"https://tanvirshuvo.cv/og.jpg"}]
+20:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+21:["$","meta","17",{"property":"og:image:height","content":"630"}]
+22:["$","meta","18",{"property":"og:image:alt","content":"Md Tanvir Ahmed Shuvo, motion designer and video editor"}]
+23:["$","meta","19",{"property":"og:type","content":"website"}]
+24:["$","meta","20",{"name":"twitter:card","content":"summary_large_image"}]
+25:["$","meta","21",{"name":"twitter:title","content":"Video portfolio · Md Tanvir Ahmed Shuvo"}]
+26:["$","meta","22",{"name":"twitter:description","content":"Product launches, software ads, explainers, event intros and short-form reels."}]
+27:["$","meta","23",{"name":"twitter:image","content":"https://tanvirshuvo.cv/og.jpg"}]
+28:["$","link","24",{"rel":"icon","href":"/icon.png?icon.2-w9fez5cs_ds.png","sizes":"512x512","type":"image/png"}]
+29:["$","link","25",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0xg-szntm6al3.png","sizes":"180x180","type":"image/png"}]
+2a:["$","$L30","26",{}]
+2b:["$","meta",null,{"name":"next-size-adjust","content":""}]
+6:300
+2f:null
+2d:true
+6:C
+8:"$undefined"
+5:"$undefined"
+2c:"$undefined"
+18:"$undefined"

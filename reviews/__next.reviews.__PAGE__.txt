@@ -1,0 +1,47 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3kd0gwfm-w7nu.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:"/_next/static/chunks/25175t4vp0yib.js"
+c:"/_next/static/chunks/04-2m5if7aalq.js"
+d:"/_next/static/chunks/1_xpue1nytyma.js"
+e:I[9144,["$2","$b","$c","$d"],"default"]
+f:I[54858,["$2","$b","$c","$d"],"default"]
+10:I[50026,["$2","$b","$c","$d"],"default"]
+11:I[10810,["$2","$b","$c","$d"],"default"]
+12:I[97367,["$2"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$2"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$2"],"$18"]
+:HL["/_next/static/chunks/2_9v5sxf777me.css","style"]
+6:X
+9:X
+9:C
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","$Le",null,{}],["$","$Lf",null,{"home":false,"page":"/reviews/"}],["$","main",null,{"id":"main","children":[["$","$L10",null,{}],["$","$L11",null,{}]]}]],[["$","script","script-0",{"src":"/_next/static/chunks/25175t4vp0yib.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/04-2m5if7aalq.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1_xpue1nytyma.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$6"}}]]
+7:[["children",{"s":"reviews","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2_9v5sxf777me.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3kd0gwfm-w7nu.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"_8GjdnG_variable axjRVq_variable _4TRGgG_variable","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var k='chunk-retry';function go(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.src||'').indexOf('/_next/static/')>-1)go()},true);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&/ChunkLoadError|Loading chunk|dynamically imported module|Importing a module script failed/.test((r.name||'')+' '+(r.message||'')))go()});addEventListener('load',function(){setTimeout(function(){if(/This page couldn.t load/.test(document.body&&document.body.innerText||''))return go();try{sessionStorage.removeItem(k)}catch(e){}},2500)})})();"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"nf","children":[["$","p",null,{"className":"nf-code mono","children":"Error 404 · Frame not found"}],["$","h1",null,{"children":["This shot didn’t make ",["$","span",null,{"className":"outline","children":"the final cut"}]]}],["$","p",null,{"className":"muted","children":"The page you are looking for has moved or never existed."}],["$","div",null,{"className":"hero-btns","children":[["$","a",null,{"className":"btn-pill","href":"/","children":["Back to home",["$","span",null,{"className":"arr","children":"↗"}]]}],["$","a",null,{"className":"btn-text","href":"/videos/","children":["See all videos",["$","span",null,{"children":"↘"}]]}]]}]]}],[]]}]}]]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0a0a0c"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Client reviews: motion design & video editing | Tanvir Shuvo, Motion Designer"}],["$","meta","1",{"name":"description","content":"Reviews from clients of motion designer and video editor Md Tanvir Ahmed Shuvo. Worked together? Leave a review."}],["$","meta","2",{"name":"application-name","content":"Tanvir Shuvo Portfolio"}],["$","link","3",{"rel":"author","href":"https://tanvirshuvo.cv/"}],["$","meta","4",{"name":"author","content":"Md Tanvir Ahmed Shuvo"}],["$","meta","5",{"name":"keywords","content":"motion designer,video editor,motion graphics designer,motion designer Bangladesh,video editor Bangladesh,video editor Dhaka,freelance video editor,freelance motion designer,video ads,SaaS promo video,product promo video,explainer video,After Effects animator,Premiere Pro editor,short-form video editor,YouTube video editor,hire motion designer,hire video editor,motion graphics for SaaS,Bangla video editor,Md Tanvir Ahmed Shuvo,Tanvir Shuvo"}],["$","meta","6",{"name":"creator","content":"Md Tanvir Ahmed Shuvo"}],["$","meta","7",{"name":"robots","content":"index, follow"}],["$","meta","8",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","9",{"name":"category","content":"design"}],["$","link","10",{"rel":"canonical","href":"https://tanvirshuvo.cv/reviews/"}],["$","meta","11",{"property":"og:title","content":"Client reviews · Md Tanvir Ahmed Shuvo"}],["$","meta","12",{"property":"og:description","content":"What clients say about working with Tanvir, and a place to leave your own review."}],["$","meta","13",{"property":"og:url","content":"https://tanvirshuvo.cv/reviews/"}],"$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26"]}]}],null]}],"$L27"]}],"p":"$@28","v":null,"s":"$6"}},"u":"$@29","b":"8yhhfP971ygdoIKjpfZbp"}
+2a:I[27201,["$2"],"IconMark"]
+14:null
+1a:["$","meta","14",{"property":"og:site_name","content":"Md Tanvir Ahmed Shuvo"}]
+1b:["$","meta","15",{"property":"og:image","content":"https://tanvirshuvo.cv/og.jpg"}]
+1c:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+1d:["$","meta","17",{"property":"og:image:height","content":"630"}]
+1e:["$","meta","18",{"property":"og:image:alt","content":"Md Tanvir Ahmed Shuvo, motion designer and video editor"}]
+1f:["$","meta","19",{"property":"og:type","content":"website"}]
+20:["$","meta","20",{"name":"twitter:card","content":"summary_large_image"}]
+21:["$","meta","21",{"name":"twitter:title","content":"Client reviews · Md Tanvir Ahmed Shuvo"}]
+22:["$","meta","22",{"name":"twitter:description","content":"What clients say about working with Tanvir, and a place to leave your own review."}]
+23:["$","meta","23",{"name":"twitter:image","content":"https://tanvirshuvo.cv/og.jpg"}]
+24:["$","link","24",{"rel":"icon","href":"/icon.png?icon.2-w9fez5cs_ds.png","sizes":"512x512","type":"image/png"}]
+25:["$","link","25",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0xg-szntm6al3.png","sizes":"180x180","type":"image/png"}]
+26:["$","$L2a","26",{}]
+27:["$","meta",null,{"name":"next-size-adjust","content":""}]
+6:300
+29:true
+6:C
+8:"$undefined"
+5:"$undefined"
+28:"$undefined"
+15:"$undefined"

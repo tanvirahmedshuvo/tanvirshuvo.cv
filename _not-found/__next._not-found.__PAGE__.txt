@@ -1,0 +1,42 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3kd0gwfm-w7nu.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:I[97367,["$2"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$2"],"$11"]
+:HL["/_next/static/chunks/2_9v5sxf777me.css","style"]
+6:X
+9:X
+9:C
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"nf","children":[["$","p",null,{"className":"nf-code mono","children":"Error 404 · Frame not found"}],["$","h1",null,{"children":["This shot didn’t make ",["$","span",null,{"className":"outline","children":"the final cut"}]]}],["$","p",null,{"className":"muted","children":"The page you are looking for has moved or never existed."}],["$","div",null,{"className":"hero-btns","children":[["$","a",null,{"className":"btn-pill","href":"/","children":["Back to home",["$","span",null,{"className":"arr","children":"↗"}]]}],["$","a",null,{"className":"btn-text","href":"/videos/","children":["See all videos",["$","span",null,{"children":"↘"}]]}]]}]]}],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$6"}}]]
+7:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2_9v5sxf777me.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3kd0gwfm-w7nu.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"_8GjdnG_variable axjRVq_variable _4TRGgG_variable","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var k='chunk-retry';function go(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.src||'').indexOf('/_next/static/')>-1)go()},true);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&/ChunkLoadError|Loading chunk|dynamically imported module|Importing a module script failed/.test((r.name||'')+' '+(r.message||'')))go()});addEventListener('load',function(){setTimeout(function(){if(/This page couldn.t load/.test(document.body&&document.body.innerText||''))return go();try{sessionStorage.removeItem(k)}catch(e){}},2500)})})();"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"nf","children":[["$","p",null,{"className":"nf-code mono","children":"Error 404 · Frame not found"}],["$","h1",null,{"children":["This shot didn’t make ",["$","span",null,{"className":"outline","children":"the final cut"}]]}],["$","p",null,{"className":"muted","children":"The page you are looking for has moved or never existed."}],["$","div",null,{"className":"hero-btns","children":[["$","a",null,{"className":"btn-pill","href":"/","children":["Back to home",["$","span",null,{"className":"arr","children":"↗"}]]}],["$","a",null,{"className":"btn-text","href":"/videos/","children":["See all videos",["$","span",null,{"children":"↘"}]]}]]}]]}],[]]}]}]]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0a0a0c"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Page not found | Tanvir Shuvo, Motion Designer"}],["$","meta","1",{"name":"description","content":"Md Tanvir Ahmed Shuvo is a motion designer and video editor in Dhaka, Bangladesh, working with clients worldwide. Video ads, motion graphics, SaaS and product promos, explainer videos, YouTube edits and short-form reels. 100% Job Success on Upwork."}],["$","meta","2",{"name":"application-name","content":"Tanvir Shuvo Portfolio"}],["$","link","3",{"rel":"author","href":"https://tanvirshuvo.cv/"}],["$","meta","4",{"name":"author","content":"Md Tanvir Ahmed Shuvo"}],["$","meta","5",{"name":"keywords","content":"motion designer,video editor,motion graphics designer,motion designer Bangladesh,video editor Bangladesh,video editor Dhaka,freelance video editor,freelance motion designer,video ads,SaaS promo video,product promo video,explainer video,After Effects animator,Premiere Pro editor,short-form video editor,YouTube video editor,hire motion designer,hire video editor,motion graphics for SaaS,Bangla video editor,Md Tanvir Ahmed Shuvo,Tanvir Shuvo"}],["$","meta","6",{"name":"creator","content":"Md Tanvir Ahmed Shuvo"}],["$","meta","7",{"name":"robots","content":"noindex, follow"}],["$","meta","8",{"name":"category","content":"design"}],["$","link","9",{"rel":"canonical","href":"https://tanvirshuvo.cv/"}],["$","meta","10",{"property":"og:title","content":"Md Tanvir Ahmed Shuvo | Motion Designer & Video Editor"}],["$","meta","11",{"property":"og:description","content":"Video ads, motion graphics, SaaS and product promos, explainers and short-form reels for clients worldwide. 100% Job Success on Upwork."}],"$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21"]}]}],null]}],"$L22"]}],"p":"$@23","v":null,"s":"$6"}},"u":"$@24","b":"8yhhfP971ygdoIKjpfZbp"}
+25:I[27201,["$2"],"IconMark"]
+d:null
+13:["$","meta","12",{"property":"og:url","content":"https://tanvirshuvo.cv/"}]
+14:["$","meta","13",{"property":"og:site_name","content":"Md Tanvir Ahmed Shuvo"}]
+15:["$","meta","14",{"property":"og:locale","content":"en_US"}]
+16:["$","meta","15",{"property":"og:image","content":"https://tanvirshuvo.cv/og.jpg"}]
+17:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+18:["$","meta","17",{"property":"og:image:height","content":"630"}]
+19:["$","meta","18",{"property":"og:image:alt","content":"Md Tanvir Ahmed Shuvo, motion designer and video editor"}]
+1a:["$","meta","19",{"property":"og:type","content":"profile"}]
+1b:["$","meta","20",{"name":"twitter:card","content":"summary_large_image"}]
+1c:["$","meta","21",{"name":"twitter:title","content":"Md Tanvir Ahmed Shuvo | Motion Designer & Video Editor"}]
+1d:["$","meta","22",{"name":"twitter:description","content":"Md Tanvir Ahmed Shuvo is a motion designer and video editor in Dhaka, Bangladesh, working with clients worldwide. Video ads, motion graphics, SaaS and product promos, explainer videos, YouTube edits and short-form reels. 100% Job Success on Upwork."}]
+1e:["$","meta","23",{"name":"twitter:image","content":"https://tanvirshuvo.cv/og.jpg"}]
+1f:["$","link","24",{"rel":"icon","href":"/icon.png?icon.2-w9fez5cs_ds.png","sizes":"512x512","type":"image/png"}]
+20:["$","link","25",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0xg-szntm6al3.png","sizes":"180x180","type":"image/png"}]
+21:["$","$L25","26",{}]
+22:["$","meta",null,{"name":"next-size-adjust","content":""}]
+6:300
+24:true
+6:C
+8:"$undefined"
+5:"$undefined"
+23:"$undefined"
+e:"$undefined"

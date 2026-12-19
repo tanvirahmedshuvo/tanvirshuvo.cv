@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://tanvirshuvo.cv
+Sitemap: https://tanvirshuvo.cv/sitemap.xml

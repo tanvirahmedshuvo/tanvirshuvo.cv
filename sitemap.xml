@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<url>
+<loc>https://tanvirshuvo.cv/</loc>
+<image:image>
+<image:loc>https://tanvirshuvo.cv/me-blazer.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirshuvo.cv/og.jpg</image:loc>
+</image:image>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://tanvirshuvo.cv/videos/</loc>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://tanvirshuvo.cv/reviews/</loc>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>weekly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://tanvirshuvo.cv/videos/proofwp/</loc>
+<image:image>
+<image:loc>https://tanvirshuvo.cv/work/proofwp.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>ProofWP: WooCommerce plugin launch</video:title>
+<video:thumbnail_loc>https://tanvirshuvo.cv/work/proofwp.webp</video:thumbnail_loc>
+<video:description>A launch video for a plugin that collects photo and video reviews: kinetic type, animated UI mock-ups and review-card walls.</video:description>
+<video:content_loc>https://tanvirshuvo.cv/work/proofwp.mp4</video:content_loc>
+<video:duration>55</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirshuvo.cv/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirshuvo.cv/videos/reelwp/</loc>
+<image:image>
+<image:loc>https://tanvirshuvo.cv/work/reelwp.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>ReelWP: Shoppable video for WooCommerce</video:title>
+<video:thumbnail_loc>https://tanvirshuvo.cv/work/reelwp.webp</video:thumbnail_loc>
+<video:description>“Today’s customers don’t read websites. They experience them.” A product video showing shoppable reels, carousels, grids and marquees on a store.</video:description>
+<video:content_loc>https://tanvirshuvo.cv/work/reelwp.mp4</video:content_loc>
+<video:duration>71</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirshuvo.cv/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirshuvo.cv/videos/dspos/</loc>
+<image:image>
+<image:loc>https://tanvirshuvo.cv/work/dspos.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>DS POS: Business management software ad</video:title>
+<video:thumbnail_loc>https://tanvirshuvo.cv/work/dspos.webp</video:thumbnail_loc>
+<video:description>A Bangla marketing ad for a POS system: stock, billing, reports and customer records, explained with animated UI and icons.</video:description>
+<video:content_loc>https://tanvirshuvo.cv/work/dspos.mp4</video:content_loc>
+<video:duration>67</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirshuvo.cv/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirshuvo.cv/videos/expo/</loc>
+<image:image>
+<image:loc>https://tanvirshuvo.cv/work/expo.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Global Education Expo 2026: Maximus Education and Migration</video:title>
+<video:thumbnail_loc>https://tanvirshuvo.cv/work/expo.webp</video:thumbnail_loc>
+<video:description>An event intro with kinetic type and photo-card transitions across study destinations, ending on the expo identity.</video:description>
+<video:content_loc>https://tanvirshuvo.cv/work/expo.mp4</video:content_loc>
+<video:duration>30</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirshuvo.cv/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirshuvo.cv/videos/course-ad/</loc>
+<image:image>
+<image:loc>https://tanvirshuvo.cv/work/course-ad.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Tech career course ad: Long-form talking-head ad</video:title>
+<video:thumbnail_loc>https://tanvirshuvo.cv/work/course-ad.webp</video:thumbnail_loc>
+<video:description>A Bangla presenter-led ad cut with motion graphics callouts, animated captions and B-roll to keep a long video moving.</video:description>
+<video:content_loc>https://tanvirshuvo.cv/work/course-ad.mp4</video:content_loc>
+<video:duration>164</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirshuvo.cv/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirshuvo.cv/videos/praava/</loc>
+<image:image>
+<image:loc>https://tanvirshuvo.cv/work/reels/praava.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Praava Health: Complete Body Check package</video:title>
+<video:thumbnail_loc>https://tanvirshuvo.cv/work/reels/praava.webp</video:thumbnail_loc>
+<video:description>A Bangla health-care ad: a relatable hook, an animated body scan and a wall of 17 tests, ending on the booking number.</video:description>
+<video:content_loc>https://tanvirshuvo.cv/work/reels/praava.mp4</video:content_loc>
+<video:duration>61</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirshuvo.cv/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirshuvo.cv/videos/unipass/</loc>
+<image:image>
+<image:loc>https://tanvirshuvo.cv/work/reels/unipass.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>UniPass Global: Study in South Korea</video:title>
+<video:thumbnail_loc>https://tanvirshuvo.cv/work/reels/unipass.webp</video:thumbnail_loc>
+<video:description>A presenter-led reel for a March intake, with bold animated callouts, university logos and an application walkthrough.</video:description>
+<video:content_loc>https://tanvirshuvo.cv/work/reels/unipass.mp4</video:content_loc>
+<video:duration>71</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirshuvo.cv/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirshuvo.cv/videos/proofwp-reel/</loc>
+<image:image>
+<image:loc>https://tanvirshuvo.cv/work/reels/proofwp-reel.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>ProofWP: Vertical cut for Reels</video:title>
+<video:thumbnail_loc>https://tanvirshuvo.cv/work/reels/proofwp-reel.webp</video:thumbnail_loc>
+<video:description>The ProofWP launch, re-built for 9:16: punchy type, floating widget cards and a growth chart.</video:description>
+<video:content_loc>https://tanvirshuvo.cv/work/reels/proofwp-reel.mp4</video:content_loc>
+<video:duration>34</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirshuvo.cv/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirshuvo.cv/videos/creator-edit/</loc>
+<image:image>
+<image:loc>https://tanvirshuvo.cv/work/reels/creator-edit.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Creator-style edit: Practice edit</video:title>
+<video:thumbnail_loc>https://tanvirshuvo.cv/work/reels/creator-edit.webp</video:thumbnail_loc>
+<video:description>A YouTube-creator style edit with kinetic captions, animated UI and graph moments between talking-head shots.</video:description>
+<video:content_loc>https://tanvirshuvo.cv/work/reels/creator-edit.mp4</video:content_loc>
+<video:duration>26</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirshuvo.cv/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirshuvo.cv/videos/goals-edit/</loc>
+<image:image>
+<image:loc>https://tanvirshuvo.cv/work/reels/goals-edit.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Goals reel: Practice edit</video:title>
+<video:thumbnail_loc>https://tanvirshuvo.cv/work/reels/goals-edit.webp</video:thumbnail_loc>
+<video:description>A clean, mint-and-white motivational edit: cut-out presenter, animated clock, phone mock-ups and sticky-note steps.</video:description>
+<video:content_loc>https://tanvirshuvo.cv/work/reels/goals-edit.mp4</video:content_loc>
+<video:duration>30</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirshuvo.cv/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-19T10:58:58.400Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+</urlset>
