@@ -44,12 +44,13 @@ function CardBody({ r }: { r: Review }) {
   );
 }
 
-/** Homepage: one row of review cards gliding slowly and endlessly. It stops while someone hovers, touches or tabs into it, and can be swiped or stepped with the arrows. */
+/** Homepage: one row of review cards gliding slowly and endlessly. It slows down under the mouse and stops while someone touches or tabs into it, and can be swiped or stepped with the arrows. */
 export function ReviewSlider({ list }: { list: Review[] }) {
   const track = useRef<HTMLUListElement>(null);
   const [at, setAt] = useState(0);
   const pos = useRef(0);          // exact scroll position (scrollLeft rounds to whole pixels)
-  const hold = useRef(false);     // hovered, touched or focused
+  const hold = useRef(false);     // touched or focused
+  const slow = useRef(false);     // mouse over it: glide slower instead of stopping
   const until = useRef(0);        // pause after an arrow, dot or swipe
   const n = list.length;
 
@@ -75,7 +76,7 @@ export function ReviewSlider({ list }: { list: Review[] }) {
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0, last = performance.now(), seen = true;
+    let raf = 0, last = performance.now(), seen = true, k = 1;
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; });
     if (track.current) io.observe(track.current);
     const tick = (now: number) => {
@@ -83,7 +84,8 @@ export function ReviewSlider({ list }: { list: Review[] }) {
       const m = metrics();
       if (m && seen && !hold.current && now > until.current && !document.hidden) {
         if (Math.abs(m.t.scrollLeft - pos.current) > 2) pos.current = m.t.scrollLeft;   // user moved it
-        const speed = innerWidth < 700 ? 22 : 30;                                        // pixels per second
+        k += ((slow.current ? 0.25 : 1) - k) * Math.min(1, dt / 250);                   // ease the speed change
+        const speed = (innerWidth < 700 ? 22 : 30) * k;                                  // pixels per second
         pos.current += speed * dt / 1000;
         if (pos.current >= m.half) pos.current -= m.half;
         m.t.scrollLeft = pos.current;
@@ -105,8 +107,8 @@ export function ReviewSlider({ list }: { list: Review[] }) {
   return (
     <Reveal className="rv-slider">
       <div className="rv-viewport"
-        onMouseEnter={() => { hold.current = true; }} onMouseLeave={() => { hold.current = false; }}
-        onFocus={() => { hold.current = true; }} onBlur={() => { hold.current = false; }}
+        onMouseEnter={() => { slow.current = true; }} onMouseLeave={() => { slow.current = false; }}
+        onFocus={(e) => { if ((e.target as HTMLElement).matches(':focus-visible')) hold.current = true; }} onBlur={() => { hold.current = false; }}
         onTouchStart={() => { hold.current = true; }} onTouchEnd={() => { hold.current = false; until.current = performance.now() + 3000; }}>
         <ul ref={track} className="rv-track" onScroll={onScroll} aria-label="Client reviews" tabIndex={0}>
           {[...list, ...list].map((r, i) => i < n
