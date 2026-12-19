@@ -5,7 +5,7 @@ import ReviewsPage from '../components/ReviewsPage';
 import Contact from '../components/Contact';
 
 export const metadata: Metadata = {
-  title: 'Client reviews',
+  title: 'Client reviews: motion design & video editing',
   description: 'Reviews from clients of motion designer and video editor Md Tanvir Ahmed Shuvo. Worked together? Leave a review.',
   alternates: { canonical: '/reviews/' },
   openGraph: {

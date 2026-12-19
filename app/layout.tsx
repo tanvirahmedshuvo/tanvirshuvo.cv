@@ -12,8 +12,8 @@ const desc =
 export const metadata: Metadata = {
   metadataBase: new URL('https://tanvirshuvo.cv'),
   title: {
-    default: 'Md Tanvir Ahmed Shuvo | Motion Designer & Video Editor in Bangladesh',
-    template: '%s | Md Tanvir Ahmed Shuvo, Motion Designer & Video Editor',
+    default: 'Freelance Motion Designer & Video Editor | Md Tanvir Ahmed Shuvo',
+    template: '%s | Tanvir Shuvo, Motion Designer',
   },
   description: desc,
   applicationName: 'Tanvir Shuvo Portfolio',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     'motion designer', 'video editor', 'motion graphics designer', 'motion designer Bangladesh', 'video editor Bangladesh',
     'video editor Dhaka', 'freelance video editor', 'freelance motion designer', 'video ads', 'SaaS promo video',
     'product promo video', 'explainer video', 'After Effects animator', 'Premiere Pro editor', 'short-form video editor',
-    'YouTube video editor', 'Md Tanvir Ahmed Shuvo', 'Tanvir Shuvo',
+    'YouTube video editor', 'hire motion designer', 'hire video editor', 'motion graphics for SaaS', 'Bangla video editor', 'Md Tanvir Ahmed Shuvo', 'Tanvir Shuvo',
   ],
   category: 'design',
   alternates: { canonical: '/' },

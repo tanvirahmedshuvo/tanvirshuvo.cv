@@ -1247,7 +1247,57 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 .tagline { text-shadow: 0 2px 18px #000c, 0 0 2px #0008; position: relative; z-index: 2; }
 .edu-school, .edu-deg-k { text-wrap: balance; }
 /* Education: why I moved from CSE into motion design */
-.edu-why { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 68ch; }
+.edu-why { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
 .edu-why p { margin: 8px 0 0; color: #c4c4ca; font-size: 16px; line-height: 1.7; }
 .edu-why p + p { margin-top: 12px; color: #fff; font: 400 clamp(20px, 1.7vw, 24px)/1.35 var(--display); padding-left: 16px; border-left: 3px solid var(--accent); }
-.edu-main .edu-text { max-width: 68ch; }
+.edu-main .edu-text { max-width: none; }
+/* Wide screens: the paragraph and the closing line side by side, so the card has no empty right side. */
+@media (min-width: 1100px) {
+  .edu-why { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 40px; align-items: center; }
+  .edu-why .edu-proj-k { grid-column: 1 / -1; }
+  .edu-why p + p { margin-top: 8px; }
+}
+
+/* Video watch pages (/videos/<slug>/) */
+.vw { padding-top: clamp(110px, 14vw, 150px); }
+.vw-crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-bottom: 24px; }
+.vw-crumbs a { color: var(--mute); padding-block: 6px; transition: color .2s; }
+.vw-crumbs a:hover { color: #fff; }
+.vw-crumbs [aria-current] { color: #fff; padding-block: 6px; }
+.vw-crumbs span[aria-hidden] { padding-block: 6px; opacity: .5; }
+.vw-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+.vw.tall .vw-grid { grid-template-columns: minmax(260px, 400px) 1fr; }
+.vw-media video { display: block; width: 100%; height: auto; border-radius: 20px; background: #000; border: 1px solid var(--line); }
+.vw.tall .vw-media video { max-height: 80vh; object-fit: contain; }
+.vw-txt h1 { font: 600 clamp(40px, 5vw, 72px)/1 var(--display); text-transform: uppercase; margin: 14px 0 0; }
+.vw-client { display: block; margin-top: 10px; font: 500 13px/1.4 var(--f-mono); letter-spacing: .08em; color: var(--accent); }
+.vw-blurb { color: #c4c4ca; font-size: 17px; line-height: 1.7; margin: 20px 0 0; }
+.vw-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 24px 0 18px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--line); }
+.vw-facts div { background: #121214; padding: 12px 14px; }
+.vw-facts dt { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.vw-facts dd { margin: 4px 0 0; font-weight: 600; }
+.vw-cat { margin: 18px 0 0; font-size: 15px; line-height: 1.6; }
+.vw-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.vw-more { margin-top: clamp(64px, 8vw, 110px); }
+.vw-more-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 22px; }
+.vw-more-head h2 { font: 600 clamp(28px, 3vw, 40px)/1 var(--display); text-transform: uppercase; margin: 0; }
+.vw-rel { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.vw-rel-a { display: block; }
+.vw-rel-img { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #111; }
+.vw-rel-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.vw-rel-img.tall img { object-position: center 30%; }
+.vw-rel-a:hover .vw-rel-img img { transform: scale(1.05); }
+.vw-rel-t { display: block; margin-top: 12px; font: 600 22px/1.1 var(--display); text-transform: uppercase; }
+.vw-rel-c { display: block; margin-top: 4px; color: var(--mute); font-size: 14px; }
+.card-txt h3 a { color: inherit; text-decoration: none; }
+.card-txt h3 a:hover { color: var(--accent); }
+@media (max-width: 900px) {
+  .vw-grid, .vw.tall .vw-grid { grid-template-columns: 1fr; }
+  .vw.tall .vw-media { max-width: 420px; }
+  .vw-rel { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .vw-rel { grid-template-columns: 1fr; }
+  .vw-facts div { padding: 10px; }
+  .vw-btns .btn-pill { width: 100%; justify-content: space-between; }
+}

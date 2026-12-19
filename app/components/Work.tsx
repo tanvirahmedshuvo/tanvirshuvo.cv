@@ -53,7 +53,7 @@ export function Card({ item, i, onOpen, reel }: { item: WorkItem; i: number; onO
         <span className="card-play" aria-hidden="true"><span className="tri" /></span>
       </button>
       <div className="card-txt">
-        <h3>{item.title}</h3>
+        <h3><a href={`/videos/${item.slug}/`}>{item.title}</a></h3>
         <span className="card-client">{item.client}</span>
         <p>{item.blurb}</p>
         <div className="tags">{item.tags.map(t => <span key={t}>{t}</span>)}</div>
@@ -90,7 +90,7 @@ export default function Work() {
 
       <div className="work-meta">
         <Reveal>
-          <h3>{featured.title} — {featured.client}</h3>
+          <h3><a href={`/videos/${featured.slug}/`}>{featured.title}</a> — {featured.client}</h3>
           <p>{featured.blurb}</p>
           <div className="tags">{featured.tags.map(t => <span key={t}>{t}</span>)}<span>{featured.length} · 16:9</span></div>
         </Reveal>

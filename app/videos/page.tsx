@@ -6,9 +6,7 @@ import Contact from '../components/Contact';
 import { reels, works } from '../data';
 
 const base = 'https://tanvirshuvo.cv';
-/** "1:07" -> "PT1M7S" */
-const iso = (t: string) => { const [m, s] = t.split(':').map(Number); return `PT${m}M${s}S`; };
-/** Lets search engines list each video, with its thumbnail and length. */
+/** Points search engines at each video's own watch page. */
 const videoList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -16,17 +14,8 @@ const videoList = {
   itemListElement: [...works, ...reels].map((v, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    item: {
-      '@type': 'VideoObject',
-      name: `${v.title}: ${v.client}`,
-      description: v.blurb,
-      thumbnailUrl: base + v.poster,
-      contentUrl: base + v.src,
-      uploadDate: '2026-12-16T12:00:00+06:00',
-      duration: iso(v.length),
-      creator: { '@type': 'Person', name: 'Md Tanvir Ahmed Shuvo', url: base + '/' },
-      keywords: v.tags.join(', '),
-    },
+    name: `${v.title}: ${v.client}`,
+    url: `${base}/videos/${v.slug}/`,
   })),
 };
 
