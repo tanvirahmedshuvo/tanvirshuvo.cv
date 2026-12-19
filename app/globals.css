@@ -1119,3 +1119,33 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 @media (max-width: 640px) {
   .rv-qm { font-size: 110px; bottom: -48px; right: 10px; opacity: .08; }
 }
+
+/* ===== About v2: one readable column, profile card, count-up facts, education card ===== */
+.about-copy { columns: auto !important; max-width: none; margin-bottom: 0; }
+.about-copy p:not(.about-quote) { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.about-copy .about-lead { color: #fff; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.55; }
+.about-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 3.5vw, 56px); align-items: start; }
+.about-card { position: relative; border: 1px solid var(--line); border-radius: 22px; padding: 22px 22px 8px; overflow: hidden;
+  background: linear-gradient(160deg, #ffffff12, #ffffff04 70%); box-shadow: inset 0 1px 0 #ffffff1f; }
+.about-card::before { content: ''; position: absolute; inset: -40% -40% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #e8112d33, transparent 65%); pointer-events: none; }
+.ac-status { position: relative; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 7px 14px 7px 12px; border-radius: 999px;
+  border: 1px solid #e8112d55; background: #e8112d14; color: #fff; font: 500 12px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
+.ac-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 #e8112d99; animation: ac-pulse 2s infinite; }
+@keyframes ac-pulse { 70% { box-shadow: 0 0 0 9px #e8112d00; } 100% { box-shadow: 0 0 0 0 #e8112d00; } }
+.about-card dl { position: relative; margin: 0; }
+.about-card dl div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
+.about-card dt { font: 500 11px/1.6 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.about-card dd { margin: 0; color: #e9e9ee; font-size: 14.5px; line-height: 1.5; }
+.about-quote { max-width: 44ch; margin: clamp(26px, 3vw, 38px) 0 28px; padding-left: 20px; border-left: 3px solid var(--accent); color: #fff;
+  font: 400 clamp(22px, 2vw, 30px)/1.3 var(--display); }
+.fact strong span { font: inherit; color: inherit; font-variant-numeric: tabular-nums; }
+/* education as a card with the project pulled out */
+.edu-proj { margin-top: 22px; padding: 18px 20px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 16px;
+  background: linear-gradient(160deg, #ffffff0d, transparent); max-width: 68ch; }
+.edu-proj-k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.edu-proj p { margin: 6px 0 0; color: #e9e9ee; font-size: 15.5px; line-height: 1.55; }
+.edu-proj .tags { margin-top: 12px; }
+.edu-text { text-align: left !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
+@media (max-width: 1100px) { .about-body { grid-template-columns: 1fr; } .about-card { max-width: 560px; } }
+@media (max-width: 480px) { .about-card { padding: 18px 16px 4px; } .about-card dl div { grid-template-columns: 78px minmax(0, 1fr); } .about-card dd { font-size: 14px; } }
