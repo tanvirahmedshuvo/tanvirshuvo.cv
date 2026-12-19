@@ -642,7 +642,7 @@ export default {
     const headers = new Headers({
       'content-type': type,
       'cache-control': immutable ? 'public, max-age=31536000, immutable'
-        : ext === 'html' ? 'public, max-age=60' : 'public, max-age=86400',
+        : ext === 'html' ? 'no-cache' : 'public, max-age=86400',
       'accept-ranges': 'bytes',
       ...SECURITY,
     });
