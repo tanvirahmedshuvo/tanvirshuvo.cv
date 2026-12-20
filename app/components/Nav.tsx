@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { links } from '../data';
 import QuickBar from './QuickBar';
+import Sound from './Sound';
 
 const items = [['About', '#about'], ['Work', '#work'], ['Videos', '/videos/'], ['Services', '#services'], ['Experience', '#credits'], ['Reviews', '#reviews'], ['Contact', '#contact']];
 
@@ -53,10 +54,13 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
             </a>
           ))}
         </nav>
+        <div className="nav-end">
+        <Sound />
         <a className="cta" href={to('#contact')} data-cursor="Hi!">Start a project<span className="arr">↗</span></a>
         <button className="burger" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
           <span className={open ? 'x' : ''} />
         </button>
+        </div>
       </header>
       <AnimatePresence>
         {open && (

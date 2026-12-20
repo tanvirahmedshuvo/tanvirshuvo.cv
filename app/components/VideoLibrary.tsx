@@ -3,10 +3,13 @@ import { useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import Label from './Label';
 import { Card, Player } from './Work';
+import { FilmStrip, NowShowing } from './Showcase';
 import { categories, links, reels, works, type Category, type WorkItem } from '../data';
 
 type Filter = 'all' | 'wide' | 'tall' | Category;
 const all = [...works.map(item => ({ item, vertical: false })), ...reels.map(item => ({ item, vertical: true }))];
+const picks = ['proofwp', 'expo-cinematic', 'sky-returns', 'reelwp', 'sky-all-in-one']
+  .map(s => all.find(v => v.item.slug === s)!).filter(Boolean);
 const secs = all.reduce((t, v) => { const [m, s] = v.item.length.split(':').map(Number); return t + m * 60 + s; }, 0);
 /** Brands in the library, as they appear in it. */
 const brands = ['SkyCommerce', 'Maximus Education and Migration', 'Praava Health', 'UniPass Global', 'ProofWP', 'ReelWP', 'DS POS'];
@@ -49,6 +52,9 @@ export default function VideoLibrary() {
           {brands.map(b => <span key={b} className="lib-brand">{b}</span>)}
         </div>
       </div>
+
+      <FilmStrip all={all} />
+      <NowShowing picks={picks} onWatch={v => setOpen(v)} paused={!!open} />
 
       <LayoutGroup>
         <div className="lib-filters" role="tablist" aria-label="Filter videos by category">
