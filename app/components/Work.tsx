@@ -6,7 +6,11 @@ import Label from './Label';
 import { links, reels, works, type WorkItem } from '../data';
 
 /** Full video with sound, in a dialog. */
-export function Player({ item, onClose, vertical }: { item: WorkItem; onClose: () => void; vertical?: boolean }) {
+export function Player({ item, onClose, vertical, nav }: {
+  item: WorkItem; onClose: () => void; vertical?: boolean;
+  /** Previous / next within the visible list. */
+  nav?: { pos: number; total: number; prev: () => void; next: () => void };
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const cb = useRef(onClose);
   cb.current = onClose;
@@ -17,6 +21,18 @@ export function Player({ item, onClose, vertical }: { item: WorkItem; onClose: (
     d.addEventListener('close', close);
     return () => d.removeEventListener('close', close);
   }, []);
+  const navRef = useRef(nav);
+  navRef.current = nav;
+  useEffect(() => {
+    const d = ref.current; if (!d) return;
+    const key = (e: KeyboardEvent) => {
+      const n = navRef.current; if (!n || (e.target as HTMLElement).tagName === 'VIDEO') return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); n.next(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); n.prev(); }
+    };
+    d.addEventListener('keydown', key);
+    return () => d.removeEventListener('keydown', key);
+  }, []);
   return (
     <motion.dialog ref={ref} className={`player${vertical ? ' vertical' : ''}${item.square ? ' sq' : ''}`} aria-label={`${item.title} video`}
       onClick={e => { if (e.target === e.currentTarget) ref.current?.close(); }}
@@ -26,7 +42,15 @@ export function Player({ item, onClose, vertical }: { item: WorkItem; onClose: (
           <span><b>{item.title}</b> · {item.client}</span>
           <button onClick={() => ref.current?.close()} aria-label="Close video">✕</button>
         </div>
-        <video src={item.src} poster={item.poster} controls autoPlay playsInline />
+        <video key={item.slug} src={item.src} poster={item.poster} controls autoPlay playsInline />
+        {nav && (
+          <div className="player-nav">
+            <button onClick={nav.prev} aria-label="Previous video"><span aria-hidden="true">←</span> Prev</button>
+            <span className="player-pos mono" aria-live="polite">{nav.pos} / {nav.total}</span>
+            <button onClick={nav.next} aria-label="Next video">Next <span aria-hidden="true">→</span></button>
+            <a className="player-more" href={`/videos/${item.slug}/`}>Video page <span aria-hidden="true">↗</span></a>
+          </div>
+        )}
       </motion.div>
     </motion.dialog>
   );
@@ -113,7 +137,11 @@ export default function Work() {
         </a>
       </Reveal>
 
-      <AnimatePresence>{open && <Player key={open.slug} item={open} onClose={() => setOpen(null)} />}</AnimatePresence>
+      <AnimatePresence>{open && (() => {
+        const i = works.indexOf(open), n = works.length;
+        return <Player key="player" item={open} onClose={() => setOpen(null)}
+          nav={{ pos: i + 1, total: n, prev: () => setOpen(works[(i - 1 + n) % n]), next: () => setOpen(works[(i + 1) % n]) }} />;
+      })()}</AnimatePresence>
     </section>
   );
 }

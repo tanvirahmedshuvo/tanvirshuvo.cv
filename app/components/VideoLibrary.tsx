@@ -7,6 +7,15 @@ import { categories, links, reels, works, type Category, type WorkItem } from '.
 
 type Filter = 'all' | 'wide' | 'tall' | Category;
 const all = [...works.map(item => ({ item, vertical: false })), ...reels.map(item => ({ item, vertical: true }))];
+const secs = all.reduce((t, v) => { const [m, s] = v.item.length.split(':').map(Number); return t + m * 60 + s; }, 0);
+/** Brands in the library, as they appear in it. */
+const brands = ['SkyCommerce', 'Maximus Education and Migration', 'Praava Health', 'UniPass Global', 'ProofWP', 'ReelWP', 'DS POS'];
+const facts: [string, string][] = [
+  [String(all.length), 'videos'],
+  [String(brands.length), 'brands'],
+  [`${Math.round(secs / 60)} min`, 'of finished edits'],
+  ['EN · বাংলা', 'English & Bangla'],
+];
 
 export default function VideoLibrary() {
   const [f, setF] = useState<Filter>('all');
@@ -27,11 +36,18 @@ export default function VideoLibrary() {
     <section className="lib sec" id="videos">
       <a className="lib-back btn-text" href="/#work"><span>←</span> Back to home</a>
       <div className="lib-head">
-        <Label>Video library</Label>
+        <Label>My work</Label>
         <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
-          All my work, <span className="outline">in one place</span>
+          Made to be <span className="outline">watched</span>
         </motion.h1>
-        <p className="muted">SaaS launches, video ads, event promos and creator-style edits. Hover a card to preview, click to watch with sound.</p>
+        <p className="muted">SaaS launches, video ads, event promos and creator-style edits. Click any video to watch it with sound.</p>
+        <dl className="lib-facts">
+          {facts.map(([n, t]) => <div key={t}><dt>{t}</dt><dd>{n}</dd></div>)}
+        </dl>
+        <div className="lib-brands" aria-label="Brands">
+          <span className="mono">Made for</span>
+          {brands.map(b => <span key={b} className="lib-brand">{b}</span>)}
+        </div>
       </div>
 
       <LayoutGroup>
@@ -70,7 +86,12 @@ export default function VideoLibrary() {
         <span className="arr big">↗</span>
       </a>
 
-      <AnimatePresence>{open && <Player key={open.item.slug} item={open.item} vertical={open.vertical} onClose={() => setOpen(null)} />}</AnimatePresence>
+      <AnimatePresence>{open && (() => {
+        const seq = [...wide, ...tall], n = seq.length;
+        const i = Math.max(0, seq.findIndex(v => v.item.slug === open.item.slug));
+        return <Player key="player" item={open.item} vertical={open.vertical} onClose={() => setOpen(null)}
+          nav={{ pos: i + 1, total: n, prev: () => setOpen(seq[(i - 1 + n) % n]), next: () => setOpen(seq[(i + 1) % n]) }} />;
+      })()}</AnimatePresence>
     </section>
   );
 }
