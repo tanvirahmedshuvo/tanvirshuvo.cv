@@ -53,6 +53,8 @@ async function notFound() {
 const OWNER = 'tanvir.ahmed96421@gmail.com';
 const SENDER = 'service@tanvirshuvo.cv';
 const SITE = 'https://tanvirshuvo.cv';
+// Forms may be sent from either domain while the site moves to tanvirahmedshuvo.com.
+const ORIGINS = new Set([SITE, 'https://tanvirahmedshuvo.com']);
 const KINDS = new Set(['Video ad', 'Motion graphics', 'SaaS / product promo', 'Video editing', 'Reels', 'Something else']);
 
 function json(data, status = 200) {
@@ -200,7 +202,7 @@ async function sendReply(env, { to, subject, text, html, headers }) {
 async function contact(req, env) {
   if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
   const origin = req.headers.get('origin');
-  if (origin && origin !== SITE) return json({ ok: false, error: 'Not allowed' }, 403);
+  if (origin && !ORIGINS.has(origin)) return json({ ok: false, error: 'Not allowed' }, 403);
   if (!(req.headers.get('content-type') || '').includes('application/json')) return json({ ok: false, error: 'Bad request' }, 415);
   const raw = await req.text();
   if (raw.length > 12000) return json({ ok: false, error: 'Message is too long.' }, 413);
@@ -358,7 +360,7 @@ function welcomeHtml(unsub) {
 async function subscribe(req, env) {
   if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
   const origin = req.headers.get('origin');
-  if (origin && origin !== SITE) return json({ ok: false, error: 'Not allowed' }, 403);
+  if (origin && !ORIGINS.has(origin)) return json({ ok: false, error: 'Not allowed' }, 403);
   if (!(req.headers.get('content-type') || '').includes('application/json')) return json({ ok: false, error: 'Bad request' }, 415);
   const raw = await req.text();
   if (raw.length > 2000) return json({ ok: false, error: 'Bad request' }, 413);
@@ -475,7 +477,7 @@ async function listReviews(env) {
 async function submitReview(req, env) {
   if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
   const origin = req.headers.get('origin');
-  if (origin && origin !== SITE) return json({ ok: false, error: 'Not allowed' }, 403);
+  if (origin && !ORIGINS.has(origin)) return json({ ok: false, error: 'Not allowed' }, 403);
   if (!(req.headers.get('content-type') || '').includes('application/json')) return json({ ok: false, error: 'Bad request' }, 415);
   if (!env.REVIEWS) return json({ ok: false, error: 'Reviews are not open yet.' }, 503);
   const raw = await req.text();
