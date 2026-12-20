@@ -11,7 +11,9 @@ const all = [...works.map(item => ({ item, vertical: false })), ...reels.map(ite
 const find = (slug: string) => all.find(v => v.item.slug === slug);
 /** "1:07" -> "PT1M7S" */
 const iso = (t: string) => { const [m, s] = t.split(':').map(Number); return `PT${m}M${s}S`; };
-const kind = (vertical: boolean) => (vertical ? 'reel' : 'video');
+const kind = (vertical: boolean, square?: boolean) => (vertical && !square ? 'reel' : 'video');
+/** Pixel size of the source video. */
+const dims = (vertical: boolean, square?: boolean) => (square ? [1080, 1080] : vertical ? [1080, 1920] : [1920, 1080]);
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!v) return {};
   const { item, vertical } = v;
   const url = `/videos/${item.slug}/`;
-  const title = `${item.title}: ${item.client} (${item.tags[0]} ${kind(vertical)})`;
+  const title = `${item.title}: ${item.client} (${item.tags[0]} ${kind(vertical, item.square)})`;
   const description = `${item.blurb} Made by motion designer and video editor Md Tanvir Ahmed Shuvo.`;
   return {
     title,
@@ -35,8 +37,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url: base + url,
       siteName: 'Md Tanvir Ahmed Shuvo',
       type: 'video.other',
-      images: [{ url: item.poster, width: vertical ? 540 : 1280, height: vertical ? 960 : 720, alt: `${item.title}, ${item.client}` }],
-      videos: [{ url: base + item.src, type: 'video/mp4', width: vertical ? 1080 : 1920, height: vertical ? 1920 : 1080 }],
+      images: [{ url: item.poster, width: item.square ? 540 : vertical ? 540 : 1280, height: item.square ? 540 : vertical ? 960 : 720, alt: `${item.title}, ${item.client}` }],
+      videos: [{ url: base + item.src, type: 'video/mp4', width: dims(vertical, item.square)[0], height: dims(vertical, item.square)[1] }],
     },
     twitter: { card: 'summary_large_image', title: `${item.title}: ${item.client}`, description: item.blurb, images: [item.poster] },
   };
@@ -61,7 +63,7 @@ export default async function Watch({ params }: { params: Promise<{ slug: string
         description: item.blurb,
         thumbnailUrl: base + item.poster,
         contentUrl: base + item.src,
-        uploadDate: '2026-12-16T12:00:00+06:00',
+        uploadDate: `${item.date ?? '2026-12-16'}T12:00:00+06:00`,
         duration: iso(item.length),
         inLanguage: item.lang ? 'bn' : 'en',
         genre: cat.name,
@@ -85,14 +87,14 @@ export default async function Watch({ params }: { params: Promise<{ slug: string
       <Cursor />
       <Nav home={false} />
       <main id="main">
-        <article className={`vw sec${vertical ? ' tall' : ''}`}>
+        <article className={`vw sec${vertical ? ' tall' : ''}${item.square ? ' sq' : ''}`}>
           <nav className="vw-crumbs mono" aria-label="Breadcrumb">
             <a href="/">Home</a><span aria-hidden="true">/</span><a href="/videos/">Videos</a><span aria-hidden="true">/</span><span aria-current="page">{item.title}</span>
           </nav>
           <div className="vw-grid">
             <div className="vw-media">
               <video src={item.src} poster={item.poster} controls playsInline preload="metadata"
-                width={vertical ? 1080 : 1920} height={vertical ? 1920 : 1080} aria-label={`${item.title} video`} />
+                width={dims(vertical, item.square)[0]} height={dims(vertical, item.square)[1]} aria-label={`${item.title} video`} />
             </div>
             <div className="vw-txt">
               <Label>{cat.name}</Label>
@@ -100,7 +102,7 @@ export default async function Watch({ params }: { params: Promise<{ slug: string
               <p className="vw-blurb">{item.blurb}</p>
               <dl className="vw-facts">
                 <div><dt className="mono">Length</dt><dd>{item.length}</dd></div>
-                <div><dt className="mono">Format</dt><dd>{vertical ? '9:16 reel' : '16:9 video'}</dd></div>
+                <div><dt className="mono">Format</dt><dd>{item.square ? '1:1 square' : vertical ? '9:16 reel' : '16:9 video'}</dd></div>
                 <div><dt className="mono">Language</dt><dd>{item.lang ? 'Bangla' : 'English'}</dd></div>
               </dl>
               <div className="tags">{item.tags.map(t => <span key={t}>{t}</span>)}</div>

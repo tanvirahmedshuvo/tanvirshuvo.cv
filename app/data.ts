@@ -93,6 +93,8 @@ export const categories: { id: Category; name: string; blurb: string }[] = [
 export type WorkItem = {
   slug: string; title: string; client: string; blurb: string; tags: string[];
   length: string; lang?: string; poster: string; src: string; preview?: number; cat: Category;
+  /** 1:1 video shown in the reels grid. */ square?: boolean;
+  /** When it was added to the site (ISO date). */ date?: string;
 };
 
 /** Featured first; the rest appear in the grid. */
@@ -119,6 +121,33 @@ export const reels: WorkItem[] = [
   { slug: 'praava', cat: 'ads', title: 'Praava Health', client: 'Complete Body Check package',
     blurb: 'A Bangla health-care ad: a relatable hook, an animated body scan and a wall of 17 tests, ending on the booking number.',
     tags: ['Health ad', 'Bangla type'], length: '1:01', lang: 'বাংলা', poster: '/work/reels/praava.webp', src: '/work/reels/praava.mp4', preview: 2 },
+  { slug: 'sky-all-in-one', cat: 'saas', title: 'All-in-one store', client: 'SkyCommerce',
+    blurb: 'A Bangla package offer: a presenter hook, then motion-graphic scenes for courier partners, accounts, Google Analytics, Facebook Pixel and server-side tracking.',
+    tags: ['E-commerce ad', 'Motion graphics'], length: '1:03', lang: 'বাংলা', poster: '/work/reels/sky-all-in-one.webp', src: '/work/reels/sky-all-in-one.mp4', preview: 27, date: '2026-12-20' },
+  { slug: 'sky-returns', cat: 'saas', title: 'Fake orders & returns', client: 'SkyCommerce',
+    blurb: 'A Bangla explainer on fake orders and parcel returns: presenter shots cut with flat animated scenes, a spinning parcel, product-match cards and a falling return-rate chart.',
+    tags: ['Explainer', 'Flat animation'], length: '1:00', lang: 'বাংলা', poster: '/work/reels/sky-returns.webp', src: '/work/reels/sky-returns.mp4', preview: 30, date: '2026-12-20' },
+  { slug: 'sky-oneclick', cat: 'saas', title: 'One click, everything', client: 'SkyCommerce',
+    blurb: 'A 30-second Bangla reel: a whip-pan hook, then app-style icon cards for website, stock, fake-order checks and courier booking, ending on a comment call to action.',
+    tags: ['Social ad', 'Icon animation'], length: '0:30', lang: 'বাংলা', poster: '/work/reels/sky-oneclick.webp', src: '/work/reels/sky-oneclick.mp4', preview: 9, date: '2026-12-20' },
+  { slug: 'sky-no-developer', cat: 'ads', title: 'No developer needed', client: 'SkyCommerce',
+    blurb: 'A square ad: a presenter on the cost of hiring a developer, then a screen recording of the store editor building a grocery shop.',
+    tags: ['1:1 ad', 'Screen recording'], length: '1:15', lang: 'বাংলা', poster: '/work/reels/sky-no-developer.webp', src: '/work/reels/sky-no-developer.mp4', preview: 40, square: true, date: '2026-12-20' },
+  { slug: 'skybuy', cat: 'ads', title: 'Store features walkthrough', client: 'SkyCommerce',
+    blurb: 'A two-minute Bangla presenter video on the SkyBuy store tools: order confirmation, courier booking, fake-order checks and Facebook Pixel, with UI pop-ups and icon callouts.',
+    tags: ['Talking head', 'UI callouts'], length: '2:04', lang: 'বাংলা', poster: '/work/reels/skybuy.webp', src: '/work/reels/skybuy.mp4', preview: 24, date: '2026-12-20' },
+  { slug: 'sky-website', cat: 'ads', title: 'Your own website', client: 'SkyCommerce',
+    blurb: 'A Bangla reel for sellers who only have a Facebook page: website pop-ups, office B-roll and word-by-word captions leading to the e-commerce site builder.',
+    tags: ['Talking head', 'Word captions'], length: '0:45', lang: 'বাংলা', poster: '/work/reels/sky-website.webp', src: '/work/reels/sky-website.mp4', preview: 2, date: '2026-12-20' },
+  { slug: 'sky-dashboard', cat: 'ads', title: 'One dashboard', client: 'SkyCommerce',
+    blurb: 'A Bangla ad about keeping accounts, courier booking and delivery history in one dashboard, with highlighted captions and order-to-delivery icons.',
+    tags: ['Talking head', 'Icon callouts'], length: '0:50', lang: 'বাংলা', poster: '/work/reels/sky-dashboard.webp', src: '/work/reels/sky-dashboard.mp4', preview: 20, date: '2026-12-20' },
+  { slug: 'sky-story', cat: 'ads', title: 'Website story ad', client: 'SkyCommerce',
+    blurb: 'A two-person scene: a customer says he wants a website, and the presenter shows him the store builder on his phone. Cut with screen inserts and captions.',
+    tags: ['Story ad', 'Dialogue edit'], length: '0:45', lang: 'বাংলা', poster: '/work/reels/sky-story.webp', src: '/work/reels/sky-story.mp4', preview: 25, date: '2026-12-20' },
+  { slug: 'sky-courier', cat: 'ads', title: 'Courier booking', client: 'SkyCommerce',
+    blurb: 'A short Bangla ad for sellers who book couriers by hand every day: logo pop-ups, a workflow graphic and karaoke-style captions.',
+    tags: ['Social ad', 'Karaoke captions'], length: '0:30', lang: 'বাংলা', poster: '/work/reels/sky-courier.webp', src: '/work/reels/sky-courier.mp4', preview: 10, date: '2026-12-20' },
   { slug: 'unipass', cat: 'ads', title: 'UniPass Global', client: 'Study in South Korea',
     blurb: 'A presenter-led reel for a March intake, with bold animated callouts, university logos and an application walkthrough.',
     tags: ['Talking head', 'Callouts'], length: '1:11', poster: '/work/reels/unipass.webp', src: '/work/reels/unipass.mp4', preview: 4 },

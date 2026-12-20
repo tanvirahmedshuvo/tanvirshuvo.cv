@@ -15,7 +15,7 @@ export default function VideoLibrary() {
   const tabs: [Filter, string, number][] = [
     ['all', 'All videos', all.length],
     ['wide', 'Videos (16:9)', works.length],
-    ['tall', 'Reels (9:16)', reels.length],
+    ['tall', 'Reels & social', reels.length],
     ...categories.map(c => [c.id, c.name, count(c.id)] as [Filter, string, number]),
   ];
   const list = all.filter(v => f === 'all' || (f === 'wide' ? !v.vertical : f === 'tall' ? v.vertical : v.item.cat === f));

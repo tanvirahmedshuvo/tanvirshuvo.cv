@@ -1305,3 +1305,8 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 .card-txt h3 a, .work-meta h3 a { display: inline-block; padding-block: 6px; margin-block: -6px; }
 .vw-crumbs a, .vw-crumbs span { padding-block: 10px !important; }
 .vw-crumbs { margin-bottom: 16px; }
+/* Square (1:1) videos among the reels */
+.card-media.sq img, .card-media.sq video { object-fit: contain; background: #0d0d0f; }
+.player.vertical.sq { width: min(600px, 92vw); }
+.player.vertical.sq video { aspect-ratio: 1 / 1; }
+.vw.tall.sq .vw-grid { grid-template-columns: 1.2fr 1fr; }

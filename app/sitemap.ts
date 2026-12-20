@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           thumbnail_loc: 'https://tanvirshuvo.cv' + v.poster,
           content_loc: 'https://tanvirshuvo.cv' + v.src,
           duration: m * 60 + s,
-          publication_date: '2026-12-16T12:00:00+06:00',
+          publication_date: `${v.date ?? '2026-12-16'}T12:00:00+06:00`,
           family_friendly: 'yes' as const,
           uploader: { info: 'https://tanvirshuvo.cv/', content: 'Md Tanvir Ahmed Shuvo' },
         }],
