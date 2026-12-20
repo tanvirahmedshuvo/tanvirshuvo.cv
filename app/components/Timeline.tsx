@@ -30,15 +30,15 @@ const A = {
 
 type Row = { kind: 'layer' | 'prop'; label?: string; icon?: 'shape' | 'text' | 'cam'; n?: number; name: string; value?: (v: number) => string; keys?: number[]; bar?: [number, number]; sub?: boolean };
 const rows: Row[] = [
-  { kind: 'layer', label: '#b53838', icon: 'shape', n: 1, name: 'Shape Layer 1', bar: [0, 1] },
+  { kind: 'layer', label: '#e8112d', icon: 'shape', n: 1, name: 'Shape Layer 1', bar: [0, 1] },
   { kind: 'prop', name: 'Scale', value: v => { const s = f1(A.scale(v) * 100); return `${s},${s}%`; }, keys: [0.04, 0.2, 0.56, 0.74] },
   { kind: 'prop', name: 'Position', value: v => `${f1(960 - 679 * A.move(v))},${f1(540 - 287 * A.move(v))}`, keys: [0.56, 0.74], sub: true },
   { kind: 'prop', name: 'Rotation', value: v => { const d = A.rot(v); return `${Math.floor(d / 360)}x +${f1(d % 360)}°`; }, keys: [0, 1], sub: true },
-  { kind: 'layer', label: '#e4d84c', icon: 'text', n: 2, name: 'MOTION', bar: [0.18, 1] },
+  { kind: 'layer', label: '#ffffff', icon: 'text', n: 2, name: 'MOTION', bar: [0.18, 1] },
   { kind: 'prop', name: 'Tracking', value: v => f1(A.track(v) * 120), keys: [0.2, 0.42, 0.56, 0.74], sub: true },
-  { kind: 'layer', label: '#a9cbc7', icon: 'text', n: 3, name: 'Every frame has a reason', bar: [0.4, 1], keys: [0.42, 0.55], value: v => `${Math.round(A.sub(v) * 100)}%` },
-  { kind: 'layer', label: '#e5bcc9', icon: 'text', n: 4, name: 'Md Tanvir Ahmed Shuvo', bar: [0.68, 1], keys: [0.7, 0.86], value: v => `${Math.round(A.name(v) * 100)}%` },
-  { kind: 'layer', label: '#a9a9ca', icon: 'cam', n: 5, name: 'Camera 1', bar: [0, 1], keys: [0, 1], value: v => `${f1(A.cam(v) * 100)}%`, sub: true },
+  { kind: 'layer', label: '#a3a3ab', icon: 'text', n: 3, name: 'Every frame has a reason', bar: [0.4, 1], keys: [0.42, 0.55], value: v => `${Math.round(A.sub(v) * 100)}%` },
+  { kind: 'layer', label: '#ffffff', icon: 'text', n: 4, name: 'Md Tanvir Ahmed Shuvo', bar: [0.68, 1], keys: [0.7, 0.86], value: v => `${Math.round(A.name(v) * 100)}%` },
+  { kind: 'layer', label: '#6b6b74', icon: 'cam', n: 5, name: 'Camera 1', bar: [0, 1], keys: [0, 1], value: v => `${f1(A.cam(v) * 100)}%`, sub: true },
 ];
 
 const ico = {
@@ -61,9 +61,8 @@ const tools = [
 ];
 
 function Key({ p, at }: { p: MotionValue<number>; at: number }) {
-  const on = useTransform(p, v => (Math.abs(v - at) < 0.012 ? 1 : 0));
-  const bg = useTransform(on, v => (v ? '#2d8ceb' : '#c8c8c8'));
-  const scale = useTransform(on, v => (v ? 1.35 : 1));
+  const bg = useTransform(p, v => (v >= at - 0.002 ? '#e8112d' : '#2a2a30'));
+  const scale = useTransform(p, v => (Math.abs(v - at) < 0.012 ? 1.5 : 1));
   return <motion.i className="kf-key" style={{ left: `${at * 100}%`, background: bg, scale }} />;
 }
 
@@ -186,10 +185,10 @@ export default function Timeline() {
               <div className="kf-graph">
                 <svg viewBox="0 0 160 84">
                   <path d="M8 20H152M8 46H152M8 72H152" stroke="#ffffff12" />
-                  <polyline points={curve} fill="none" stroke="#e4d84c" strokeWidth="1.6" />
-                  <rect x="4" y="68" width="8" height="8" fill="#e4d84c" transform="rotate(45 8 72)" />
-                  <rect x="148" y="16" width="8" height="8" fill="#e4d84c" transform="rotate(45 152 20)" />
-                  <motion.circle r="3.5" fill="#2d8ceb" cx={gx} cy={gy} />
+                  <polyline points={curve} fill="none" stroke="#e8112d" strokeWidth="2" />
+                  <rect x="4" y="68" width="8" height="8" fill="#e8112d" transform="rotate(45 8 72)" />
+                  <rect x="148" y="16" width="8" height="8" fill="#e8112d" transform="rotate(45 152 20)" />
+                  <motion.circle r="4" fill="#fff" cx={gx} cy={gy} />
                 </svg>
                 <span>Scale · Easy Ease Out, overshoot</span>
               </div>
