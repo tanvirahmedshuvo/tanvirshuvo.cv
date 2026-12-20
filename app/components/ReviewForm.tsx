@@ -90,7 +90,7 @@ export default function ReviewForm() {
         <textarea name="text" required minLength={20} maxLength={MAX} rows={5} onChange={e => setLen(e.currentTarget.value.length)}
           placeholder="How was working together? What did the video do for you?" />
       </label>
-      <label className="rv-consent"><input type="checkbox" name="consent" required /><span>I agree that my review, name and role can be shown on tanvirshuvo.cv.</span></label>
+      <label className="rv-consent"><input type="checkbox" name="consent" required /><span>I agree that my review, name and role can be shown on tanvirahmedshuvo.com.</span></label>
       <label className="cf-hp" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       <div className="cf-foot">
         <p className="cf-note">{state === 'error' ? <span className="cf-err" role="alert">{err}</span> : 'Shown after a quick check.'}</p>

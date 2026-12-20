@@ -6,7 +6,7 @@ import Label from '../../components/Label';
 import Contact from '../../components/Contact';
 import { categories, links, reels, works } from '../../data';
 
-const base = 'https://tanvirshuvo.cv';
+const base = 'https://tanvirahmedshuvo.com';
 const all = [...works.map(item => ({ item, vertical: false })), ...reels.map(item => ({ item, vertical: true }))];
 const find = (slug: string) => all.find(v => v.item.slug === slug);
 /** "1:07" -> "PT1M7S" */

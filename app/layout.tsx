@@ -10,14 +10,14 @@ const desc =
   'Md Tanvir Ahmed Shuvo is a motion designer and video editor in Dhaka, Bangladesh, working with clients worldwide. Video ads, motion graphics, SaaS and product promos, explainer videos, YouTube edits and short-form reels. 100% Job Success on Upwork.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tanvirshuvo.cv'),
+  metadataBase: new URL('https://tanvirahmedshuvo.com'),
   title: {
     default: 'Freelance Motion Designer & Video Editor | Md Tanvir Ahmed Shuvo',
     template: '%s | Tanvir Shuvo, Motion Designer',
   },
   description: desc,
   applicationName: 'Tanvir Shuvo Portfolio',
-  authors: [{ name: 'Md Tanvir Ahmed Shuvo', url: 'https://tanvirshuvo.cv/' }],
+  authors: [{ name: 'Md Tanvir Ahmed Shuvo', url: 'https://tanvirahmedshuvo.com/' }],
   creator: 'Md Tanvir Ahmed Shuvo',
   keywords: [
     'motion designer', 'video editor', 'motion graphics designer', 'motion designer Bangladesh', 'video editor Bangladesh',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Md Tanvir Ahmed Shuvo | Motion Designer & Video Editor',
     description: 'Video ads, motion graphics, SaaS and product promos, explainers and short-form reels for clients worldwide. 100% Job Success on Upwork.',
-    url: 'https://tanvirshuvo.cv/',
+    url: 'https://tanvirahmedshuvo.com/',
     siteName: 'Md Tanvir Ahmed Shuvo',
     locale: 'en_US',
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Md Tanvir Ahmed Shuvo, motion designer and video editor' }],

@@ -5,7 +5,7 @@ export const dynamic = 'force-static';
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: '*', allow: '/' },
-    sitemap: 'https://tanvirshuvo.cv/sitemap.xml',
-    host: 'https://tanvirshuvo.cv',
+    sitemap: 'https://tanvirahmedshuvo.com/sitemap.xml',
+    host: 'https://tanvirahmedshuvo.com',
   };
 }

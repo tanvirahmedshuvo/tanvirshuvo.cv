@@ -5,7 +5,7 @@ import VideoLibrary from '../components/VideoLibrary';
 import Contact from '../components/Contact';
 import { reels, works } from '../data';
 
-const base = 'https://tanvirshuvo.cv';
+const base = 'https://tanvirahmedshuvo.com';
 /** Points search engines at each video's own watch page. */
 const videoList = {
   '@context': 'https://schema.org',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Video portfolio · Md Tanvir Ahmed Shuvo',
     description: 'Product launches, software ads, explainers, event intros and short-form reels.',
-    url: 'https://tanvirshuvo.cv/videos/',
+    url: 'https://tanvirahmedshuvo.com/videos/',
     siteName: 'Md Tanvir Ahmed Shuvo',
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Md Tanvir Ahmed Shuvo, motion designer and video editor' }],
     type: 'website',

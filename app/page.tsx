@@ -15,7 +15,7 @@ import Process from './components/Process';
 import { links } from './data';
 
 /** Tells search engines who this site is about and what he offers. */
-const base = 'https://tanvirshuvo.cv';
+const base = 'https://tanvirahmedshuvo.com';
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [

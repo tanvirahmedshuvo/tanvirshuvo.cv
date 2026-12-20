@@ -1,4 +1,4 @@
-// Cloudflare Worker for tanvirshuvo.cv.
+// Cloudflare Worker for tanvirahmedshuvo.com.
 // Serves the built site from this GitHub repository's live branch,
 // which the GitHub Action rebuilds on every push to main.
 const SRC = 'https://raw.githubusercontent.com/tanvirahmedshuvo/tanvirshuvo.cv/live';
@@ -52,9 +52,9 @@ async function notFound() {
 // ---- Contact form: POST /api/contact ----
 const OWNER = 'tanvir.ahmed96421@gmail.com';
 const SENDER = 'service@tanvirshuvo.cv';
-const SITE = 'https://tanvirshuvo.cv';
-// Forms may be sent from either domain while the site moves to tanvirahmedshuvo.com.
-const ORIGINS = new Set([SITE, 'https://tanvirahmedshuvo.com']);
+const SITE = 'https://tanvirahmedshuvo.com';
+// The site moved from tanvirahmedshuvo.com; forms are still accepted from both domains.
+const ORIGINS = new Set([SITE, 'https://tanvirshuvo.cv']);
 const KINDS = new Set(['Video ad', 'Motion graphics', 'SaaS / product promo', 'Video editing', 'Reels', 'Something else']);
 
 function json(data, status = 200) {
@@ -78,7 +78,7 @@ function emailShell(title, bodyHtml) {
   return `<!doctype html><html><body style="margin:0;background:#0a0a0c;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#e8e8ec">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center">
 <table role="presentation" width="100%" style="max-width:560px;background:#141417;border:1px solid #2a2a30;border-radius:16px" cellspacing="0" cellpadding="0">
-<tr><td style="padding:28px 28px 8px"><div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e8112d">tanvirshuvo.cv</div>
+<tr><td style="padding:28px 28px 8px"><div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e8112d">tanvirahmedshuvo.com</div>
 <h1 style="margin:10px 0 0;font-size:24px;line-height:1.25;color:#fff">${title}</h1></td></tr>
 <tr><td style="padding:12px 28px 28px;font-size:15px;line-height:1.6;color:#d6d6db">${bodyHtml}</td></tr>
 </table><p style="font-size:12px;color:#7a7a82;margin:16px 0 0">Md Tanvir Ahmed Shuvo · Motion Designer &amp; Video Editor · Dhaka, Bangladesh</p>
@@ -176,7 +176,7 @@ function thankYouHtml({ first, msgHtml, kinds }) {
   <a href="${LINKS.upwork}" style="color:#ffffff;text-decoration:none">Upwork</a> <span style="color:#3a3a42">&nbsp;/&nbsp;</span>
   <a href="${LINKS.linkedin}" style="color:#ffffff;text-decoration:none">LinkedIn</a>
 </td></tr>
-<tr><td align="center" style="padding:6px 20px 0;${F};font-size:12px;line-height:1.6;color:#6a6a72">You're getting this because you sent a message at tanvirshuvo.cv.<br>Just reply to this email to reach me directly.</td></tr>
+<tr><td align="center" style="padding:6px 20px 0;${F};font-size:12px;line-height:1.6;color:#6a6a72">You're getting this because you sent a message at tanvirahmedshuvo.com.<br>Just reply to this email to reach me directly.</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -255,7 +255,7 @@ async function contact(req, env) {
     await sendReply(env, {
       to: email,
       subject: `Thank you, ${first}! I'll get back to you shortly`,
-      text: `Hi ${first},\n\nThank you for reaching out! I've received your message and I'll get back to you shortly.\n\nHere's a copy of what you sent:\n\n${message}\n\nWhile you wait, you can watch my latest work: https://tanvirshuvo.cv/videos/\n\nBest,\nMd Tanvir Ahmed Shuvo\nMotion Designer & Video Editor\nhttps://tanvirshuvo.cv`,
+      text: `Hi ${first},\n\nThank you for reaching out! I've received your message and I'll get back to you shortly.\n\nHere's a copy of what you sent:\n\n${message}\n\nWhile you wait, you can watch my latest work: https://tanvirahmedshuvo.com/videos/\n\nBest,\nMd Tanvir Ahmed Shuvo\nMotion Designer & Video Editor\nhttps://tanvirahmedshuvo.com`,
       html: thankYouHtml({ first, msgHtml, kinds: kind }),
     });
   } catch (e) {
@@ -352,7 +352,7 @@ function welcomeHtml(unsub) {
   <a href="${LINKS.upwork}" style="color:#ffffff;text-decoration:none">Upwork</a> <span style="color:#3a3a42">&nbsp;/&nbsp;</span>
   <a href="${LINKS.linkedin}" style="color:#ffffff;text-decoration:none">LinkedIn</a>
 </td></tr>
-<tr><td align="center" style="padding:6px 20px 0;${F};font-size:12px;line-height:1.6;color:#6a6a72">You're getting this because you subscribed at tanvirshuvo.cv.<br>
+<tr><td align="center" style="padding:6px 20px 0;${F};font-size:12px;line-height:1.6;color:#6a6a72">You're getting this because you subscribed at tanvirahmedshuvo.com.<br>
 <a href="${esc(unsub)}" style="color:#9a9aa2">Unsubscribe</a> any time with one click.</td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -383,9 +383,9 @@ async function subscribe(req, env) {
       from: { email: SENDER, name: 'Portfolio newsletter' },
       to: OWNER,
       subject: `New newsletter subscriber: ${email}`,
-      text: `${email} subscribed to your newsletter at tanvirshuvo.cv.\nCountry: ${req.cf?.country || ''}\n${problem ? `\nNote: it was NOT saved to your Resend contacts (${problem}). Add it there by hand.` : '\nSaved to your Resend contacts.'}`,
+      text: `${email} subscribed to your newsletter at tanvirahmedshuvo.com.\nCountry: ${req.cf?.country || ''}\n${problem ? `\nNote: it was NOT saved to your Resend contacts (${problem}). Add it there by hand.` : '\nSaved to your Resend contacts.'}`,
       html: emailShell('New newsletter subscriber',
-        `<p style="margin:0 0 12px"><b style="color:#fff">${esc(email)}</b> subscribed at tanvirshuvo.cv.<br><b style="color:#fff">Country:</b> ${esc(req.cf?.country || '')}</p>
+        `<p style="margin:0 0 12px"><b style="color:#fff">${esc(email)}</b> subscribed at tanvirahmedshuvo.com.<br><b style="color:#fff">Country:</b> ${esc(req.cf?.country || '')}</p>
 <p style="margin:0;color:${problem ? '#ff6b78' : '#9a9aa2'}">${problem ? `Not saved to your Resend contacts (${esc(problem)}). Add it there by hand.` : 'Saved to your Resend contacts.'}</p>`),
     });
   } catch (e) {
@@ -516,7 +516,7 @@ async function submitReview(req, env) {
       to: OWNER,
       replyTo: { email, name },
       subject: `New ${rating}-star review from ${name}: approve it?`,
-      text: `New review on tanvirshuvo.cv (not public yet)\n\n${stars}\n${name}${role ? ', ' + role : ''}\nEmail: ${email}\nProject: ${kind || 'Not given'}\nCountry: ${review.country}\n\n"${text}"\n\nApprove (show on the site): ${approve}\nDelete: ${remove}`,
+      text: `New review on tanvirahmedshuvo.com (not public yet)\n\n${stars}\n${name}${role ? ', ' + role : ''}\nEmail: ${email}\nProject: ${kind || 'Not given'}\nCountry: ${review.country}\n\n"${text}"\n\nApprove (show on the site): ${approve}\nDelete: ${remove}`,
       html: emailShell(`New ${rating}-star review from ${esc(name)}`,
         `<p style="margin:0 0 6px;font-size:22px;letter-spacing:2px;color:#e8112d">${stars}</p>
 <p style="margin:0 0 14px"><b style="color:#fff">${esc(name)}</b>${role ? ' · ' + esc(role) : ''}<br>
@@ -538,10 +538,10 @@ async function submitReview(req, env) {
     await sendReply(env, {
       to: email,
       subject: `Thank you for the review, ${first}!`,
-      text: `Hi ${first},\n\nThank you so much for taking the time to review my work. It really means a lot. Your review will appear on tanvirshuvo.cv once I've checked it.\n\nIf you ever need another video, just reply to this email.\n\nMd Tanvir Ahmed Shuvo\nMotion Designer & Video Editor\n${SITE}`,
+      text: `Hi ${first},\n\nThank you so much for taking the time to review my work. It really means a lot. Your review will appear on tanvirahmedshuvo.com once I've checked it.\n\nIf you ever need another video, just reply to this email.\n\nMd Tanvir Ahmed Shuvo\nMotion Designer & Video Editor\n${SITE}`,
       html: emailShell(`Thank you, ${esc(first)}!`,
         `<p style="margin:0 0 12px">Thank you so much for taking the time to review my work. It really means a lot.</p>
-<p style="margin:0 0 12px">Your review will appear on <a style="color:#fff" href="${SITE}/reviews/">tanvirshuvo.cv/reviews</a> once I've checked it.</p>
+<p style="margin:0 0 12px">Your review will appear on <a style="color:#fff" href="${SITE}/reviews/">tanvirahmedshuvo.com/reviews</a> once I've checked it.</p>
 <p style="margin:0">If you ever need another video, just reply to this email.<br><br>Md Tanvir Ahmed Shuvo</p>`),
     });
   } catch (e) {
@@ -590,6 +590,12 @@ async function moderateReview(req, env, action) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // The old domain sends visitors to the new one. Links in emails already sent
+    // (review approve, unsubscribe) and signature images keep working on it.
+    const oldHost = url.hostname === 'tanvirshuvo.cv' || url.hostname === 'www.tanvirshuvo.cv';
+    if (oldHost && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/email/')) {
+      return Response.redirect(SITE + url.pathname + url.search, 301);
+    }
     if (url.hostname.startsWith('www.')) {
       url.hostname = url.hostname.slice(4);
       return Response.redirect(url.toString(), 301);

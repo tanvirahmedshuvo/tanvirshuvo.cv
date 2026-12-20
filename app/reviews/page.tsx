@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Client reviews · Md Tanvir Ahmed Shuvo',
     description: 'What clients say about working with Tanvir, and a place to leave your own review.',
-    url: 'https://tanvirshuvo.cv/reviews/',
+    url: 'https://tanvirahmedshuvo.com/reviews/',
     siteName: 'Md Tanvir Ahmed Shuvo',
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Md Tanvir Ahmed Shuvo, motion designer and video editor' }],
     type: 'website',
