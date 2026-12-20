@@ -1484,8 +1484,8 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 @media (prefers-reduced-motion: reduce) { .faq-item, .faq-ic, .faq-ic::after { transition: none; } }
 
 /* ---- Motion: an After Effects workspace the visitor scrubs by scrolling ---- */
-.kf { position: relative; height: 400vh; padding-inline: var(--pad); }
-.kf-stick { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; padding-block: 84px 18px; max-width: 1480px; margin-inline: auto; }
+.kf { position: relative; padding-inline: var(--pad); }
+.kf-stick { position: relative; height: clamp(640px, 100svh, 980px); display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; padding-block: 84px 18px; max-width: 1480px; margin-inline: auto; }
 .kf-still { height: auto; }
 .kf-still .kf-stick { position: relative; height: auto; }
 .kf-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 6px 24px; }
@@ -1606,8 +1606,8 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
   .kf-app { --lw: 320px; }
 }
 @media (max-width: 900px) {
-  .kf { height: 340vh; }
-  .kf-stick { padding-block: 76px 92px; gap: 12px; }
+  .kf-stick { height: auto; padding-block: 60px 24px; gap: 12px; }
+  .kf-viewer { flex: none; height: calc((100vw - 2 * var(--pad)) * .5625 + 16px); }
   .kf-head { grid-template-columns: minmax(0, 1fr); }
   .kf-head h2 { justify-self: start; text-align: left; }
   .kf-hint { justify-self: start; }

@@ -1,10 +1,10 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type AnimationPlaybackControls, type MotionValue } from 'motion/react';
 import Label from './Label';
 
-/* A working copy of the After Effects workspace that the visitor scrubs by scrolling:
-   the blue time indicator runs over keyframes, property values update live and the comp plays to match.
+/* A working copy of the After Effects workspace that plays on its own in a loop:
+   the time indicator runs over keyframes, property values update live and the comp plays to match.
    With reduced motion it shows the last frame. */
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -94,9 +94,22 @@ export default function Timeline() {
   const prefersStill = useReducedMotion();
   const [reduce, setReduce] = useState(false);
   useEffect(() => setReduce(!!prefersStill), [prefersStill]);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const still = useMotionValue(1);
-  const p = reduce ? still : scrollYProgress;
+  // The comp plays on its own and loops, like a RAM preview. It only runs while the section is on screen.
+  const p = useMotionValue(0);
+  const inView = useInView(ref, { margin: '0px 0px -15% 0px' });
+  const loop = useRef<AnimationPlaybackControls | null>(null);
+  useEffect(() => {
+    if (reduce) { p.set(1); return; }
+    const c = animate(p, [0, 1], { duration: SECONDS, ease: 'linear', repeat: Infinity, repeatDelay: 1.5 });
+    c.pause();
+    loop.current = c;
+    return () => { c.stop(); loop.current = null; };
+  }, [reduce, p]);
+  useEffect(() => {
+    const c = loop.current;
+    if (!c) return;
+    if (inView) c.play(); else c.pause();
+  }, [inView, reduce]);
 
   // Composition
   const shapeScale = useTransform(p, A.scale);
@@ -134,7 +147,7 @@ export default function Timeline() {
         <div className="kf-head">
           <Label>Motion</Label>
           <h2 id="kf-h">Every frame <em>has a curve</em></h2>
-          <p className="kf-hint" aria-hidden="true">{reduce ? 'Final frame' : 'Scroll to scrub the timeline'}</p>
+          <p className="kf-hint" aria-hidden="true">{reduce ? 'Final frame' : 'Live preview · looping'}</p>
         </div>
 
         <div className="kf-app" aria-hidden="true">
