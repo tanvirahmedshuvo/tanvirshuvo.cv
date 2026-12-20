@@ -1,8 +1,9 @@
 /**
  * Film-leader countdown (3, 2, 1), shown once per visit.
  * Runs in CSS alone, so it starts with the first paint and never waits for JavaScript.
+ * The skip flag is a data attribute: React rewrites <html> class names when the page starts, which would drop a class.
  */
-const skip = `try{var s=sessionStorage;if(s.getItem('seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-ld');else s.setItem('seen','1')}catch(e){}`;
+const skip = `try{var s=sessionStorage;if(s.getItem('seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-no-ld','');else s.setItem('seen','1')}catch(e){}`;
 
 export default function Loader() {
   return (

@@ -12,6 +12,7 @@ import About from './components/About';
 import Contact from './components/Contact';
 import Reviews from './components/Reviews';
 import Process from './components/Process';
+import Timeline from './components/Timeline';
 import Faq from './components/Faq';
 import { links, faq } from './data';
 
@@ -89,6 +90,7 @@ export default function Home() {
         <Work />
         <Services />
         <Process />
+        <Timeline />
         <Freelance />
         <Credits />
         <Reviews />
