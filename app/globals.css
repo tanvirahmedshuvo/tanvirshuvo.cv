@@ -1638,3 +1638,21 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
   .kf-viewer { height: 80vh; flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .kf-hint::before { animation: none; } }
+
+/* ---- Readability: more room between sections, headings and text ---- */
+.sec { padding-block: clamp(96px, 10vw, 160px); }
+.label { margin-bottom: 30px; }
+.head-row { margin-bottom: clamp(52px, 6vw, 96px); gap: 30px; }
+.svc-in h3, .tl-card h3, .edu-main h3, .edu h3 { margin-bottom: 18px; }
+.svc-in p, .tl-note, .edu-text, .edu-proj p, .news-copy p, .rv-how li span { line-height: 1.72; }
+.about-big { margin-bottom: 36px; }
+.about-copy p { line-height: 1.8; margin-bottom: 22px; }
+.flx-text { line-height: 1.75; margin-bottom: 28px; }
+.rv-card blockquote { line-height: 1.75; }
+.faq-list { gap: 14px; }
+.faq-item p { line-height: 1.75; }
+@media (max-width: 760px) {
+  .sec { padding-block: 92px; }
+  .head-row { gap: 22px; margin-bottom: 44px; }
+  .sec h2 { line-height: 1.04; }
+}
