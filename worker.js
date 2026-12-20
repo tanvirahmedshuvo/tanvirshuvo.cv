@@ -51,7 +51,9 @@ async function notFound() {
 
 // ---- Contact form: POST /api/contact ----
 const OWNER = 'tanvir.ahmed96421@gmail.com';
-const SENDER = 'service@tanvirshuvo.cv';
+const SENDER = 'service@tanvirahmedshuvo.com';
+// Resend has only tanvirshuvo.cv verified. Change this to SENDER once tanvirahmedshuvo.com is verified there.
+const RESEND_SENDER = 'service@tanvirshuvo.cv';
 const SITE = 'https://tanvirahmedshuvo.com';
 // The site moved from tanvirahmedshuvo.com; forms are still accepted from both domains.
 const ORIGINS = new Set([SITE, 'https://tanvirshuvo.cv']);
@@ -186,7 +188,7 @@ async function sendReply(env, { to, subject, text, html, headers }) {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: `Md Tanvir Ahmed Shuvo <${SENDER}>`, to: [to], reply_to: OWNER, subject, text, html, ...(headers ? { headers } : {}) }),
+      body: JSON.stringify({ from: `Md Tanvir Ahmed Shuvo <${RESEND_SENDER}>`, to: [to], reply_to: OWNER, subject, text, html, ...(headers ? { headers } : {}) }),
     });
     if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`);
     return;
