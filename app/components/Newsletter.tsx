@@ -1,4 +1,5 @@
 'use client';
+import { track } from '../track';
 import { useRef, useState } from 'react';
 
 type State = 'idle' | 'sending' | 'done' | 'error';
@@ -21,6 +22,7 @@ export default function Newsletter() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+      track('sign_up', { method: 'newsletter' });
       setState('done');
     } catch (x) {
       setErr(x instanceof Error ? x.message : 'Something went wrong.');

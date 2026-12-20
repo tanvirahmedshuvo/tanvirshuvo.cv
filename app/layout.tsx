@@ -6,6 +6,8 @@ const display = Antonio({ subsets: ['latin'], weight: ['300', '400', '600', '700
 const body = Inter({ subsets: ['latin'], variable: '--f-body' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['500'], variable: '--f-mono' });
 
+const GA_ID = 'G-YLQ15YN16W';
+
 const desc =
   'Freelance motion designer & video editor in Dhaka, Bangladesh: video ads, motion graphics, SaaS promos and reels for clients worldwide. 100% Job Success on Upwork.';
 
@@ -48,6 +50,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* If a page cached from an older deploy asks for script files that no longer exist, reload once to get the current page. */}
         <script dangerouslySetInnerHTML={{ __html: `(function(){var k='chunk-retry';function go(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.src||'').indexOf('/_next/static/')>-1)go()},true);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&/ChunkLoadError|Loading chunk|dynamically imported module|Importing a module script failed/.test((r.name||'')+' '+(r.message||'')))go()});addEventListener('load',function(){setTimeout(function(){if(/This page couldn.t load/.test(document.body&&document.body.innerText||''))return go();try{sessionStorage.removeItem(k)}catch(e){}},2500)})})();` }} />
+        {/* Google Analytics. The script loads after the page has finished, so it never slows the first view.
+            Video plays with sound are sent as video_start, once per video per visit. */}
+        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');(function(){function load(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s)}if(document.readyState==='complete')setTimeout(load,1);else addEventListener('load',function(){setTimeout(load,1)});var seen={};document.addEventListener('play',function(e){var v=e.target;if(!(v instanceof HTMLMediaElement)||v.muted)return;var src=(v.currentSrc||v.src||'').split('/').pop().split('?')[0];if(!src||seen[src])return;seen[src]=1;gtag('event','video_start',{video_title:(v.getAttribute('aria-label')||src.replace('.mp4','')).replace(/ video$/,''),page_path:location.pathname})},true)})();` }} />
       </head>
       <body>{children}</body>
     </html>

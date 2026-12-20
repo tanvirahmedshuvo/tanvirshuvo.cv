@@ -1,4 +1,5 @@
 'use client';
+import { track } from '../track';
 import { useEffect, useRef, useState } from 'react';
 
 const kinds = ['Video ad', 'Motion graphics', 'SaaS / product promo', 'Video editing', 'Reels', 'Something else'];
@@ -55,6 +56,7 @@ export default function ContactForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+      track('generate_lead', { form: 'contact' });
       setState('sent');
       try { localStorage.removeItem(KEY); } catch {}
     } catch (x) {
