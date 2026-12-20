@@ -14,22 +14,30 @@ const inOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const out = (t: number) => 1 - (1 - t) ** 3;
 const f1 = (n: number) => n.toFixed(1);
 
+// The first 20% of the scroll plays the site's 3-2-1 film leader; the rest of the animation runs after it.
+const LEAD = 0.2;
+const r = (v: number) => clamp((v - LEAD) / (1 - LEAD));
+const at = (k: number) => LEAD + k * (1 - LEAD);
+const digit = (v: number) => 3 - Math.min(2, Math.floor(local(v, 0, LEAD * 0.9) * 3 - 1e-9));
+const sweepDeg = (v: number) => ((local(v, 0, LEAD * 0.9) * 3) % 1) * 360;
+
 const FPS = 25, SECONDS = 10;
 const word = 'MOTION'.split('');
 
 // The animation, as functions of the playhead (0 to 1). The comp and the timeline values both read these.
 const A = {
-  scale: (v: number) => backOut(local(v, 0.04, 0.2)) * (1 - 0.8 * inOut(local(v, 0.56, 0.74))),
-  move: (v: number) => inOut(local(v, 0.56, 0.74)),
-  rot: (v: number) => v * 540,
-  track: (v: number) => inOut(local(v, 0.56, 0.74)),
-  sub: (v: number) => out(local(v, 0.42, 0.55)),
-  name: (v: number) => out(local(v, 0.7, 0.86)),
-  cam: (v: number) => 1.12 - 0.12 * inOut(v),
+  scale: (v: number) => backOut(local(r(v), 0.04, 0.2)) * (1 - 0.8 * inOut(local(r(v), 0.56, 0.74))),
+  move: (v: number) => inOut(local(r(v), 0.56, 0.74)),
+  rot: (v: number) => r(v) * 540,
+  track: (v: number) => inOut(local(r(v), 0.56, 0.74)),
+  sub: (v: number) => out(local(r(v), 0.42, 0.55)),
+  name: (v: number) => out(local(r(v), 0.7, 0.86)),
+  cam: (v: number) => 1.12 - 0.12 * inOut(r(v)),
 };
 
-type Row = { kind: 'layer' | 'prop'; label?: string; icon?: 'shape' | 'text' | 'cam'; n?: number; name: string; value?: (v: number) => string; keys?: number[]; bar?: [number, number]; sub?: boolean };
+type Row = { kind: 'layer' | 'prop'; label?: string; icon?: 'shape' | 'text' | 'cam' | 'lead'; n?: number; name: string; value?: (v: number) => string; keys?: number[]; bar?: [number, number]; sub?: boolean };
 const rows: Row[] = [
+  { kind: 'layer', label: '#a3a3ab', icon: 'lead', n: 0, name: 'Film leader 3-2-1', bar: [0, LEAD], keys: [0, LEAD * 0.3, LEAD * 0.6, LEAD], value: v => (v < LEAD ? String(digit(v)) : 'Cut') },
   { kind: 'layer', label: '#e8112d', icon: 'shape', n: 1, name: 'Shape Layer 1', bar: [0, 1] },
   { kind: 'prop', name: 'Scale', value: v => { const s = f1(A.scale(v) * 100); return `${s},${s}%`; }, keys: [0.04, 0.2, 0.56, 0.74] },
   { kind: 'prop', name: 'Position', value: v => `${f1(960 - 679 * A.move(v))},${f1(540 - 287 * A.move(v))}`, keys: [0.56, 0.74], sub: true },
@@ -45,6 +53,7 @@ const ico = {
   shape: <path d="M3 3h4v4H3zM9 9a2 2 0 1 0 0-.01" />,
   text: <path d="M3 3h8M7 3v8" />,
   cam: <path d="M2 4h7v6H2zM9 6l3-2v6l-3-2" />,
+  lead: <path d="M7 1.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM7 1.5v11M1.5 7h11" />,
 };
 
 const tools = [
@@ -60,6 +69,8 @@ const tools = [
   'M8 2v4M8 10v4M2 8h4M10 8h4', // anchor
 ];
 
+const pos = (row: Row, k: number) => (row.icon === 'lead' ? k : at(k));
+
 function Key({ p, at }: { p: MotionValue<number>; at: number }) {
   const bg = useTransform(p, v => (v >= at - 0.002 ? '#e8112d' : '#2a2a30'));
   const scale = useTransform(p, v => (Math.abs(v - at) < 0.012 ? 1.5 : 1));
@@ -73,7 +84,7 @@ function Value({ p, fn }: { p: MotionValue<number>; fn: (v: number) => string })
 
 function Letter({ p, ch, i }: { p: MotionValue<number>; ch: string; i: number }) {
   const a = 0.2 + i * 0.025;
-  const y = useTransform(p, v => `${(1 - out(local(v, a, a + 0.1))) * 110}%`);
+  const y = useTransform(p, v => `${(1 - out(local(r(v), a, a + 0.1))) * 110}%`);
   return <span className="kf-mask"><motion.span style={{ y }}>{ch}</motion.span></span>;
 }
 
@@ -96,7 +107,12 @@ export default function Timeline() {
   const subO = useTransform(p, A.sub);
   const subY = useTransform(p, v => `${(1 - A.sub(v)) * 60}%`);
   const nameX = useTransform(p, v => `${(1 - A.name(v)) * -40}px`);
-  const nameO = useTransform(p, v => local(v, 0.7, 0.82));
+  const nameO = useTransform(p, v => local(r(v), 0.7, 0.82));
+
+  // Film leader
+  const leadO = useTransform(p, v => 1 - local(v, LEAD * 0.9, LEAD));
+  const leadN = useTransform(p, v => String(digit(v)));
+  const sweep = useTransform(p, v => `conic-gradient(#e8112d ${sweepDeg(v)}deg, transparent ${sweepDeg(v)}deg)`);
   const cam = useTransform(p, A.cam);
 
   // Timeline UI
@@ -106,8 +122,8 @@ export default function Timeline() {
   const fr = useTransform(p, v => `${String(frames(v)).padStart(5, '0')} (25.00 fps)`);
 
   // Graph editor: the Shape layer's scale curve, with a dot that rides it
-  const gx = useTransform(p, v => 8 + local(v, 0.04, 0.2) * 144);
-  const gy = useTransform(p, v => 72 - backOut(local(v, 0.04, 0.2)) * 52);
+  const gx = useTransform(p, v => 8 + local(r(v), 0.04, 0.2) * 144);
+  const gy = useTransform(p, v => 72 - backOut(local(r(v), 0.04, 0.2)) * 52);
   const curve = Array.from({ length: 41 }, (_, i) => { const t = i / 40; return `${(8 + t * 144).toFixed(1)},${(72 - backOut(t) * 52).toFixed(1)}`; }).join(' ');
   const infoX = useTransform(p, v => f1(960 - 679 * A.move(v)));
   const infoY = useTransform(p, v => f1(540 - 287 * A.move(v)));
@@ -160,6 +176,14 @@ export default function Timeline() {
                   </motion.div>
                   <span className="kf-sub-mask"><motion.span className="kf-sub" style={{ opacity: subO, y: subY }}>Every frame has a reason</motion.span></span>
                   <motion.span className="kf-name" style={{ opacity: nameO, x: nameX }}>Md Tanvir Ahmed Shuvo <b>· Motion Designer</b></motion.span>
+                  <motion.div className="kf-leader" style={{ opacity: leadO }}>
+                    <span className="kf-ld">
+                      <motion.span className="kf-ld-sweep" style={{ background: sweep }} />
+                      <span className="kf-ld-cross" /><span className="kf-ld-ring" /><span className="kf-ld-ring r2" />
+                      <motion.b>{leadN}</motion.b>
+                    </span>
+                    <span className="kf-ld-cap">Tanvir Shuvo · Reel 2026</span>
+                  </motion.div>
                 </motion.div>
               </div>
               <div className="kf-vbar">
@@ -221,7 +245,7 @@ export default function Timeline() {
                       <>
                         <span className="kf-sw"><i className="eye" /><i /><i /></span>
                         <span className="kf-lbl" style={{ background: r.label }} />
-                        <span className="kf-c-n">{r.n}</span>
+                        <span className="kf-c-n">{r.n! + 1}</span>
                         <span className="kf-c-name"><span className={`kf-twirl${r.keys ? '' : ' open'}`} /><svg className="kf-licon" viewBox="0 0 14 14">{ico[r.icon!]}</svg>{r.name}</span>
                         <span className="kf-c-val">{r.value ? <Value p={p} fn={r.value} /> : <span className="kf-none">None ▾</span>}</span>
                       </>
@@ -234,8 +258,8 @@ export default function Timeline() {
                     )}
                   </div>
                   <div className="kf-track">
-                    {r.bar && <span className="kf-bar" style={{ left: `${r.bar[0] * 100}%`, width: `${(r.bar[1] - r.bar[0]) * 100}%`, background: r.label }} />}
-                    {r.keys?.map(k => <Key key={k} p={p} at={k} />)}
+                    {r.bar && <span className="kf-bar" style={{ left: `${pos(r, r.bar[0]) * 100}%`, width: `${(pos(r, r.bar[1]) - pos(r, r.bar[0])) * 100}%`, background: r.label }} />}
+                    {r.keys?.map(k => <Key key={k} p={p} at={pos(r, k)} />)}
                   </div>
                 </div>
               ))}

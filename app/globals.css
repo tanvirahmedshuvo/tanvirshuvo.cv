@@ -1484,7 +1484,7 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 @media (prefers-reduced-motion: reduce) { .faq-item, .faq-ic, .faq-ic::after { transition: none; } }
 
 /* ---- Motion: an After Effects workspace the visitor scrubs by scrolling ---- */
-.kf { position: relative; height: 340vh; padding-inline: var(--pad); }
+.kf { position: relative; height: 400vh; padding-inline: var(--pad); }
 .kf-stick { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; padding-block: 84px 18px; max-width: 1480px; margin-inline: auto; }
 .kf-still { height: auto; }
 .kf-still .kf-stick { position: relative; height: auto; }
@@ -1536,6 +1536,14 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 .kf-sub { display: inline-block; font: 500 2.4cqw/1.3 var(--f-mono); letter-spacing: .3em; text-transform: uppercase; color: #ffffffcc; }
 .kf-name { position: absolute; left: 7%; bottom: 8%; font: 600 2.6cqw/1 var(--f-body); color: #fff; }
 .kf-name b { font-weight: 400; color: #ffffff99; }
+.kf-leader { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: #0a0a0c; }
+.kf-ld { position: relative; width: 34cqw; aspect-ratio: 1; display: grid; place-items: center; }
+.kf-ld-sweep { position: absolute; inset: 0; border-radius: 50%; opacity: .9; }
+.kf-ld-ring { position: absolute; inset: 0; border-radius: 50%; border: .3cqw solid #ffffffb0; }
+.kf-ld-ring.r2 { inset: 12%; border-color: #ffffff55; }
+.kf-ld-cross { position: absolute; inset: -22%; background: linear-gradient(#ffffff40, #ffffff40) center / 1px 100% no-repeat, linear-gradient(#ffffff40, #ffffff40) center / 100% 1px no-repeat; }
+.kf-ld b { position: relative; z-index: 1; font: 700 22cqw/1 var(--display); color: #fff; font-variant-numeric: tabular-nums; }
+.kf-ld-cap { position: absolute; bottom: 7%; font: 500 1.8cqw/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .kf-vbar { flex: none; height: 28px; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-top: 1px solid #ffffff12; overflow: hidden; white-space: nowrap; }
 .kf-chip { padding: 4px 7px; border-radius: 3px; background: #1c1c21; color: #c8c8c8; }
 .kf-blue { color: var(--ae); font-variant-numeric: tabular-nums; }
@@ -1598,7 +1606,7 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
   .kf-app { --lw: 320px; }
 }
 @media (max-width: 900px) {
-  .kf { height: 290vh; }
+  .kf { height: 340vh; }
   .kf-stick { padding-block: 76px 92px; gap: 12px; }
   .kf-head { grid-template-columns: minmax(0, 1fr); }
   .kf-head h2 { justify-self: start; text-align: left; }
