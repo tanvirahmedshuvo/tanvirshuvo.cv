@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react';
  * remembered; it pauses while one of the site's videos plays with sound.
  */
 const KEY = 'ambient-music';
-const VOL = 0.16;
+const VOL = 1; // about -24 dB RMS after mixing: soft, but audible on laptop and phone speakers
 const BAR = 9; // seconds per chord
 const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 // Am9 - Fmaj7 - Cmaj7 - G6 (add9), voiced warm and close.
@@ -30,7 +30,10 @@ function impulse(ctx: AudioContext, secs: number) {
 
 function start(): Engine {
   const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+  // iPhone: play through the silent switch, like a video would (Safari 17+).
+  try { const n = navigator as Navigator & { audioSession?: { type: string } }; if (n.audioSession) n.audioSession.type = 'playback'; } catch {}
   const ctx = new AC();
+  ctx.resume().catch(() => {});
   const master = ctx.createGain();
   master.gain.value = 0;
   const comp = ctx.createDynamicsCompressor();
@@ -43,9 +46,9 @@ function start(): Engine {
   dry.connect(master);
   // Gentle, slow filter movement over the pads.
   const tone = ctx.createBiquadFilter();
-  tone.type = 'lowpass'; tone.frequency.value = 1100; tone.Q.value = 0.4;
+  tone.type = 'lowpass'; tone.frequency.value = 2400; tone.Q.value = 0.4;
   const lfo = ctx.createOscillator(); lfo.frequency.value = 0.05;
-  const lfoAmt = ctx.createGain(); lfoAmt.gain.value = 450;
+  const lfoAmt = ctx.createGain(); lfoAmt.gain.value = 600;
   lfo.connect(lfoAmt).connect(tone.frequency); lfo.start();
   tone.connect(dry); tone.connect(verb);
 
@@ -65,14 +68,15 @@ function start(): Engine {
       const t = e.next, chord = CHORDS[e.bar % CHORDS.length];
       const dur = BAR + 3; // overlap into the next chord
       chord.forEach(n => {
-        voice(midi(n), t, dur, 0.035, 'triangle', tone, 3, 3.5, -5);
-        voice(midi(n), t, dur, 0.03, 'sine', tone, 3.5, 3.5, 6);
+        // An octave up, where small laptop and phone speakers can play it.
+        voice(midi(n + 12), t, dur, 0.035, 'triangle', tone, 3, 3.5, -5);
+        voice(midi(n + 12), t, dur, 0.03, 'sine', tone, 3.5, 3.5, 6);
       });
-      voice(midi(chord[0] - 12), t, dur, 0.06, 'sine', dry, 2.5, 3);
+      voice(midi(chord[0]), t, dur, 0.05, 'sine', dry, 2.5, 3);
       // A few soft high notes, at random moments within the bar.
       for (let k = 0; k < 3; k++) if (Math.random() < 0.55) {
         const at = t + 1 + Math.random() * (BAR - 2);
-        voice(midi(SPARK[Math.floor(Math.random() * SPARK.length)]), at, 2.6, 0.018, 'sine', verb, 0.02, 2.5);
+        voice(midi(SPARK[Math.floor(Math.random() * SPARK.length)]), at, 2.6, 0.03, 'sine', verb, 0.02, 2.5);
       }
       e.next += BAR; e.bar++;
     }
@@ -115,9 +119,13 @@ export default function Sound() {
     let pref: string | null = null;
     try { pref = localStorage.getItem(KEY); } catch {}
     // A visitor who turned it on before: start again on their first tap, click or key.
-    let first: (() => void) | null = null;
+    let first: ((ev?: Event) => void) | null = null;
     if (pref === 'on') {
-      first = () => { setOn(true); play(); remove(); };
+      first = (ev?: Event) => {
+        // A click on the sound button itself is handled by the button (it would otherwise switch straight back off).
+        if ((ev?.target as Element | null)?.closest?.('.snd')) { remove(); return; }
+        setOn(true); play(); remove();
+      };
       const remove = () => ['pointerdown', 'keydown'].forEach(ev => removeEventListener(ev, first!, true));
       ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, first!, true));
     }
@@ -128,6 +136,8 @@ export default function Sound() {
     const playing = new Set<HTMLMediaElement>();
     const upd = () => {
       const e = eng.current; if (!e) return;
+      // Forget videos that stopped or were removed without a pause event (a closed player).
+      playing.forEach(v => { if (!v.isConnected || v.paused || v.muted) playing.delete(v); });
       const quiet = playing.size > 0;
       if (quiet === ducked.current) return;
       ducked.current = quiet;
@@ -141,12 +151,13 @@ export default function Sound() {
     document.addEventListener('ended', onStop, true);
     document.addEventListener('emptied', onStop, true);
     document.addEventListener('volumechange', onVol, true);
+    const prune = window.setInterval(upd, 1000);
     // Quiet while the tab is hidden.
     const vis = () => { const e = eng.current; if (!e) return; if (document.hidden) e.ctx.suspend(); else if (localStorage.getItem(KEY) === 'on') e.ctx.resume(); };
     document.addEventListener('visibilitychange', vis);
     return () => {
       if (first) ['pointerdown', 'keydown'].forEach(ev => removeEventListener(ev, first!, true));
-      clearTimeout(h); clearTimeout(h2);
+      clearTimeout(h); clearTimeout(h2); clearInterval(prune);
       document.removeEventListener('play', onPlay, true);
       document.removeEventListener('pause', onStop, true);
       document.removeEventListener('ended', onStop, true);

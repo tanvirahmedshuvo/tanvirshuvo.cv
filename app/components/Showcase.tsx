@@ -43,12 +43,14 @@ export function NowShowing({ picks, onWatch, paused }: { picks: V[]; onWatch: (v
     const t = setTimeout(() => setI(n => (n + 1) % picks.length), SECS * 1000);
     return () => clearTimeout(t);
   }, [i, paused, hold, picks.length]);
+  // The muted preview plays only while the pointer is over the spotlight, so a page left open downloads no video.
   useEffect(() => {
     const v = vid.current; if (!v || !motionOk) return;
-    if (paused) { v.pause(); return; }
+    if (paused || !hold) { v.pause(); return; }
+    if (!v.src) v.src = cur.item.src;
     v.currentTime = cur.item.preview ?? 0;
     v.play().catch(() => {});
-  }, [i, motionOk, paused, cur.item.preview]);
+  }, [i, motionOk, paused, hold, cur.item.preview, cur.item.src]);
 
   return (
     <section className="ns" aria-label="Now showing" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
@@ -59,7 +61,7 @@ export function NowShowing({ picks, onWatch, paused }: { picks: V[]; onWatch: (v
             <img className="ns-img" src={cur.item.poster} alt="" />
           </motion.span>
         </AnimatePresence>
-        {motionOk && <video ref={vid} key={cur.item.slug} className="ns-vid" src={cur.item.src} muted playsInline loop preload="none" aria-hidden="true" />}
+        {motionOk && <video ref={vid} key={cur.item.slug} className={`ns-vid${hold ? ' on' : ''}`} muted playsInline loop preload="none" aria-hidden="true" />}
         <span className="ns-rec mono" aria-hidden="true"><i /> Now showing</span>
         <span className="card-play" aria-hidden="true"><span className="tri" /></span>
       </button>

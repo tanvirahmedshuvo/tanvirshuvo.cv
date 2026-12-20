@@ -1446,3 +1446,5 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 .lib-facts dt, .vw-facts dt { font-size: 11px; }
 .ns-btns .arr { font-size: 11px; }
 @media (max-width: 760px) { .lib-grid.reels-grid .card-len { font-size: 11px; } }
+.ns-vid { opacity: 0; transition: opacity .5s; }
+.ns-vid.on { opacity: 1; }
