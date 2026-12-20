@@ -1301,3 +1301,7 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
   .vw-facts div { padding: 10px; }
   .vw-btns .btn-pill { width: 100%; justify-content: space-between; }
 }
+/* Bigger tap area for the video title and breadcrumb links, same look. */
+.card-txt h3 a, .work-meta h3 a { display: inline-block; padding-block: 6px; margin-block: -6px; }
+.vw-crumbs a, .vw-crumbs span { padding-block: 10px !important; }
+.vw-crumbs { margin-bottom: 16px; }
