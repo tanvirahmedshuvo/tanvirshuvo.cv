@@ -196,3 +196,21 @@ export const upworkReviews: Review[] = [
   { id: 'up-insta', source: 'upwork', rating: 5, date: '2024-04-02', kind: 'Ad design', name: 'Instagram ad image', role: 'Upwork client',
     text: 'Great job! Will hire again!' },
 ];
+
+/** Questions clients ask before hiring. Shown on the home page and sent to search engines as FAQPage data. */
+export const faq: { q: string; a: string }[] = [
+  { q: 'What kind of videos do you make?',
+    a: 'Video ads for Facebook, Instagram, TikTok and YouTube, motion graphics, SaaS and product promo videos, explainers, event promos and short-form reels. I also design social creatives, thumbnails and banners.' },
+  { q: 'Can I hire you if I am outside Bangladesh?',
+    a: 'Yes. I work remotely with clients worldwide, either through Upwork or directly. I have freelanced on Upwork since 2022 and hold a 100% Job Success score there.' },
+  { q: 'Which formats and sizes do you deliver?',
+    a: 'Vertical 9:16 for Reels, TikTok and Shorts, 16:9 for YouTube and websites, and 1:1 square for feeds. You get exports for every platform you need, and source files on request.' },
+  { q: 'Do you make videos in Bangla as well as English?',
+    a: 'Yes. I edit and animate in both English and Bangla, including captions and on-screen text. Many of my e-commerce ads and reels are in Bangla.' },
+  { q: 'How does a project work?',
+    a: 'We start with your brief, audience and references. I write the hook and storyboard, then animate and edit with colour, sound and captions. You review it, I make your changes, and I deliver the final files.' },
+  { q: 'Which software do you use?',
+    a: 'After Effects for motion graphics, Premiere Pro and DaVinci Resolve for editing and colour, and Photoshop, Illustrator and Figma for design.' },
+  { q: 'How do I start a project with you?',
+    a: 'Send a short brief through the contact form on this page or hire me on Upwork. Tell me what the video is for, where it will run and when you need it, and I will reply by email.' },
+];

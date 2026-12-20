@@ -12,7 +12,8 @@ import About from './components/About';
 import Contact from './components/Contact';
 import Reviews from './components/Reviews';
 import Process from './components/Process';
-import { links } from './data';
+import Faq from './components/Faq';
+import { links, faq } from './data';
 
 /** Tells search engines who this site is about and what he offers. */
 const base = 'https://tanvirahmedshuvo.com';
@@ -66,6 +67,11 @@ const graph = {
       serviceType: ['Motion design', 'Video editing', 'Video ads', 'Motion graphics', 'Explainer videos', 'Short-form video editing'],
       sameAs: [links.upwork],
     },
+    {
+      '@type': 'FAQPage',
+      '@id': base + '/#faq',
+      mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
   ],
 };
 
@@ -87,6 +93,7 @@ export default function Home() {
         <Credits />
         <Reviews />
         <Toolkit />
+        <Faq />
         <Contact />
       </main>
     </>

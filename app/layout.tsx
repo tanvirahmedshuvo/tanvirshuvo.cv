@@ -7,13 +7,13 @@ const body = Inter({ subsets: ['latin'], variable: '--f-body' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['500'], variable: '--f-mono' });
 
 const desc =
-  'Md Tanvir Ahmed Shuvo is a motion designer and video editor in Dhaka, Bangladesh, working with clients worldwide. Video ads, motion graphics, SaaS and product promos, explainer videos, YouTube edits and short-form reels. 100% Job Success on Upwork.';
+  'Freelance motion designer & video editor in Dhaka, Bangladesh: video ads, motion graphics, SaaS promos and reels for clients worldwide. 100% Job Success on Upwork.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tanvirahmedshuvo.com'),
   title: {
     default: 'Freelance Motion Designer & Video Editor | Md Tanvir Ahmed Shuvo',
-    template: '%s | Tanvir Shuvo, Motion Designer',
+    template: '%s | Tanvir Shuvo',
   },
   description: desc,
   applicationName: 'Tanvir Shuvo Portfolio',

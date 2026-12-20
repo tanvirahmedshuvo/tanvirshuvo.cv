@@ -11,7 +11,6 @@ const all = [...works.map(item => ({ item, vertical: false })), ...reels.map(ite
 const find = (slug: string) => all.find(v => v.item.slug === slug);
 /** "1:07" -> "PT1M7S" */
 const iso = (t: string) => { const [m, s] = t.split(':').map(Number); return `PT${m}M${s}S`; };
-const kind = (vertical: boolean, square?: boolean) => (vertical && !square ? 'reel' : 'video');
 /** Pixel size of the source video. */
 const dims = (vertical: boolean, square?: boolean) => (square ? [1080, 1080] : vertical ? [1080, 1920] : [1920, 1080]);
 
@@ -25,7 +24,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!v) return {};
   const { item, vertical } = v;
   const url = `/videos/${item.slug}/`;
-  const title = `${item.title}: ${item.client} (${item.tags[0]} ${kind(vertical, item.square)})`;
+  // Google shows about 60 characters of a title, so use the longest version that fits.
+  const name = `${item.title}: ${item.client}`;
+  const title = { absolute: [`${name} | ${item.tags[0]} by Tanvir Shuvo`, `${name} | Tanvir Shuvo`, `${item.title} | ${item.tags[0]} by Tanvir Shuvo`, `${item.title} | Tanvir Shuvo`].find(t => t.length <= 62) ?? `${item.title} | Tanvir Shuvo` };
   const description = `${item.blurb} Made by motion designer and video editor Md Tanvir Ahmed Shuvo.`;
   return {
     title,
