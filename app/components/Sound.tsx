@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react';
  * remembered; it pauses while one of the site's videos plays with sound.
  */
 const KEY = 'ambient-music';
-const VOL = 0.4; // about -32 dB RMS after mixing: quiet background, still audible on laptop and phone speakers
+const VOL = 0.2; // about -38 dB RMS after mixing: very soft background
 const BAR = 9; // seconds per chord
 const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 // Am9 - Fmaj7 - Cmaj7 - G6 (add9), voiced warm and close.
