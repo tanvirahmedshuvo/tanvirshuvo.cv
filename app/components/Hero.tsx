@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { links } from '../data';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { links, showreel } from '../data';
+import { Player } from './Work';
 
 /** A band of work thumbnails orbiting the portrait. */
 /** Shooting stars: [top %, left %, angle, cycle seconds, delay seconds, tail length px]. */
@@ -95,6 +96,7 @@ export default function Hero() {
     mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5);
   };
   const lines = ['Md Tanvir', 'Ahmed Shuvo'];
+  const [reel, setReel] = useState(false);
 
   return (
     <section className="hero" id="top" ref={ref} onPointerMove={onMove}>
@@ -139,6 +141,10 @@ export default function Hero() {
           <p className="tagline">Motion that grabs attention.<br />Edits that keep it.</p>
           <div className="hero-btns">
             <a className="btn-pill" href="#contact">Start a project<span className="arr">↗</span></a>
+            <button type="button" className="btn-reel" onClick={() => setReel(true)} data-cursor="Play" aria-label="Watch my 32-second showreel">
+              <span className="btn-reel-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
+              Watch reel<span className="btn-reel-t">0:32</span>
+            </button>
             <a className="btn-text" href="#work" data-cursor="Play">View my work<span>↘</span></a>
           </div>
         </div>
@@ -155,6 +161,7 @@ export default function Hero() {
           <div className="glass-chips"><span><i className="rec" />REC <Timecode /></span><span>Dhaka · Remote</span></div>
         </aside>
       </div>
+      <AnimatePresence>{reel && <Player key="reel" item={showreel} onClose={() => setReel(false)} />}</AnimatePresence>
     </section>
   );
 }

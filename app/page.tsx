@@ -14,7 +14,7 @@ import Reviews from './components/Reviews';
 import Process from './components/Process';
 import Timeline from './components/Timeline';
 import Faq from './components/Faq';
-import { links, faq } from './data';
+import { links, faq, showreel } from './data';
 
 /** Tells search engines who this site is about and what he offers. */
 const base = 'https://tanvirahmedshuvo.com';
@@ -67,6 +67,17 @@ const graph = {
       availableLanguage: ['English', 'Bengali'],
       serviceType: ['Motion design', 'Video editing', 'Video ads', 'Motion graphics', 'Explainer videos', 'Short-form video editing'],
       sameAs: [links.upwork],
+    },
+    {
+      '@type': 'VideoObject',
+      '@id': base + '/#showreel',
+      name: 'Showreel 2026: Md Tanvir Ahmed Shuvo, motion designer & video editor',
+      description: showreel.blurb,
+      thumbnailUrl: base + showreel.poster,
+      contentUrl: base + showreel.src,
+      uploadDate: '2026-12-21T12:00:00+06:00',
+      duration: 'PT32S',
+      creator: { '@id': base + '/#person' },
     },
     {
       '@type': 'FAQPage',

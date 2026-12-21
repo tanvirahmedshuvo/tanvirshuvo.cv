@@ -90,6 +90,14 @@ export const categories: { id: Category; name: string; blurb: string }[] = [
   { id: 'creator', name: 'Creator-style edits', blurb: 'YouTube and social edits with captions, graphics and fast pacing.' },
 ];
 
+/** The 32-second portfolio promo, played from the hero's "Watch reel" button. */
+export const showreel = {
+  slug: 'showreel', title: 'Showreel 2026', client: 'Md Tanvir Ahmed Shuvo', cat: 'saas' as const,
+  blurb: 'A 32-second promo of my portfolio: kinetic type, UI animation and SaaS-style motion design.',
+  tags: ['Showreel', 'Motion graphics', 'Kinetic type'], length: '0:32',
+  poster: '/work/showreel.webp', src: '/work/showreel.mp4', date: '2026-12-21',
+};
+
 export type WorkItem = {
   slug: string; title: string; client: string; blurb: string; tags: string[];
   length: string; lang?: string; poster: string; src: string; preview?: number; cat: Category;
