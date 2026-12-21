@@ -19,3 +19,6 @@ html.light .film-frame img { filter: brightness(.95); }
 html.light .ns-k, html.light .ns-c, html.light .vw-client { color: #c40e26; }
 html.light .lib-n, html.light i.now { background: #c40e26; color: #fff; }
 html.light .rv-upwork b { color: #127a00; }
+html.light .story-img, html.light .story-new { border-color: #f4f2ee; }
+html.light .stories-k { color: #141416; } html.light .story-cap { color: #3a3a40; } html.light .stories-play { color: #141416; background: #e8112d14; }
+html.light .story-dot.seen .story-ring { background: #00000026; }

@@ -1760,3 +1760,170 @@ html.light .hero .hi i {
 html.light .clock-flag {
     box-shadow: 0 0 0 1px #1212170b, 0 2px 8px -2px #006a4e99
 }
+html.light .stories-k {
+    color: #101011
+}
+html.light .stories-k i {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px #e8112d33
+}
+html.light .stories-sub {
+    color: var(--mute)
+}
+html.light .stories-play {
+    border: 1px solid #e8112d80;
+    background: #e8112d1f;
+    color: #101011
+}
+html.light .stories-play span {
+    color: var(--accent)
+}
+@media (hover: hover) {
+    html.light .stories-play:hover {
+        background: #e8112d40
+    }
+}
+html.light .story-dot {
+    border: 0;
+    background: none;
+    color: #101011
+}
+html.light .story-ring {
+    background: conic-gradient(from 210deg, #e8112d, #ff6a3d, #ff2d55, #e8112d)
+}
+html.light .story-dot.seen .story-ring {
+    background: #ffffff
+}
+html.light .story-img {
+    border: 3px solid var(--black, #f0ede9);
+    background: #fefefe
+}
+html.light .story-vid {
+    background: #f8f7f4aa
+}
+html.light .story-vid::after {
+    border: 4px solid transparent;
+    border-left: 6px solid #101011;
+    border-right: 0
+}
+html.light .story-new {
+    background: var(--accent);
+    color: #101011;
+    border: 2px solid var(--black, #f0ede9)
+}
+html.light .story-cap {
+    color: #313135
+}
+html.light .story-dot:focus-visible {
+    outline: none
+}
+html.light .story-dot:focus-visible .story-ring {
+    outline: 3px solid var(--red)
+}
+html.light .sa-logo {
+    color: #101011
+}
+html.light .sa-logo span {
+    color: var(--accent)
+}
+html.light .sa-tag {
+    border: 1px solid var(--line);
+    color: var(--mute)
+}
+html.light .sa-card {
+    background: #fcfcfb;
+    border: 1px solid #10101117
+}
+html.light .sa-login p {
+    color: #3c3c41
+}
+html.light .sa-btn {
+    border: 0;
+    background: var(--accent);
+    color: #101011
+}
+html.light .sa-ghost {
+    border: 1px solid #1010112e;
+    background: none;
+    color: #222225
+}
+html.light .sa-ghost.danger {
+    color: #ff6b7d;
+    border-color: #ff6b7d55
+}
+html.light .sa-link-btn {
+    border: 0;
+    background: none;
+    color: var(--accent)
+}
+html.light .sa-drop {
+    border: 2px dashed #10101133;
+    background: #faf9f8
+}
+html.light .sa-drop.has {
+    border-color: #e8112d88
+}
+html.light .sa-drop-in {
+    color: #222225
+}
+html.light .sa-drop-in b {
+    background: var(--accent);
+    color: #101011
+}
+html.light .sa-drop-in small {
+    color: var(--mute)
+}
+html.light .sa-file {
+    color: #3c3c41
+}
+html.light .sa-field {
+    color: #222225
+}
+html.light .sa-field textarea, html.light .sa-field input, html.light .sa-edit textarea, html.light .sa-edit input {
+    border: 1px solid #10101126;
+    background: #faf9f8;
+    color: #101011
+}
+html.light .sa-field textarea:focus, html.light .sa-field input:focus, html.light .sa-edit textarea:focus, html.light .sa-edit input:focus {
+    outline: 2px solid var(--accent)
+}
+html.light .sa-count, html.light .sa-opt {
+    color: var(--mute)
+}
+html.light .sa-bar {
+    background: #ffffff
+}
+html.light .sa-bar i {
+    background: var(--accent)
+}
+html.light .sa-ok {
+    background: #14a80022;
+    color: #8fe07f;
+    border: 1px solid #14a80055
+}
+html.light .sa-err {
+    background: #e8112d1f;
+    color: #ff8a98;
+    border: 1px solid #e8112d55
+}
+html.light .sa-tip, html.light .sa-note {
+    color: var(--mute)
+}
+html.light .sa-list li {
+    background: #faf9f8;
+    border: 1px solid #10101112
+}
+html.light .sa-th {
+    border: 2px solid #e8112d;
+    background: #fefefe
+}
+html.light .sa-th i {
+    color: #101011;
+    background: #f8f7f4aa
+}
+html.light .sa-meta p {
+    color: #101011
+}
+html.light .sa-meta small {
+    color: var(--mute)
+}

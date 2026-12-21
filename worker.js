@@ -587,6 +587,228 @@ async function moderateReview(req, env, action) {
   return plainPage('Deleted', '<p style="color:#a3a3ab">The review is gone from your site.</p>');
 }
 
+// ---- Stories: work updates Tanvir posts from /stories-admin/ ----
+// Everything lives in the STORIES KV store:
+//   list        the published stories, newest first (shown on the site)
+//   d:<id>      an upload in progress (kept 1 day)
+//   m:<id>:<n>  the photo or video, in parts of up to 20 MB (KV values can be at most 25 MB)
+//   p:<id>      a small poster picture for the round thumbnail
+// Only Tanvir can post: /stories-admin/ emails him a sign-in link (no password), and the link sets
+// a signed cookie for 30 days. Every change also has to come from this site (Origin check).
+const CHUNK = 20 * 1024 * 1024;
+const STORY_TYPES = {
+  'image/jpeg': 'image', 'image/webp': 'image', 'image/png': 'image',
+  'video/mp4': 'video', 'video/quicktime': 'video', 'video/webm': 'video',
+};
+const MAX_STORY = { image: 12 * 1024 * 1024, video: 95 * 1024 * 1024 };
+const MAX_STORIES = 40;
+const STORY_COOKIE = 'story_admin';
+const PUBLIC_STORY = s => ({ id: s.id, type: s.type, mime: s.mime, size: s.size, w: s.w, h: s.h, dur: s.dur, caption: s.caption, link: s.link, date: s.date, poster: !!s.poster, v: s.v || 1 });
+
+const storyList = async env => (await env.STORIES.get('list', 'json')) || [];
+const cleanId = v => (v || '').replace(/[^a-z0-9]/gi, '').slice(0, 32);
+const sameSite = req => { const o = req.headers.get('origin'); return !!o && ORIGINS.has(o); };
+
+async function storyAdmin(req, env) {
+  const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + STORY_COOKIE + '=(\\d+)\\.([a-f0-9]+)'));
+  if (!m) return false;
+  const exp = Number(m[1]);
+  return exp > Date.now() && m[2] === await sign(env, 'story-admin:' + exp);
+}
+const needAdmin = () => json({ ok: false, error: 'Please sign in again.' }, 401);
+
+async function stories(req, env, url) {
+  const path = url.pathname;
+  if (!env.STORIES) return json({ ok: false, error: 'Stories are not set up yet.' }, 503);
+
+  // ----- public -----
+  if (path === '/api/stories' && (req.method === 'GET' || req.method === 'HEAD')) {
+    const list = (await storyList(env)).map(PUBLIC_STORY);
+    return new Response(JSON.stringify({ ok: true, stories: list }), {
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache', ...SECURITY },
+    });
+  }
+  const media = path.match(/^\/api\/stories\/(media|poster)\/([a-z0-9]+)$/i);
+  if (media && (req.method === 'GET' || req.method === 'HEAD')) return storyMedia(req, env, media[1], cleanId(media[2]));
+
+  // ----- sign in -----
+  if (path === '/api/stories/me') return json({ ok: true, admin: await storyAdmin(req, env) });
+  if (path === '/api/stories/login' && req.method === 'POST') {
+    if (!sameSite(req)) return json({ ok: false, error: 'Not allowed' }, 403);
+    const ip = req.headers.get('cf-connecting-ip') || 'x';
+    if (await overLimit(ip, 'story-login') || await env.STORIES.get('login-sent')) {
+      return json({ ok: false, error: 'A link was sent a moment ago. Check your inbox, or try again in a minute.' }, 429);
+    }
+    await env.STORIES.put('login-sent', '1', { expirationTtl: 60 });
+    const exp = Date.now() + 30 * 60 * 1000;
+    const link = `${SITE}/api/stories/auth?e=${exp}&t=${await sign(env, 'story-login:' + exp)}`;
+    try {
+      await env.EMAIL.send({
+        from: { email: SENDER, name: 'Portfolio stories' },
+        to: OWNER,
+        subject: 'Your sign-in link for posting stories',
+        text: `Open this link to sign in and post stories on tanvirahmedshuvo.com:\n\n${link}\n\nIt works for 30 minutes. If you did not ask for it, ignore this email: nobody can sign in without it.`,
+        html: emailShell('Sign in to post stories',
+          `<p style="margin:0 0 16px">Tap the button to sign in on this device. You stay signed in for 30 days.</p>
+<p style="margin:0 0 16px"><a href="${link}" style="display:inline-block;background:#e8112d;color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px">Sign in &amp; post stories</a></p>
+<p style="margin:0;color:#7a7a82;font-size:13px">The link works for 30 minutes. If you did not ask for it, ignore this email: nobody can sign in without it.</p>`),
+      });
+    } catch (e) {
+      console.error('stories: login email failed', e && e.message);
+      return json({ ok: false, error: 'The email could not be sent. Please try again later.' }, 502);
+    }
+    return json({ ok: true });
+  }
+  if (path === '/api/stories/auth') {
+    const e = Number(url.searchParams.get('e')) || 0, t = url.searchParams.get('t') || '';
+    const valid = e > Date.now() && t === await sign(env, 'story-login:' + e);
+    if (!valid) return plainPage('Link not valid', '<p style="color:#a3a3ab">This sign-in link is out of date. Ask for a new one on the stories page.</p>', 400);
+    // Opening the link only shows a button, so mail scanners that open links do not sign anyone in.
+    if (req.method !== 'POST') {
+      return plainPage('Sign in', `<p style="color:#a3a3ab">Sign in on this device to post and delete stories.</p>
+<form method="post"><button style="margin-top:18px;background:#e8112d;color:#fff;border:0;border-radius:999px;padding:14px 26px;font:700 16px Inter,Arial,sans-serif;cursor:pointer">Sign in</button></form>`);
+    }
+    if (!sameSite(req)) return plainPage('Not allowed', '', 403);
+    const exp = Date.now() + 30 * 24 * 3600 * 1000;
+    const cookie = `${STORY_COOKIE}=${exp}.${await sign(env, 'story-admin:' + exp)}; Path=/api/stories; Max-Age=${30 * 24 * 3600}; HttpOnly; Secure; SameSite=Strict`;
+    return new Response(null, { status: 303, headers: { location: '/stories-admin/', 'set-cookie': cookie, 'cache-control': 'no-store', ...SECURITY } });
+  }
+  if (path === '/api/stories/logout' && req.method === 'POST') {
+    if (!sameSite(req)) return json({ ok: false, error: 'Not allowed' }, 403);
+    return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'set-cookie': `${STORY_COOKIE}=; Path=/api/stories; Max-Age=0; HttpOnly; Secure; SameSite=Strict`, ...SECURITY } });
+  }
+
+  // ----- posting (Tanvir only) -----
+  if (req.method !== 'POST' && req.method !== 'PUT') return json({ ok: false, error: 'Not found' }, 404);
+  if (!sameSite(req)) return json({ ok: false, error: 'Not allowed' }, 403);
+  if (!await storyAdmin(req, env)) return needAdmin();
+
+  if (path === '/api/stories/new') {
+    let b; try { b = await req.json(); } catch { return json({ ok: false, error: 'Bad request' }, 400); }
+    const type = STORY_TYPES[b.mime];
+    const size = Math.floor(Number(b.size) || 0);
+    if (!type) return json({ ok: false, error: 'Use a JPG, PNG or WebP photo, or an MP4, MOV or WebM video.' }, 400);
+    if (size <= 0 || size > MAX_STORY[type]) return json({ ok: false, error: type === 'video' ? 'The video is too big: keep it under 95 MB (about 1 minute).' : 'The photo is too big.' }, 400);
+    let link = clean(b.link, 300);
+    if (link && !/^https:\/\/[^\s<>"]+$/i.test(link)) return json({ ok: false, error: 'The link must start with https://' }, 400);
+    const id = Date.now().toString(36) + [...crypto.getRandomValues(new Uint8Array(5))].map(x => x.toString(16).padStart(2, '0')).join('');
+    const draft = {
+      id, type, mime: b.mime, size, chunks: Math.ceil(size / CHUNK),
+      w: Math.min(8000, Math.max(0, Math.round(Number(b.w) || 0))), h: Math.min(8000, Math.max(0, Math.round(Number(b.h) || 0))),
+      dur: type === 'video' ? Math.min(600, Math.max(0, Number(b.dur) || 0)) : 0,
+      caption: clean(b.caption, 220), link,
+    };
+    await env.STORIES.put('d:' + id, JSON.stringify(draft), { expirationTtl: 24 * 3600 });
+    return json({ ok: true, id, chunk: CHUNK, chunks: draft.chunks });
+  }
+  if (path === '/api/stories/upload' || path === '/api/stories/poster') {
+    const id = cleanId(url.searchParams.get('id'));
+    const draft = id && await env.STORIES.get('d:' + id, 'json');
+    if (!draft) return json({ ok: false, error: 'This upload has expired. Please start again.' }, 404);
+    const body = await req.arrayBuffer();
+    if (path === '/api/stories/poster') {
+      if (!body.byteLength || body.byteLength > 600 * 1024) return json({ ok: false, error: 'Poster too big' }, 400);
+      await env.STORIES.put('p:' + id, body);
+      draft.poster = true;
+      await env.STORIES.put('d:' + id, JSON.stringify(draft), { expirationTtl: 24 * 3600 });
+      return json({ ok: true });
+    }
+    const n = Math.floor(Number(url.searchParams.get('n')));
+    if (!(n >= 0 && n < draft.chunks)) return json({ ok: false, error: 'Bad part' }, 400);
+    const want = n < draft.chunks - 1 ? CHUNK : draft.size - CHUNK * (draft.chunks - 1);
+    if (body.byteLength !== want) return json({ ok: false, error: 'Part size does not match' }, 400);
+    await env.STORIES.put(`m:${id}:${n}`, body);
+    return json({ ok: true });
+  }
+  if (path === '/api/stories/publish') {
+    let b; try { b = await req.json(); } catch { return json({ ok: false, error: 'Bad request' }, 400); }
+    const id = cleanId(b.id);
+    const draft = id && await env.STORIES.get('d:' + id, 'json');
+    if (!draft) return json({ ok: false, error: 'This upload has expired. Please start again.' }, 404);
+    const parts = await env.STORIES.list({ prefix: `m:${id}:` });
+    if (parts.keys.length !== draft.chunks) return json({ ok: false, error: 'The upload is not complete. Please try again.' }, 400);
+    const story = { ...draft, date: new Date().toISOString() };
+    const list = [story, ...(await storyList(env))];
+    const kept = list.slice(0, MAX_STORIES);
+    await env.STORIES.put('list', JSON.stringify(kept));
+    await env.STORIES.delete('d:' + id);
+    for (const old of list.slice(MAX_STORIES)) await removeStoryFiles(env, old);
+    return json({ ok: true, story: PUBLIC_STORY(story) });
+  }
+  if (path === '/api/stories/delete') {
+    let b; try { b = await req.json(); } catch { return json({ ok: false, error: 'Bad request' }, 400); }
+    const id = cleanId(b.id);
+    const list = await storyList(env);
+    const story = list.find(s => s.id === id);
+    if (!story) return json({ ok: false, error: 'That story is already gone.' }, 404);
+    await env.STORIES.put('list', JSON.stringify(list.filter(s => s.id !== id)));
+    await removeStoryFiles(env, story);
+    return json({ ok: true });
+  }
+  if (path === '/api/stories/edit') {
+    let b; try { b = await req.json(); } catch { return json({ ok: false, error: 'Bad request' }, 400); }
+    const id = cleanId(b.id);
+    const link = clean(b.link, 300);
+    if (link && !/^https:\/\/[^\s<>"]+$/i.test(link)) return json({ ok: false, error: 'The link must start with https://' }, 400);
+    const list = await storyList(env);
+    const story = list.find(s => s.id === id);
+    if (!story) return json({ ok: false, error: 'That story is gone.' }, 404);
+    story.caption = clean(b.caption, 220); story.link = link;
+    await env.STORIES.put('list', JSON.stringify(list));
+    return json({ ok: true, story: PUBLIC_STORY(story) });
+  }
+  return json({ ok: false, error: 'Not found' }, 404);
+}
+
+async function removeStoryFiles(env, s) {
+  for (let n = 0; n < (s.chunks || 1); n++) await env.STORIES.delete(`m:${s.id}:${n}`);
+  await env.STORIES.delete('p:' + s.id);
+}
+
+// Serves a story's photo, video or poster. Videos support byte ranges (Safari needs them).
+async function storyMedia(req, env, kind, id) {
+  const list = await storyList(env);
+  const s = id && list.find(x => x.id === id);
+  if (!s) return notFound();
+  const base = { 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff', ...SECURITY };
+  if (kind === 'poster') {
+    const buf = s.poster && await env.STORIES.get('p:' + id, { type: 'arrayBuffer', cacheTtl: 86400 });
+    if (!buf) return notFound();
+    return new Response(req.method === 'HEAD' ? null : buf, { headers: { 'content-type': 'image/jpeg', 'content-length': String(buf.byteLength), ...base } });
+  }
+  const total = s.size;
+  const part = n => env.STORIES.get(`m:${id}:${n}`, { type: 'arrayBuffer', cacheTtl: 86400 });
+  const headers = { 'content-type': s.mime, 'accept-ranges': 'bytes', ...base };
+  const range = req.headers.get('range');
+  let start = 0, end = total - 1, status = 200;
+  if (range) {
+    const m = range.match(/^bytes=(\d*)-(\d*)$/);
+    if (!m || (m[1] === '' && m[2] === '')) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${total}`, ...SECURITY } });
+    if (m[1] === '') { start = Math.max(0, total - Number(m[2])); }
+    else { start = Number(m[1]); if (m[2] !== '') end = Math.min(total - 1, Number(m[2])); }
+    if (start >= total || start > end) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${total}`, ...SECURITY } });
+    // Answer at most one part per request; the browser asks for the rest.
+    end = Math.min(end, (Math.floor(start / CHUNK) + 1) * CHUNK - 1);
+    status = 206;
+    headers['content-range'] = `bytes ${start}-${end}/${total}`;
+  }
+  headers['content-length'] = String(end - start + 1);
+  if (req.method === 'HEAD') return new Response(null, { status, headers });
+  const first = Math.floor(start / CHUNK), last = Math.floor(end / CHUNK);
+  let n = first;
+  const stream = new ReadableStream({
+    async pull(ctrl) {
+      if (n > last) { ctrl.close(); return; }
+      const buf = await part(n);
+      if (!buf) { ctrl.error(new Error('missing part')); return; }
+      const off = n * CHUNK, from = Math.max(0, start - off), to = Math.min(buf.byteLength, end - off + 1);
+      ctrl.enqueue(new Uint8Array(buf, from, to - from));
+      n++;
+    },
+  });
+  return new Response(stream, { status, headers });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -603,6 +825,7 @@ export default {
     if (url.pathname === '/api/contact') return contact(req, env);
     if (url.pathname === '/api/subscribe') return subscribe(req, env);
     if (url.pathname === '/api/unsubscribe') return unsubscribe(req, env);
+    if (url.pathname === '/api/stories' || url.pathname.startsWith('/api/stories/')) return stories(req, env, url);
     if (url.pathname === '/api/reviews') return listReviews(env);
     if (url.pathname === '/api/review') return submitReview(req, env);
     if (url.pathname === '/api/review/approve') return moderateReview(req, env, 'approve');

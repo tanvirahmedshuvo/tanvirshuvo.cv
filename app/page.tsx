@@ -3,6 +3,7 @@ import Cursor from './components/Cursor';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Ribbons from './components/Ribbons';
+import Stories from './components/Stories';
 import Work from './components/Work';
 import Services from './components/Services';
 import Freelance from './components/Freelance';
@@ -97,6 +98,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Ribbons />
+        <Stories />
         <About />
         <Work />
         <Services />
