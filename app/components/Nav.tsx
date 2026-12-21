@@ -84,7 +84,7 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
             </ul>
             <motion.div className="menu-foot" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
               <a className="btn-pill" href={to('#contact')} onClick={e => go(e, '#contact')}>Start a project<span className="arr">↗</span></a>
-              <div className="menu-row"><LocalTime className="menu-clock" /><ThemeToggle /></div>
+              <div className="menu-row"><LocalTime className="menu-clock" /></div>
               <div className="menu-soc">
                 <a className="menu-mail" href={`mailto:${links.email}`}>Email</a>
                 <a href={links.upwork} target="_blank" rel="noopener">Upwork ↗</a>

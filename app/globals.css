@@ -1795,8 +1795,16 @@ html.light .theme-btn .tb-sun { opacity: 0; transform: translateY(-18px) rotate(
 html.light .theme-btn .tb-moon { opacity: 1; transform: none; }
 .menu-row { display: flex; align-items: center; gap: 10px; }
 .menu-row .theme-btn { width: 40px; height: 40px; }
-@media (max-width: 480px) { .nav-end > .theme-btn { display: none; } }
+/* (theme button stays visible on phones too) */
 /* smooth colour change while switching */
 html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: background-color .6s cubic-bezier(.4, 0, .2, 1), color .6s cubic-bezier(.4, 0, .2, 1), border-color .6s cubic-bezier(.4, 0, .2, 1), fill .6s cubic-bezier(.4, 0, .2, 1) !important; }
 /* circular theme wipe (View Transitions): no cross-fade, the new theme grows from the button */
 html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Small phones: logo stacks on two lines so music, theme and menu buttons all fit */
+@media (max-width: 430px) {
+  .logo { white-space: normal; max-width: 6.4em; font-size: 19px; line-height: 1.02; text-wrap: balance; padding-block: 4px; }
+  .nav-end { gap: 7px; }
+  .nav-end .snd, .nav-end .theme-btn, .burger { width: 42px; height: 42px; }
+  .burger span { top: 17px; left: 13px; right: 13px; }
+}
+@media (max-width: 340px) { .logo { font-size: 17px; } .nav-end { gap: 6px; } .nav-end .snd, .nav-end .theme-btn, .burger { width: 40px; height: 40px; } .burger span { top: 16px; left: 12px; right: 12px; } }
