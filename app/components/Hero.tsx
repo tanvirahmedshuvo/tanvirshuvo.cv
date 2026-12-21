@@ -132,7 +132,7 @@ export default function Hero() {
 
       <motion.div className="hero-me" style={{ x: meX, scale: meScale }}>
         <div className="scene">
-          <img className="in-up" src="/me-blazer.webp" alt="Portrait of Md Tanvir Ahmed Shuvo in a navy blazer" width={1600} height={1629}
+          <img className="in-up" src="/me-blazer-v2.webp" alt="Portrait of Md Tanvir Ahmed Shuvo in a navy blazer" width={1600} height={1629}
             fetchPriority="high" style={{ '--d': '0.15s' } as React.CSSProperties} />
           <Ring />
         </div>

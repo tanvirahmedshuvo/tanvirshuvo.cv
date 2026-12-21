@@ -44,7 +44,7 @@ const graph = {
       name: 'Md Tanvir Ahmed Shuvo',
       alternateName: 'Tanvir Shuvo',
       url: base + '/',
-      image: base + '/me-blazer.webp',
+      image: base + '/me-blazer-v2.webp',
       jobTitle: ['Motion Designer', 'Video Editor', 'Graphic Designer'],
       description: 'Motion designer and video editor in Dhaka, Bangladesh, making video ads, motion graphics, SaaS and product promos and short-form reels for clients worldwide.',
       worksFor: { '@type': 'Organization', name: 'SkyCommerce' },

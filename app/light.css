@@ -1730,8 +1730,10 @@ html.light .theme-btn {
     background: var(--glass);
     color: #101011
 }
-html.light .theme-btn:hover {
-    border-color: #10101140
+@media (hover: hover) {
+    html.light .theme-btn:hover {
+        border-color: #10101140
+    }
 }
 html.light .theme-btn:focus-visible {
     outline: 2px solid var(--accent)
@@ -1754,4 +1756,7 @@ html.light .hero .hi {
 }
 html.light .hero .hi i {
     background: var(--accent)
+}
+html.light .clock-flag {
+    box-shadow: 0 0 0 1px #1212170b, 0 2px 8px -2px #006a4e99
 }

@@ -9,7 +9,7 @@ const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   return [
-    { url: 'https://tanvirahmedshuvo.com/', lastModified, changeFrequency: 'monthly', priority: 1, images: ['https://tanvirahmedshuvo.com/me-blazer.webp', 'https://tanvirahmedshuvo.com/og.jpg'] },
+    { url: 'https://tanvirahmedshuvo.com/', lastModified, changeFrequency: 'monthly', priority: 1, images: ['https://tanvirahmedshuvo.com/me-blazer-v2.webp', 'https://tanvirahmedshuvo.com/og.jpg'] },
     { url: 'https://tanvirahmedshuvo.com/videos/', lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://tanvirahmedshuvo.com/reviews/', lastModified, changeFrequency: 'weekly', priority: 0.6 },
     ...[...works, ...reels].map(v => {

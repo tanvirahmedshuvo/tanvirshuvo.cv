@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 const photos = [
-  { src: '/photos/about-1-596a80db.webp', alt: 'Md Tanvir Ahmed Shuvo in a black suit and tie, hands clasped on a wooden desk, smiling at the camera' },
+  { src: '/photos/about-1-e8677277.webp', alt: 'Md Tanvir Ahmed Shuvo in a black suit and tie, hands clasped on a wooden desk, smiling at the camera' },
   { src: '/photos/about-2-7cec4222.webp', alt: 'Md Tanvir Ahmed Shuvo, motion designer and video editor, in a navy suit and white shirt' },
   { src: '/photos/about-3-c7679fcd.webp', alt: 'Md Tanvir Ahmed Shuvo in a navy checked blazer and black shirt, smiling' },
   { src: '/photos/about-4-bb143d18.webp', alt: 'Md Tanvir Ahmed Shuvo in a navy suit, hands in pockets, looking to the side' },

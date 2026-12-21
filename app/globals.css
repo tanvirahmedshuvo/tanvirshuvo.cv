@@ -23,7 +23,7 @@ body::after { /* film grain */
 ::selection { background: var(--red); color: #fff; }
 img, video { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; border-radius: 8px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; line-height: .92; letter-spacing: -.01em; }
 p { margin: 0 0 14px; max-width: 64ch; }
@@ -1786,7 +1786,7 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 /* light / dark switch (navbar; inside the menu on phones) */
 .theme-btn { position: relative; display: grid; place-items: center; width: 46px; height: 46px; flex: none; padding: 0; border-radius: 50%; border: 1px solid var(--line);
   background: var(--glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; cursor: pointer; overflow: hidden; transition: border-color .3s, background .3s, transform .3s var(--ease); }
-.theme-btn:hover { border-color: #ffffff40; transform: rotate(-12deg); }
+@media (hover: hover) { .theme-btn:hover { border-color: #ffffff40; transform: rotate(-12deg); } }
 .theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .theme-btn svg { position: absolute; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; transition: transform .5s var(--ease), opacity .3s; }
 .theme-btn .tb-moon { fill: currentColor; stroke: none; }
@@ -1821,5 +1821,17 @@ html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(roo
   font: 500 clamp(12px, 1vw, 15px)/1 var(--f-mono); letter-spacing: .3em; text-transform: uppercase; color: #ffffffd9; }
 .hero .hi i { flex: none; width: clamp(26px, 2.6vw, 44px); height: 2px; border-radius: 2px; background: var(--accent); }
 .hero h1 { letter-spacing: -.018em; }
-.hero h1 .ch.pre > span { font-size: .46em; vertical-align: top; margin-top: .14em; letter-spacing: .02em; }
+@media (max-width: 760px) { .hero h1 .ch.pre > span { font-size: .46em; vertical-align: top; margin-top: .14em; letter-spacing: .02em; } }
 @media (max-width: 760px) { .hero .hi { gap: 10px; letter-spacing: .28em; } }
+/* clock v3: Bangladesh flag + "BD time" label, blinking colon */
+.clock-flag { flex: none; width: 20px; height: 12px; border-radius: 2.4px; box-shadow: 0 0 0 1px #ffffff26, 0 2px 8px -2px #006a4e99; }
+.clock-colon { display: inline-block; margin: 0 .03em; animation: clock-colon 2s steps(1) infinite; }
+@keyframes clock-colon { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .clock-colon { animation: none; } }
+.glass-chips .gc-clock .clock-flag { width: 16px; height: 10px; }
+.glass-chips .gc-clock .clock-k { text-transform: none; }
+/* Phones: no grey tap rectangle; round buttons stay round and press in softly */
+html { -webkit-tap-highlight-color: transparent; }
+.snd, .theme-btn, .burger { transition: transform .2s cubic-bezier(.22, 1, .36, 1), border-color .3s, background-color .3s; }
+.snd:active, .theme-btn:active, .burger:active { transform: scale(.9); }
+.glass-chips .gc-clock .clock-k { font-family: var(--f-body); font-weight: 500; letter-spacing: 0; }
