@@ -7,7 +7,7 @@ const TYPES = {
   json: 'application/json', txt: 'text/plain; charset=utf-8', xml: 'application/xml',
   webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif',
   svg: 'image/svg+xml', ico: 'image/x-icon', avif: 'image/avif',
-  mp4: 'video/mp4', webm: 'video/webm', pdf: 'application/pdf',
+  mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', pdf: 'application/pdf',
   woff2: 'font/woff2', woff: 'font/woff',
 };
 const HIDDEN = new Set(['/worker.js', '/CNAME', '/README.md']);

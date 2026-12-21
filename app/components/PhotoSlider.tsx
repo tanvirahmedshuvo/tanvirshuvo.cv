@@ -6,7 +6,7 @@ const photos = [
   { src: '/photos/about-1-a0331d57.webp', alt: 'Md Tanvir Ahmed Shuvo, motion designer and video editor, in a navy suit and white shirt' },
   { src: '/photos/about-2-e62ccd4b.webp', alt: 'Md Tanvir Ahmed Shuvo in a navy checked blazer and black shirt, smiling' },
   { src: '/photos/about-3-c9324dcc.webp', alt: 'Md Tanvir Ahmed Shuvo in a navy suit and sunglasses' },
-  { src: '/photos/about-4-753a4596.webp', alt: 'Md Tanvir Ahmed Shuvo in a green panjabi, hands clasped on a desk, smiling at the camera' },
+  { src: '/photos/about-4-596a80db.webp', alt: 'Md Tanvir Ahmed Shuvo in a black suit and tie, hands clasped on a wooden desk, smiling at the camera' },
 ];
 const DELAY = 4500;
 

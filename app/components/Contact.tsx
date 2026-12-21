@@ -35,6 +35,7 @@ export default function Contact() {
       <footer className="foot">
         <span>© {new Date().getFullYear()} Md Tanvir Ahmed Shuvo</span>
         <span>Motion design &amp; video editing · Dhaka, Bangladesh</span>
+        <span className="foot-credit">Music: “Spring Flowers” by <a href="https://keysofmoon.bandcamp.com/track/spring-flowers" target="_blank" rel="noopener noreferrer">Keys of Moon</a></span>
         <a href="#top">Back to top ↑</a>
       </footer>
     </section>
