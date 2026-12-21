@@ -95,7 +95,9 @@ export const showreel = {
   slug: 'showreel', title: 'Showreel 2026', client: 'Md Tanvir Ahmed Shuvo', cat: 'saas' as const,
   blurb: 'A 32-second promo of my portfolio: kinetic type, UI animation and SaaS-style motion design.',
   tags: ['Showreel', 'Motion graphics', 'Kinetic type'], length: '0:32',
-  poster: '/work/showreel.webp', src: '/work/showreel.mp4', date: '2026-12-21',
+  poster: '/work/showreel.webp', src: '/work/showreel.mp4',
+  /** 9:16 cut shown to phone visitors */
+  posterV: '/work/showreel-9x16.webp', srcV: '/work/showreel-9x16.mp4', date: '2026-12-21',
 };
 
 export type WorkItem = {

@@ -96,7 +96,7 @@ export default function Hero() {
     mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5);
   };
   const lines = ['Md Tanvir', 'Ahmed Shuvo'];
-  const [reel, setReel] = useState(false);
+  const [reel, setReel] = useState<false | 'h' | 'v'>(false);
 
   return (
     <section className="hero" id="top" ref={ref} onPointerMove={onMove}>
@@ -141,7 +141,7 @@ export default function Hero() {
           <p className="tagline">Motion that grabs attention.<br />Edits that keep it.</p>
           <div className="hero-btns">
             <a className="btn-pill" href="#contact">Start a project<span className="arr">↗</span></a>
-            <button type="button" className="btn-reel" onClick={() => setReel(true)} data-cursor="Play" aria-label="Watch my 32-second showreel">
+            <button type="button" className="btn-reel" onClick={() => setReel(matchMedia('(max-width: 760px) and (orientation: portrait)').matches ? 'v' : 'h')} data-cursor="Play" aria-label="Watch my 32-second showreel">
               <span className="btn-reel-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
               Watch reel<span className="btn-reel-t">0:32</span>
             </button>
@@ -161,7 +161,7 @@ export default function Hero() {
           <div className="glass-chips"><span><i className="rec" />REC <Timecode /></span><span>Dhaka · Remote</span></div>
         </aside>
       </div>
-      <AnimatePresence>{reel && <Player key="reel" item={showreel} onClose={() => setReel(false)} />}</AnimatePresence>
+      <AnimatePresence>{reel && <Player key="reel" vertical={reel === 'v'} item={reel === 'v' ? { ...showreel, src: showreel.srcV, poster: showreel.posterV } : showreel} onClose={() => setReel(false)} />}</AnimatePresence>
     </section>
   );
 }
