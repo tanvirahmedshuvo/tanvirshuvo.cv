@@ -19,6 +19,18 @@ export function generateStaticParams() {
   return all.map(v => ({ slug: v.item.slug }));
 }
 
+function fit(text: string, max = 156) {
+  let out = '';
+  for (const sentence of text.match(/[^.!?]+[.!?]+/g) ?? [text]) {
+    if ((out + sentence).trim().length > max) break;
+    out += sentence;
+  }
+  out = out.trim();
+  if (out) return out;
+  const cut = text.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:\s]+$/, '') + '…';
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const v = find((await params).slug);
   if (!v) return {};
@@ -27,7 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // Google shows about 60 characters of a title, so use the longest version that fits.
   const name = `${item.title}: ${item.client}`;
   const title = { absolute: [`${name} | ${item.tags[0]} by Tanvir Shuvo`, `${name} | Tanvir Shuvo`, `${item.title} | ${item.tags[0]} by Tanvir Shuvo`, `${item.title} | Tanvir Shuvo`].find(t => t.length <= 62) ?? `${item.title} | Tanvir Shuvo` };
-  const description = `${item.blurb} Made by motion designer and video editor Md Tanvir Ahmed Shuvo.`;
+  // Google shows about 155 characters of a description: keep whole sentences that fit.
+  const description = [`${item.blurb} Made by motion designer and video editor Md Tanvir Ahmed Shuvo.`, `${item.blurb} By Tanvir Shuvo.`, item.blurb].find(d => d.length <= 158) ?? fit(item.blurb);
   return {
     title,
     description,

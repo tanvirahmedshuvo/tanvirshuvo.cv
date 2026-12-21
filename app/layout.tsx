@@ -9,7 +9,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['500'], variable: '--
 const GA_ID = 'G-YLQ15YN16W';
 
 const desc =
-  'Freelance motion designer & video editor in Dhaka, Bangladesh: video ads, motion graphics, SaaS promos and reels for clients worldwide. 100% Job Success on Upwork.';
+  'Freelance motion designer & video editor in Dhaka: video ads, motion graphics, SaaS promos and reels for clients worldwide. 100% Job Success on Upwork.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tanvirahmedshuvo.com'),

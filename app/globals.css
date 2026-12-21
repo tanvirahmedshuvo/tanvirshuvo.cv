@@ -1739,3 +1739,4 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 .vf-thumbs button img { object-position: 50% 12%; transform: scale(1.7); transform-origin: 50% 10%; }
 .vf-rec { left: 46px; top: 14px; padding: 0; height: 24px; background: none; border: 0; backdrop-filter: none; font-size: 10.5px; text-shadow: 0 1px 6px #000c; }
 .vf-rec b { color: #d6d6dc; }
+.vf-rec { font-size: 12px; }
