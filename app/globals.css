@@ -1740,3 +1740,5 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 .vf-rec { left: 46px; top: 14px; padding: 0; height: 24px; background: none; border: 0; backdrop-filter: none; font-size: 10.5px; text-shadow: 0 1px 6px #000c; }
 .vf-rec b { color: #d6d6dc; }
 .vf-rec { font-size: 12px; }
+/* phones and tablets have no hover: show the work thumbnails in colour */
+@media (hover: none) { .card-media img { filter: none; } }
