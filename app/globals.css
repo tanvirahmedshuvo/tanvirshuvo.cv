@@ -1657,19 +1657,18 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
   .sec h2 { line-height: 1.04; }
 }
 
-/* ---- FAQ: side card fills the left column on wide screens ---- */
-.faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+/* ---- FAQ: heading + intro on the left (sticky), questions on the right ---- */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); align-items: start; }
 .faq-grid .faq-list { max-width: none; margin-left: 0; }
-.faq-side-wrap { position: sticky; top: 110px; }
-.faq-side { padding: clamp(24px, 2.4vw, 34px); border: 1px solid #ffffff1f; border-radius: 22px; background: radial-gradient(120% 80% at 0% 0%, #e8112d1f, transparent 60%), #ffffff06; }
-.faq-side-k { margin: 0 0 14px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
-.faq-side-t { margin: 0 0 26px; color: #c9c9cf; font-size: 16px; line-height: 1.7; }
-.faq-side-facts { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 0; border-top: 1px solid #ffffff14; }
-.faq-side-facts li { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid #ffffff14; }
-.faq-side-facts b { min-width: 3.2ch; font: 400 clamp(30px, 2.6vw, 40px)/1 var(--display); color: #fff; }
-.faq-side-facts span { color: #b9b9c0; font-size: 14.5px; }
-.faq-side-q { margin: 0 0 14px; font: 400 clamp(22px, 1.9vw, 28px)/1.1 var(--display); text-transform: uppercase; }
+.faq-intro { position: sticky; top: 120px; }
+.faq-intro h2 { font-size: clamp(52px, 5.6vw, 92px); line-height: .98; margin-bottom: 28px; }
+.faq-lead { margin: 0 0 40px; max-width: 38ch; color: #b9b9c0; font-size: 17px; line-height: 1.7; }
+.faq-ask { display: grid; justify-items: start; gap: 16px; padding-top: 28px; border-top: 1px solid #ffffff1a; }
+.faq-ask span { font: 400 clamp(22px, 1.8vw, 28px)/1.1 var(--display); text-transform: uppercase; }
 @media (max-width: 960px) {
-  .faq-grid { grid-template-columns: 1fr; }
-  .faq-side-wrap { position: static; order: 2; }
+  .faq-grid { grid-template-columns: 1fr; gap: 36px; }
+  .faq-intro { position: static; }
+  .faq-intro h2 { font-size: clamp(40px, 12vw, 60px); margin-bottom: 18px; }
+  .faq-lead { margin-bottom: 0; }
+  .faq-ask { display: none; }
 }
