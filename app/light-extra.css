@@ -1,0 +1,7 @@
+/* Light version: hand-tuned on top of the generated light.css. Only active with <html class="light">. */
+html.light { --black: #f4f2ee; --black2: #ffffff; color-scheme: light; }
+html.light body { background: #f4f2ee; color: #141416; }
+
+/* Hand-tuned contrast fixes for light mode */
+html.light .rv-src { color: #127a00; border-color: #14a80055; }
+html.light .edu-deg-k, html.light .flx-title { color: #c40e26; }

@@ -1766,3 +1766,35 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
   .glass-chips .gc-clock .clock-t { font-size: inherit; font-weight: 600; }
   .glass-chips .gc-clock .clock-k { font-size: inherit; letter-spacing: .02em; text-transform: none; color: inherit; }
 }
+
+/* clock v2: label over time, site fonts, red pulse, exact centring */
+.clock { gap: 11px; padding: 0 18px 0 15px; line-height: 1; }
+.clock-dot { flex: none; width: 8px; height: 8px; background: var(--accent); box-shadow: 0 0 0 0 #e8112d99; animation: clock-pulse 2.4s infinite; }
+@keyframes clock-pulse { 0% { box-shadow: 0 0 0 0 #e8112d99; } 70%, 100% { box-shadow: 0 0 0 8px #e8112d00; } }
+.clock-txt { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.clock-k { display: block; font-size: 9.5px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.clock-k b { font-weight: 400; color: #ffffff59; }
+.clock-t { display: block; font: 500 19px/.9 var(--display); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+.clock:hover { border-color: #ffffff40; }
+/* hero card chip (phones) and menu: one line */
+.glass-chips .gc-clock .clock-txt { flex-direction: row; align-items: center; gap: 6px; }
+.glass-chips .gc-clock .clock-k b { display: none; }
+.glass-chips .gc-clock .clock-t { font: 600 12px/1 var(--f-body); letter-spacing: 0; }
+.glass-chips .gc-clock .clock-dot { width: 7px; height: 7px; }
+.menu-clock { padding: 0 18px 0 15px; }
+
+/* light / dark switch (navbar; inside the menu on phones) */
+.theme-btn { position: relative; display: grid; place-items: center; width: 46px; height: 46px; flex: none; padding: 0; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; cursor: pointer; overflow: hidden; transition: border-color .3s, background .3s, transform .3s var(--ease); }
+.theme-btn:hover { border-color: #ffffff40; transform: rotate(-12deg); }
+.theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-btn svg { position: absolute; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; transition: transform .5s var(--ease), opacity .3s; }
+.theme-btn .tb-moon { fill: currentColor; stroke: none; }
+.theme-btn .tb-moon { opacity: 0; transform: translateY(18px) rotate(-40deg); }
+html.light .theme-btn .tb-sun { opacity: 0; transform: translateY(-18px) rotate(90deg); }
+html.light .theme-btn .tb-moon { opacity: 1; transform: none; }
+.menu-row { display: flex; align-items: center; gap: 10px; }
+.menu-row .theme-btn { width: 40px; height: 40px; }
+@media (max-width: 480px) { .nav-end > .theme-btn { display: none; } }
+/* smooth colour change while switching */
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease !important; }

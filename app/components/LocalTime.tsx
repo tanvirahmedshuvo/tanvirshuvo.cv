@@ -20,8 +20,10 @@ export default function LocalTime({ className = '' }: { className?: string }) {
   return (
     <span className={`clock ${className}`} title={`Local time in Dhaka, Bangladesh (GMT+6)${diff ? ' · ' + diff : ''}`}>
       <i className="clock-dot" aria-hidden="true" />
-      <span className="clock-k mono">Dhaka</span>
-      <time className="clock-t" suppressHydrationWarning aria-label={now ? `Local time in Dhaka: ${now}` : undefined}>{now ?? '--:--'}</time>
+      <span className="clock-txt">
+        <span className="clock-k mono">Dhaka<b aria-hidden="true"> · GMT+6</b></span>
+        <time className="clock-t" suppressHydrationWarning aria-label={now ? `Local time in Dhaka: ${now}` : undefined}>{now ?? '--:--'}</time>
+      </span>
     </span>
   );
 }
