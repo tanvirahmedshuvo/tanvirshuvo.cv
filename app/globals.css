@@ -1656,3 +1656,20 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
   .head-row { gap: 22px; margin-bottom: 44px; }
   .sec h2 { line-height: 1.04; }
 }
+
+/* ---- FAQ: side card fills the left column on wide screens ---- */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+.faq-grid .faq-list { max-width: none; margin-left: 0; }
+.faq-side-wrap { position: sticky; top: 110px; }
+.faq-side { padding: clamp(24px, 2.4vw, 34px); border: 1px solid #ffffff1f; border-radius: 22px; background: radial-gradient(120% 80% at 0% 0%, #e8112d1f, transparent 60%), #ffffff06; }
+.faq-side-k { margin: 0 0 14px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.faq-side-t { margin: 0 0 26px; color: #c9c9cf; font-size: 16px; line-height: 1.7; }
+.faq-side-facts { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 0; border-top: 1px solid #ffffff14; }
+.faq-side-facts li { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid #ffffff14; }
+.faq-side-facts b { min-width: 3.2ch; font: 400 clamp(30px, 2.6vw, 40px)/1 var(--display); color: #fff; }
+.faq-side-facts span { color: #b9b9c0; font-size: 14.5px; }
+.faq-side-q { margin: 0 0 14px; font: 400 clamp(22px, 1.9vw, 28px)/1.1 var(--display); text-transform: uppercase; }
+@media (max-width: 960px) {
+  .faq-grid { grid-template-columns: 1fr; }
+  .faq-side-wrap { position: static; order: 2; }
+}
