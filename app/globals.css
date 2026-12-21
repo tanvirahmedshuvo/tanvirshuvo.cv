@@ -1696,3 +1696,46 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 @keyframes reel-ping { 0% { opacity: .9; transform: scale(.9); } 70%, 100% { opacity: 0; transform: scale(1.5); } }
 @media (prefers-reduced-motion: reduce) { .btn-reel-ic::after { animation: none; } }
 .foot-credit { color: var(--mute); } .foot-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* about photos: camera viewfinder (replaces the tilted-card slider) */
+.pslider.vf { width: 100%; max-width: 440px; }
+.pslider.vf::before { content: none; }
+.vf-frame { position: relative; aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; isolation: isolate; touch-action: pan-y;
+  background: #0c0b0d; border: 1px solid var(--line); box-shadow: 0 50px 90px -50px #e8112d59, 0 30px 60px -30px #000; }
+.vf-frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: grab; user-select: none; }
+.vf-frame > img:active { cursor: grabbing; }
+.vf-frame::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(transparent, #0a0a0bd9); pointer-events: none; z-index: 1; }
+.vf-corners { position: absolute; inset: 16px; z-index: 2; pointer-events: none; }
+.vf-corners i { position: absolute; width: 22px; height: 22px; border: 0 solid #ffffffb3; }
+.vf-corners i:nth-child(1) { left: 0; top: 0; border-width: 2px 0 0 2px; border-top-left-radius: 8px; }
+.vf-corners i:nth-child(2) { right: 0; top: 0; border-width: 2px 2px 0 0; border-top-right-radius: 8px; }
+.vf-corners i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; opacity: 0; }
+.vf-corners i:nth-child(4) { right: 0; bottom: 0; border-width: 0 2px 2px 0; border-bottom-right-radius: 8px; opacity: 0; }
+.vf-rec { position: absolute; left: 30px; top: 28px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 999px;
+  background: #0a0a0bb3; backdrop-filter: blur(8px); border: 1px solid #ffffff1f; font-size: 11px; letter-spacing: .08em; color: #fff; }
+.vf-rec i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: vf-blink 1.6s steps(1) infinite; }
+.vf-rec b { font-weight: 500; color: #b9b9c0; }
+@keyframes vf-blink { 50% { opacity: .15; } }
+.vf-bar { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px; border-radius: 18px; background: #0a0a0b99; backdrop-filter: blur(12px); border: 1px solid #ffffff1f; }
+.vf-thumbs { display: flex; gap: 6px; }
+.vf-thumbs button { position: relative; width: 36px; height: 45px; padding: 0; border: 0; border-radius: 9px; overflow: hidden; background: #1a1a1d; opacity: .5;
+  outline: 1px solid #ffffff26; outline-offset: -1px; transition: opacity .3s, transform .3s var(--ease); }
+.vf-thumbs button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vf-thumbs button:hover { opacity: .85; transform: translateY(-2px); }
+.vf-thumbs button.on { opacity: 1; outline: 2px solid var(--accent); }
+.vf-thumbs button:focus-visible { outline: 2px solid #fff; }
+.vf-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent); transform-origin: left; animation: ps-fill linear forwards; }
+.vf-fill.hold { animation: none; transform: scaleX(1); }
+.vf-arrows { display: flex; gap: 6px; }
+.vf-arrows button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #ffffff33; background: #ffffff0f; color: #fff; font-size: 15px;
+  transition: background .3s, color .3s, transform .3s var(--ease); }
+.vf-arrows button:hover { background: #fff; color: #0a0a0b; transform: scale(1.06); }
+@media (max-width: 860px) { .pslider.vf { margin: 0 auto 28px; max-width: 420px; } }
+@media (max-width: 360px) { .vf-thumbs button { width: 32px; height: 40px; } .vf-arrows button { width: 34px; height: 34px; } }
+@media (prefers-reduced-motion: reduce) { .vf-rec i { animation: none; } }
+.vf-rec { left: 48px; top: 20px; }
+.vf-frame { box-shadow: 0 40px 70px -45px #e8112d33, 0 30px 60px -30px #000; }
+.vf-thumbs button img { object-position: 50% 12%; transform: scale(1.7); transform-origin: 50% 10%; }
+.vf-rec { left: 46px; top: 14px; padding: 0; height: 24px; background: none; border: 0; backdrop-filter: none; font-size: 10.5px; text-shadow: 0 1px 6px #000c; }
+.vf-rec b { color: #d6d6dc; }

@@ -25,38 +25,36 @@ export default function PhotoSlider() {
   }, [i, paused, reduce, go]);
 
   return (
-    <div className="pslider" role="region" aria-roledescription="carousel" aria-label="Photos of Md Tanvir Ahmed Shuvo"
+    <div className="pslider vf" role="region" aria-roledescription="carousel" aria-label="Photos of Md Tanvir Ahmed Shuvo"
       onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
       onKeyDown={e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); }}>
-      <div className="ps-frame">
+      <div className="vf-frame">
         {/* preload the others so slides change instantly */}
         {photos.map(p => <link key={p.src} rel="preload" as="image" href={p.src} />)}
-        <AnimatePresence initial={false} custom={dir}>
+        <AnimatePresence initial={false}>
           <motion.img key={i} src={photos[i].src} alt={photos[i].alt} width={960} height={1200} draggable={false}
-            custom={dir}
-            variants={{
-              enter: (d: number) => ({ x: reduce ? 0 : `${d * 100}%`, scale: 1.08, opacity: reduce ? 0 : 1 }),
-              show: { x: '0%', scale: 1, opacity: 1 },
-              exit: (d: number) => ({ x: reduce ? 0 : `${d * -30}%`, scale: 0.94, opacity: 0 }),
-            }}
-            initial="enter" animate="show" exit="exit"
-            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-            drag="x" dragDirectionLock dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25}
+            initial={{ opacity: 0, scale: reduce ? 1 : 1.07 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
+            transition={{ opacity: { duration: 0.9, ease: 'easeInOut' }, scale: { duration: 4.6, ease: [0.16, 1, 0.3, 1] } }}
+            drag="x" dragDirectionLock dragConstraints={{ left: 0, right: 0 }} dragElastic={0.15}
             onDragEnd={(_, info) => { if (info.offset.x < -60) go(1); else if (info.offset.x > 60) go(-1); }} />
         </AnimatePresence>
-        <span className="ps-count mono" aria-live="polite">{String(i + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}</span>
-        <div className="ps-arrows">
-          <button onClick={() => go(-1)} aria-label="Previous photo">←</button>
-          <button onClick={() => go(1)} aria-label="Next photo">→</button>
+        <span className="vf-corners" aria-hidden="true"><i /><i /><i /><i /></span>
+        <span className="vf-rec mono" aria-live="polite"><i aria-hidden="true" />REC <b>{String(i + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}</b></span>
+        <div className="vf-bar">
+          <div className="vf-thumbs" role="tablist" aria-label="Choose photo">
+            {photos.map((p, n) => (
+              <button key={p.src} role="tab" aria-selected={n === i} aria-label={`Photo ${n + 1}`} onClick={() => to(n)} className={n === i ? 'on' : ''}>
+                <img src={p.src} alt="" width={36} height={45} loading="lazy" />
+                {n === i && !reduce && <span key={`${i}-${paused}`} className={`vf-fill${paused ? ' hold' : ''}`} style={{ animationDuration: `${DELAY}ms` }} />}
+              </button>
+            ))}
+          </div>
+          <div className="vf-arrows">
+            <button onClick={() => go(-1)} aria-label="Previous photo">←</button>
+            <button onClick={() => go(1)} aria-label="Next photo">→</button>
+          </div>
         </div>
-      </div>
-      <div className="ps-dots" role="tablist" aria-label="Choose photo">
-        {photos.map((p, n) => (
-          <button key={p.src} role="tab" aria-selected={n === i} aria-label={`Photo ${n + 1}`} onClick={() => to(n)} className={n === i ? 'on' : ''}>
-            {n === i && !reduce && <span key={`${i}-${paused}`} className={`ps-fill${paused ? ' hold' : ''}`} style={{ animationDuration: `${DELAY}ms` }} />}
-          </button>
-        ))}
       </div>
     </div>
   );
