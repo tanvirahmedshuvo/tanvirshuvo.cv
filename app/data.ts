@@ -3,7 +3,7 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/shuvo-2b5046200',
   github: 'https://github.com/tanvirahmedshuvo',
   drive: 'https://drive.google.com/drive/folders/1H7ge1ZLA7cAHyEKePxEFjhUFHJQSznrO',
-  email: 'tanvir.ahmed96421@gmail.com',
+  email: 'service@tanvirahmedshuvo.com',
 };
 
 export const rotating = ['brands', 'products', 'stories', 'pixels'];
