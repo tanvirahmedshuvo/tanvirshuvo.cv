@@ -7,3 +7,12 @@ html.light .rv-src { color: #127a00; border-color: #14a80055; }
 html.light .edu-deg-k, html.light .flx-title { color: #c40e26; }
 /* In light mode work thumbnails show in colour (the grey look only suits the dark site) */
 html.light .card-media img { filter: none; }
+
+/* Fresher accent surfaces: white to soft rose instead of dusty pink */
+html.light .flx { background: radial-gradient(90% 120% at 0% 0%, #ffe4e8 0%, transparent 55%), linear-gradient(150deg, #ffffff, #fdf4f3 70%); border-color: #e8112d2e; box-shadow: 0 40px 80px -50px #e8112d55; }
+html.light .flx-glow { background: radial-gradient(closest-side, #e8112d2e, transparent); }
+html.light .edu-badge { background: linear-gradient(165deg, #fff0f2, #ffffff 80%); border-color: #e8112d2e; }
+html.light .faq-item[open] { background: linear-gradient(160deg, #fff0f2, #ffffff 80%); border-color: #e8112d40; }
+/* Showcase and the videos-page film strip in colour on the light page */
+html.light .reel > img { filter: none; }
+html.light .film-frame img { filter: brightness(.95); }

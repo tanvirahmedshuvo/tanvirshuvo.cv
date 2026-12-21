@@ -400,7 +400,7 @@ html.light .ring-card {
     box-shadow: 0 10px 30px -10px #12121738
 }
 html.light .hero-me img {
-    filter: drop-shadow(0 30px 60px #1212172d)
+    filter: drop-shadow(0 40px 36px #1212172d)
 }
 html.light .hero-glow {
     background: radial-gradient(closest-side, #e8112d40, #e8112d14 45%, transparent 75%)
@@ -1748,4 +1748,10 @@ html.light .theme-btn .tb-moon {
     html.light .logo-mark i {
         color: var(--accent)
     }
+}
+html.light .hero .hi {
+    color: #101011d9
+}
+html.light .hero .hi i {
+    background: var(--accent)
 }

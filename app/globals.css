@@ -334,7 +334,7 @@ h1, h2, h3 { line-height: 1; padding-bottom: .06em; }
 /* photo sits in front of the big name, buttons and copy stay on top */
 .hero-name { z-index: 1; }
 .hero-me { z-index: 2; }
-.hero-me img { filter: drop-shadow(0 30px 60px #000c); }
+.hero-me img { filter: drop-shadow(0 40px 36px #000c); } /* shadow falls down only: no cut-off line above the head */
 .hero::after { z-index: 3; }
 .hero-bottom { z-index: 4; }
 .hero-glow { background: radial-gradient(closest-side, #e8112d40, #e8112d14 45%, transparent 75%); }
@@ -1811,6 +1811,15 @@ html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(roo
 .logo-mark { display: none; }
 @media (max-width: 430px) {
   .logo-full { display: none; }
+  .logo { display: inline-flex; align-items: center; min-width: 48px; min-height: 44px; }
   .logo-mark { display: inline-block; font: 600 30px/1 var(--display); letter-spacing: .01em; }
   .logo-mark i { font-style: normal; color: var(--accent); }
 }
+/* Hero name typography: eyebrow lined up with the name, smaller "Md" prefix, tighter tracking */
+.hero-name .hn-lock { display: inline-block; text-align: left; }
+.hero .hi { display: flex; align-items: center; gap: 14px; padding-left: .06em; margin: 0 0 clamp(12px, 1.3vw, 20px);
+  font: 500 clamp(12px, 1vw, 15px)/1 var(--f-mono); letter-spacing: .3em; text-transform: uppercase; color: #ffffffd9; }
+.hero .hi i { flex: none; width: clamp(26px, 2.6vw, 44px); height: 2px; border-radius: 2px; background: var(--accent); }
+.hero h1 { letter-spacing: -.018em; }
+.hero h1 .ch.pre > span { font-size: .46em; vertical-align: top; margin-top: .14em; letter-spacing: .02em; }
+@media (max-width: 760px) { .hero .hi { gap: 10px; letter-spacing: .28em; } }

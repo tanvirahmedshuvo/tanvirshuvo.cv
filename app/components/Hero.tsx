@@ -111,12 +111,13 @@ export default function Hero() {
       </div>
 
       <motion.div className="hero-name" style={{ y: nameY, x: nameX }}>
-        <span className="hi in-fade" style={{ '--d': '0.3s' } as React.CSSProperties}>Hi, I am</span>
+        <div className="hn-lock">
+        <span className="hi in-fade" style={{ '--d': '0.3s' } as React.CSSProperties}><i aria-hidden="true" />Hi, I am</span>
         <h1 aria-label="Md Tanvir Ahmed Shuvo, motion designer and video editor">
           {lines.map((line, li) => (
             <span className="nl" key={line} aria-hidden="true">
               {line.split('').map((c, i) => (
-                <span className="ch" key={i}>
+                <span className={li === 0 && i < 3 ? 'ch pre' : 'ch'} key={i}>
                   <span className="in-rise" style={{ '--d': `${0.05 + (li * 9 + i) * 0.025}s` } as React.CSSProperties}>
                     {c === ' ' ? '\u00a0' : c}
                   </span>
@@ -126,6 +127,7 @@ export default function Hero() {
             </span>
           ))}
         </h1>
+        </div>
       </motion.div>
 
       <motion.div className="hero-me" style={{ x: meX, scale: meScale }}>
