@@ -1,5 +1,30 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
+
+/** Switch the theme. With an origin point, the new theme spreads out from it in a circle. */
+function apply(next: boolean, save: boolean, from: { x: number; y: number } | null) {
+  const html = document.documentElement;
+  if (save) { try { localStorage.setItem('theme', next ? 'light' : 'dark'); } catch {} }
+  if (html.classList.contains('light') === next) return;
+  const swap = () => { html.classList.toggle('light', next); html.style.colorScheme = next ? 'light' : 'dark'; };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> } };
+  if (from && doc.startViewTransition && !reduce) {
+    const rad = Math.hypot(Math.max(from.x, innerWidth - from.x), Math.max(from.y, innerHeight - from.y));
+    html.classList.add('theme-vt');
+    const vt = doc.startViewTransition(swap);
+    vt.ready.then(() => {
+      html.animate({ clipPath: [`circle(0px at ${from.x}px ${from.y}px)`, `circle(${rad}px at ${from.x}px ${from.y}px)`] },
+        { duration: 750, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(() => {});
+    vt.finished.finally(() => html.classList.remove('theme-vt'));
+    return;
+  }
+  // Fallback (older browsers): a soft colour fade
+  if (!reduce) html.classList.add('theme-anim');
+  swap();
+  window.setTimeout(() => html.classList.remove('theme-anim'), 700);
+}
 
 /** One button to switch between the dark site (default) and the light version. The choice is remembered. */
 export default function ThemeToggle() {
@@ -15,16 +40,19 @@ export default function ThemeToggle() {
     sync();
     const mo = new MutationObserver(sync);
     mo.observe(html, { attributes: true, attributeFilter: ['class'] });
-    return () => mo.disconnect();
+    // No choice saved yet: follow the device theme, also when it changes (e.g. auto dark at night).
+    const mq = matchMedia('(prefers-color-scheme: light)');
+    const onSys = () => {
+      let saved: string | null = null;
+      try { saved = localStorage.getItem('theme'); } catch {}
+      if (!saved) apply(mq.matches, false, null);
+    };
+    mq.addEventListener('change', onSys);
+    return () => { mo.disconnect(); mq.removeEventListener('change', onSys); };
   }, []);
-  const toggle = () => {
-    const html = document.documentElement;
-    const next = !html.classList.contains('light');
-    html.classList.add('theme-anim');
-    html.classList.toggle('light', next);
-    html.style.colorScheme = next ? 'light' : 'dark';
-    try { localStorage.setItem('theme', next ? 'light' : 'dark'); } catch {}
-    window.setTimeout(() => html.classList.remove('theme-anim'), 500);
+  const toggle = (e: MouseEvent<HTMLButtonElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    apply(!document.documentElement.classList.contains('light'), true, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
   };
   return (
     <button type="button" className="theme-btn" onClick={toggle} aria-pressed={light}

@@ -32,13 +32,17 @@ const toRgb = ({ h, s, l }) => {
 };
 const out = ({ r, g, b }, a) => '#' + [r, g, b, ...(a < 1 ? [a] : [])].map(v => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join('');
 
-function mapColor(token, shadow) {
+function mapColor(token, shadow, surface) {
   const c = hex(token), hsl = toHsl(c);
+  // see-through white card fills (glass) become clean white surfaces, not grey film
+  if (surface && hsl.s < 0.2 && hsl.l > 0.85 && c.a < 0.35) return out({ r: 1, g: 1, b: 1 }, Math.min(1, 0.55 + c.a * 6));
   // shadows: black stays black but softer; white glows become soft dark shadows
   if (shadow) {
-    if (hsl.s < 0.2) return out({ r: 0.07, g: 0.07, b: 0.09 }, Math.min(1, c.a * (hsl.l < 0.5 ? 0.35 : 0.5)));
+    if (hsl.s < 0.2) return out({ r: 0.07, g: 0.07, b: 0.09 }, Math.min(1, c.a * (hsl.l < 0.5 ? 0.22 : 0.3)));
     return token; // coloured (red) glows stay
   }
+  // raised dark surfaces (cards, panels) sit above the page, so in light mode they become white
+  if (surface && hsl.s < 0.2 && hsl.l > 0.055 && hsl.l < 0.25) return out(toRgb({ h: 40, s: 0.2, l: Math.min(1, 0.975 + (hsl.l - 0.055) * 0.4) }), c.a);
   if (hsl.s < 0.2) {
     // neutral: flip lightness (dark background -> warm off-white, white text -> near-black)
     const l = 0.965 - 0.9 * hsl.l;
@@ -53,10 +57,11 @@ function mapColor(token, shadow) {
 const COLOR = /#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3,4}\b/g;
 const NAMED = { white: '#ffffff', black: '#000000' };
 
-function mapValue(prop, v) {
+function mapValue(prop, v, clip) {
   const shadow = /shadow/.test(prop) || /drop-shadow/.test(v);
+  const surface = !clip && /^(background|background-color|background-image|--glass)$/.test(prop);
   let s = v.replace(/\b(white|black)\b/g, m => (/(var|url)\(/.test(v) ? m : NAMED[m]));
-  s = s.replace(COLOR, t => mapColor(t, shadow && !/^(background|color|border)/.test(prop)));
+  s = s.replace(COLOR, t => mapColor(t, shadow && !/^(background|color|border)/.test(prop), surface));
   return s;
 }
 
@@ -87,7 +92,7 @@ root.walkRules(rule => {
       if (!COLOR.test(d.value)) return;
     }
     COLOR.lastIndex = 0;
-    const nv = mapValue(d.prop, d.value);
+    const nv = mapValue(d.prop, d.value, isClip);
     const prop = d.prop === 'background' && isClip && /gradient\(/.test(nv) ? 'background-image' : d.prop;
     // Re-emit unchanged colour declarations too (transparent, var(...)), so the light rules keep
     // the same cascade order as the dark ones.

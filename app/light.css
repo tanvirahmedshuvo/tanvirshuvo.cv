@@ -6,7 +6,7 @@ html.light {
     --red-deep: #f5d6da;
     --mute: #5c5c64;
     --line: #1010111f;
-    --glass: #1010110f
+    --glass: #ffffffe6
 }
 html.light body {
     background: var(--black);
@@ -71,7 +71,7 @@ html.light .leader .r2 {
     border-color: #10101155
 }
 html.light .leader .cross {
-    background: linear-gradient(#10101140, #10101140) center/1px 100% no-repeat, linear-gradient(#10101140, #10101140) center/100% 1px no-repeat
+    background: linear-gradient(#ffffff, #ffffff) center/1px 100% no-repeat, linear-gradient(#ffffff, #ffffff) center/100% 1px no-repeat
 }
 html.light .loader-cap {
     color: var(--mute)
@@ -114,7 +114,7 @@ html.light .hero::after {
     background: linear-gradient(transparent, var(--black))
 }
 html.light .hero h1 {
-    filter: drop-shadow(0 10px 30px #12121730)
+    filter: drop-shadow(0 10px 30px #1212171e)
 }
 html.light .ch > span {
     background-image: linear-gradient(180deg, #101011 55%, #101011b8);
@@ -132,8 +132,8 @@ html.light .trusted i {
 }
 html.light .glass {
     border: 1px solid #1010112e;
-    background: linear-gradient(160deg, #1010111a, #e8112d2e);
-    box-shadow: 0 30px 60px -30px #12121759
+    background: linear-gradient(160deg, #ffffff, #e8112d2e);
+    box-shadow: 0 30px 60px -30px #12121738
 }
 html.light .glass p {
     color: #1c1c1e
@@ -322,7 +322,7 @@ html.light .arr, html.light .btn-pill.white .arr, html.light .stack-go {
     color: #101011
 }
 html.light .btn-pill {
-    box-shadow: 0 10px 30px -12px #12121720
+    box-shadow: 0 10px 30px -12px #12121713
 }
 html.light .btn-pill.white {
     background: transparent;
@@ -337,28 +337,28 @@ html.light .tri {
     border-left-color: #f0eee9
 }
 html.light .menu {
-    background: radial-gradient(120% 80% at 80% 0%, #cdcdd0, #eae7e0 55%, var(--black))
+    background: radial-gradient(120% 80% at 80% 0%, #ffffff, #fbfbfa 55%, var(--black))
 }
 html.light .hero {
-    background: linear-gradient(180deg, #f1efeb 0%, #e7e3dc 45%, var(--black) 100%)
+    background: linear-gradient(180deg, #f1efeb 0%, #fdfcfc 45%, var(--black) 100%)
 }
 html.light .hero-glow {
-    background: radial-gradient(closest-side, #1010113d, #10101112 42%, transparent 75%)
+    background: radial-gradient(closest-side, #ffffff, #fffffff8 42%, transparent 75%)
 }
 html.light .hero-glow2 {
-    background: radial-gradient(closest-side, #10101114, transparent 70%)
+    background: radial-gradient(closest-side, #ffffff, transparent 70%)
 }
 html.light .glass {
-    background: linear-gradient(160deg, #1010111a, #10101108)
+    background: linear-gradient(160deg, #ffffff, #ffffffbc)
 }
 html.light .stack span, html.light .stack-go {
     border-color: #e3dfd7
 }
 html.light .reel {
-    box-shadow: 0 60px 120px -50px #12121718
+    box-shadow: 0 60px 120px -50px #1212170e
 }
 html.light .reel-btn {
-    box-shadow: 0 0 0 16px #12121713
+    box-shadow: 0 0 0 16px #1212170b
 }
 html.light .card-client, html.light .trusted i, html.light .ticker i {
     color: #101011
@@ -371,13 +371,13 @@ html.light .more-t {
     color: #bdbdc2
 }
 html.light .process::before {
-    background: radial-gradient(closest-side, #10101114, transparent)
+    background: radial-gradient(closest-side, #ffffff, transparent)
 }
 html.light .step-n {
     background-image: linear-gradient(180deg, #101011, #10101100 85%)
 }
 html.light .ct-glow {
-    background: radial-gradient(60% 40% at 50% 10%, #10101112, transparent), linear-gradient(180deg, transparent 50%, #e7e3dc)
+    background: radial-gradient(60% 40% at 50% 10%, #fffffff8, transparent), linear-gradient(180deg, transparent 50%, #fdfcfc)
 }
 html.light .ct-avatar {
     background: linear-gradient(150deg, #19191c, #47474d)
@@ -389,7 +389,7 @@ html.light .rec {
     background: #e8112d
 }
 html.light .step {
-    background: linear-gradient(160deg, #e0dcd3, #ece9e3 70%)
+    background: linear-gradient(160deg, #ffffff, #fbfaf8 70%)
 }
 html.light .giant span {
     background-image: linear-gradient(180deg, #101011 20%, #1010118c 100%)
@@ -397,10 +397,10 @@ html.light .giant span {
 html.light .ring-card {
     border: 1px solid #10101140;
     background: #f8f7f4;
-    box-shadow: 0 10px 30px -10px #12121759
+    box-shadow: 0 10px 30px -10px #12121738
 }
 html.light .hero-me img {
-    filter: drop-shadow(0 30px 60px #12121747)
+    filter: drop-shadow(0 30px 60px #1212172d)
 }
 html.light .hero-glow {
     background: radial-gradient(closest-side, #e8112d40, #e8112d14 45%, transparent 75%)
@@ -488,15 +488,15 @@ html.light .lib-h {
     border-bottom: 1px solid var(--line)
 }
 html.light .hero-left .tagline, html.light .hero-left .trusted {
-    text-shadow: 0 2px 18px #12121759, 0 0 2px #12121759
+    text-shadow: 0 2px 18px #12121738, 0 0 2px #12121738
 }
 html.light .pslider {
     outline: none
 }
 html.light .ps-frame {
-    background: #e8e5de;
+    background: #fcfcfb;
     border: 1px solid var(--line);
-    box-shadow: 0 40px 80px -40px #12121759
+    box-shadow: 0 40px 80px -40px #12121738
 }
 html.light .ps-count {
     background: #f8f7f4aa
@@ -512,10 +512,10 @@ html.light .ps-arrows button:hover {
 }
 html.light .ps-dots button {
     border: 0;
-    background: #10101126
+    background: #ffffff
 }
 html.light .ps-dots button.on {
-    background: #10101140
+    background: #ffffff
 }
 html.light .ps-fill {
     background: var(--accent)
@@ -531,15 +531,15 @@ html.light .tk {
 }
 html.light .tk .tool {
     border: 1px solid var(--line);
-    background: linear-gradient(160deg, #1010110d, #10101104)
+    background: linear-gradient(160deg, #ffffffda, #ffffffa4)
 }
 html.light .tk .tool:hover {
     border-color: #10101140;
-    background: linear-gradient(160deg, #10101117, #10101108)
+    background: linear-gradient(160deg, #ffffff, #ffffffbc)
 }
 html.light .tk .tool-ic {
     border: 0;
-    box-shadow: inset 0 0 0 1px #12121710, 0 8px 20px -10px #12121759
+    box-shadow: inset 0 0 0 1px #12121709, 0 8px 20px -10px #12121738
 }
 html.light .tool-txt b {
     color: #101011
@@ -578,14 +578,14 @@ html.light .ring-card.rs {
     box-shadow: none
 }
 html.light .rs-face {
-    box-shadow: 0 12px 30px -12px #12121759
+    box-shadow: 0 12px 30px -12px #12121738
 }
 html.light .rs-0 .rs-face {
     background: #f4f2ee;
     color: #f0eee9
 }
 html.light .rs-1 .rs-face {
-    background: #edeae5;
+    background: #faf9f8;
     color: #101011;
     border: 1px solid #10101140
 }
@@ -598,12 +598,12 @@ html.light .rs-0 .rs-face::after {
 }
 html.light .rs-face, html.light .rs-0 .rs-face, html.light .rs-1 .rs-face, html.light .rs-2 .rs-face {
     color: #101011;
-    background: linear-gradient(140deg, #10101138 0%, #10101112 45%, #10101106 100%);
+    background: linear-gradient(140deg, #ffffff 0%, #fffffff8 45%, #ffffffb0 100%);
     border: 1px solid #10101159;
-    box-shadow: inset 0 1px 0 #12121740, inset 0 -1px 0 #1212170a, 0 14px 34px -14px #12121747
+    box-shadow: inset 0 1px 0 #12121726, inset 0 -1px 0 #12121706, 0 14px 34px -14px #1212172d
 }
 html.light .rs-face::before {
-    background: linear-gradient(115deg, transparent 30%, #1010112e 45%, transparent 60%)
+    background: linear-gradient(115deg, transparent 30%, #ffffff 45%, transparent 60%)
 }
 html.light .rs-2 .rs-face {
     background: linear-gradient(140deg, #e8112d80 0%, #e8112d33 50%, #e8112d1a 100%);
@@ -613,15 +613,15 @@ html.light .rs-0 .rs-face::after {
     background: var(--accent)
 }
 html.light .rs-name {
-    text-shadow: 0 1px 10px #12121724
+    text-shadow: 0 1px 10px #12121716
 }
 html.light .rs-2 .rs-face {
-    background: linear-gradient(140deg, #10101138 0%, #10101112 45%, #10101106 100%);
+    background: linear-gradient(140deg, #ffffff 0%, #fffffff8 45%, #ffffffb0 100%);
     border-color: #10101159
 }
 html.light .rs-ic {
     color: #101011;
-    filter: drop-shadow(0 1px 6px #12121730)
+    filter: drop-shadow(0 1px 6px #1212171e)
 }
 html.light .lib-n, html.light i.now {
     background: #d6281d;
@@ -649,12 +649,12 @@ html.light .sky::after {
     mask-image: linear-gradient(#f8f7f4 0%, #f8f7f4 50%, transparent 80%)
 }
 html.light .shoot {
-    background: linear-gradient(90deg, #101011 0%, #101011b0 12%, #10101130 50%, transparent 100%);
-    filter: drop-shadow(0 0 6px #12121758)
+    background: linear-gradient(90deg, #101011 0%, #101011b0 12%, #ffffff 50%, transparent 100%);
+    filter: drop-shadow(0 0 6px #12121735)
 }
 html.light .shoot::before {
     background: #101011;
-    box-shadow: 0 0 10px 3px #12121766
+    box-shadow: 0 0 10px 3px #1212173d
 }
 html.light .shoot.red {
     background: linear-gradient(90deg, #ff4d5e 0%, #e8112db0 14%, #e8112d30 50%, transparent 100%)
@@ -665,8 +665,8 @@ html.light .shoot.red::before {
 }
 html.light .cf {
     border: 1px solid #1010112e;
-    background: linear-gradient(150deg, #10101117, #10101106 60%);
-    box-shadow: inset 0 1px 0 #12121720, 0 30px 80px -30px #12121759
+    background: linear-gradient(150deg, #ffffff, #ffffffb0 60%);
+    box-shadow: inset 0 1px 0 #12121713, 0 30px 80px -30px #12121738
 }
 html.light .cf-head {
     color: #3c3c41;
@@ -694,7 +694,7 @@ html.light .cf input:focus, html.light .cf textarea:focus {
     outline: none;
     border-color: #101011a0;
     background: #f0ede9b0;
-    box-shadow: 0 0 0 4px #1212170a
+    box-shadow: 0 0 0 4px #12121706
 }
 html.light .cf input:user-invalid, html.light .cf textarea:user-invalid {
     border-color: #ff4d5e
@@ -704,7 +704,7 @@ html.light .cf-kinds {
 }
 html.light .cf-kinds button {
     color: #27272b;
-    background: #1010110d;
+    background: #ffffffda;
     border: 1px solid #10101126
 }
 html.light .cf-kinds button:hover {
@@ -730,7 +730,7 @@ html.light .cf-tick {
 }
 html.light .pslider::before {
     border: 1px solid #1010112e;
-    background: linear-gradient(160deg, #10101114, #10101105)
+    background: linear-gradient(160deg, #ffffff, #ffffffaa)
 }
 html.light .ps-count {
     background: #f0eee9b3;
@@ -752,7 +752,7 @@ html.light .all-btn:hover, html.light .all-btn:focus-visible, html.light .more-c
     background: #101011;
     color: #f0eee9;
     border-color: #101011;
-    box-shadow: 0 30px 60px -30px #1212172b
+    box-shadow: 0 30px 60px -30px #12121719
 }
 html.light .all-btn:hover .all-t, html.light .all-btn:focus-visible .all-t, html.light .more-card:hover .more-t, html.light .more-card:focus-visible .more-t {
     color: #bdbdc2
@@ -764,27 +764,27 @@ html.light .cf-count.near {
     color: #ff4d5e
 }
 html.light .tk .tool {
-    background: linear-gradient(140deg, #1010112e 0%, #1010110f 45%, #10101105 100%);
+    background: linear-gradient(140deg, #ffffff 0%, #ffffffe6 45%, #ffffffaa 100%);
     border: 1px solid #10101140;
-    box-shadow: inset 0 1px 0 #12121733, inset 0 -1px 0 #12121709, 0 14px 34px -16px #12121747
+    box-shadow: inset 0 1px 0 #1212171f, inset 0 -1px 0 #12121705, 0 14px 34px -16px #1212172d
 }
 html.light .tk .tool::before {
-    background: linear-gradient(115deg, transparent 30%, #10101124 45%, transparent 60%)
+    background: linear-gradient(115deg, transparent 30%, #ffffff 45%, transparent 60%)
 }
 html.light .tk .tool:hover {
     border-color: #10101180;
-    background: linear-gradient(140deg, #1010113d 0%, #10101117 45%, #10101108 100%);
-    box-shadow: inset 0 1px 0 #12121740, 0 22px 40px -18px #12121759
+    background: linear-gradient(140deg, #ffffff 0%, #ffffff 45%, #ffffffbc 100%);
+    box-shadow: inset 0 1px 0 #12121726, 0 22px 40px -18px #12121738
 }
 html.light .toolkit::before {
-    background: radial-gradient(40% 60% at 70% 55%, #e8112d24, transparent 70%), radial-gradient(35% 60% at 25% 60%, #10101110, transparent 70%)
+    background: radial-gradient(40% 60% at 70% 55%, #e8112d24, transparent 70%), radial-gradient(35% 60% at 25% 60%, #ffffffec, transparent 70%)
 }
 html.light .ct-glow {
     -webkit-mask-image: linear-gradient(180deg, transparent, #f8f7f4 280px);
     mask-image: linear-gradient(180deg, transparent, #f8f7f4 280px)
 }
 html.light .menu {
-    background: radial-gradient(70% 45% at 100% 0%, #e8112d40, transparent 70%), radial-gradient(60% 40% at 0% 100%, #10101112, transparent 70%), #efece8
+    background: radial-gradient(70% 45% at 100% 0%, #e8112d40, transparent 70%), radial-gradient(60% 40% at 0% 100%, #fffffff8, transparent 70%), #efece8
 }
 html.light .menu-k {
     color: #72727b
@@ -828,15 +828,15 @@ html.light .menu-mail {
 html.light .menu-soc a {
     color: #242427;
     border: 1px solid #10101126;
-    background: #1010110a
+    background: #ffffffc8
 }
 html.light .sr-only {
     border: 0
 }
 html.light .news {
     border: 1px solid #1010112e;
-    background: linear-gradient(150deg, #10101117, #10101106 60%);
-    box-shadow: inset 0 1px 0 #12121720, 0 30px 80px -30px #12121759
+    background: linear-gradient(150deg, #ffffff, #ffffffb0 60%);
+    box-shadow: inset 0 1px 0 #12121713, 0 30px 80px -30px #12121738
 }
 html.light .news-k {
     color: #3c3c41
@@ -859,7 +859,7 @@ html.light .news-form input::placeholder {
 html.light .news-form input:focus {
     outline: none;
     border-color: #101011a0;
-    box-shadow: 0 0 0 4px #1212170a
+    box-shadow: 0 0 0 4px #12121706
 }
 html.light .news-err {
     color: #ff6b78
@@ -895,8 +895,8 @@ html.light .rv-upwork:hover {
 }
 html.light .rv-card {
     border: 1px solid #10101124;
-    background: linear-gradient(150deg, #10101112, #10101104 60%);
-    box-shadow: inset 0 1px 0 #12121718
+    background: linear-gradient(150deg, #fffffff8, #ffffffa4 60%);
+    box-shadow: inset 0 1px 0 #1212170e
 }
 html.light .rv-card:hover {
     border-color: #1010114d
@@ -930,7 +930,7 @@ html.light .rv-av {
 }
 html.light .rv-empty {
     border: 1px dashed #10101133;
-    background: #10101106
+    background: #ffffffb0
 }
 html.light .rv-empty p {
     color: #404046
@@ -994,15 +994,15 @@ html.light .skip:focus, html.light .skip:focus-visible {
 html.light .qbar-top {
     border: 1px solid #10101133;
     color: #101011;
-    background: #e8e4decc;
-    box-shadow: 0 12px 30px -12px #12121759
+    background: #fcfcfbcc;
+    box-shadow: 0 12px 30px -12px #12121738
 }
 html.light .qbar-top:hover {
     background: #101011;
     color: #f0eee9
 }
 html.light .qbar-cta {
-    box-shadow: 0 14px 34px -12px #e8112dcc, 0 0 0 1px #12121710
+    box-shadow: 0 14px 34px -12px #e8112dcc, 0 0 0 1px #12121709
 }
 html.light .menu-arr {
     border: 0;
@@ -1020,11 +1020,11 @@ html.light .menu-list a:hover .menu-arr, html.light .menu-list a:active .menu-ar
 }
 @media (hover: hover) {
     html.light .menu-list a:hover {
-        background: #1010110a
+        background: #ffffffc8
     }
 }
 html.light .menu-list a:active {
-    background: #10101114
+    background: #ffffff
 }
 html.light .menu-list a.on {
     background: linear-gradient(90deg, #e8112d1f, transparent 70%)
@@ -1053,7 +1053,7 @@ html.light .rv-dots button.on {
 }
 html.light .rv-arrows button {
     border: 1px solid #10101140;
-    background: #1010110d;
+    background: #ffffffda;
     color: #101011
 }
 html.light .rv-arrows button:hover:not(:disabled) {
@@ -1062,8 +1062,8 @@ html.light .rv-arrows button:hover:not(:disabled) {
 }
 html.light .svc-in {
     border: 1px solid #1010111f;
-    background: linear-gradient(160deg, #10101110, #10101103 65%);
-    box-shadow: inset 0 1px 0 #12121713;
+    background: linear-gradient(160deg, #ffffffec, #ffffff9e 65%);
+    box-shadow: inset 0 1px 0 #1212170b;
     color: inherit
 }
 html.light .svc-in::before {
@@ -1082,7 +1082,7 @@ html.light .svc-in p {
 @media (hover: hover) {
     html.light .svc-in:hover {
         border-color: #e8112d80;
-        box-shadow: inset 0 1px 0 #1212171a, 0 24px 60px -24px #e8112d55
+        box-shadow: inset 0 1px 0 #1212170f, 0 24px 60px -24px #e8112d55
     }
 }
 @media (hover: hover) {
@@ -1111,7 +1111,7 @@ html.light a.svc-in:focus-visible, html.light .svc-in:focus-visible {
     outline: 2px solid #101011
 }
 html.light .tl-rail {
-    background: #1010111a
+    background: #ffffff
 }
 html.light .tl-fill {
     background: linear-gradient(#e8112d, #c8102e 60%, #e8112d);
@@ -1128,8 +1128,8 @@ html.light .tl-item.is-now .tl-dot {
 }
 html.light .tl-card {
     border: 1px solid #1010111f;
-    background: linear-gradient(160deg, #10101110, #10101103 65%);
-    box-shadow: inset 0 1px 0 #12121713
+    background: linear-gradient(160deg, #ffffffec, #ffffff9e 65%);
+    box-shadow: inset 0 1px 0 #1212170b
 }
 html.light .tl-card::before {
     background: radial-gradient(420px circle at var(--mx) var(--my), #e8112d2e, transparent 60%)
@@ -1168,7 +1168,7 @@ html.light .tl-note {
 @media (hover: hover) {
     html.light .tl-card:hover {
         border-color: #e8112d80;
-        box-shadow: inset 0 1px 0 #1212171a, 0 24px 60px -24px #e8112d55
+        box-shadow: inset 0 1px 0 #1212170f, 0 24px 60px -24px #e8112d55
     }
 }
 @media (hover: hover) {
@@ -1199,7 +1199,7 @@ html.light .rv-av {
 @media (hover: hover) {
     html.light .rv-card:hover {
         border-color: #e8112d80;
-        box-shadow: inset 0 1px 0 #1212171a, 0 24px 60px -26px #e8112d66
+        box-shadow: inset 0 1px 0 #1212170f, 0 24px 60px -26px #e8112d66
     }
 }
 html.light .about-copy .about-lead {
@@ -1207,8 +1207,8 @@ html.light .about-copy .about-lead {
 }
 html.light .about-card {
     border: 1px solid var(--line);
-    background: linear-gradient(160deg, #10101112, #10101104 70%);
-    box-shadow: inset 0 1px 0 #12121710
+    background: linear-gradient(160deg, #fffffff8, #ffffffa4 70%);
+    box-shadow: inset 0 1px 0 #12121709
 }
 html.light .about-card::before {
     background: radial-gradient(circle, #e8112d33, transparent 65%)
@@ -1241,7 +1241,7 @@ html.light .fact strong span {
 html.light .edu-proj {
     border: 1px solid var(--line);
     border-left: 3px solid var(--accent);
-    background: linear-gradient(160deg, #1010110d, transparent)
+    background: linear-gradient(160deg, #ffffffda, transparent)
 }
 html.light .edu-proj-k {
     color: var(--accent)
@@ -1254,8 +1254,8 @@ html.light .edu {
 }
 html.light .edu-in {
     border: 1px solid var(--line);
-    background: linear-gradient(150deg, #10101110, #10101103 60%);
-    box-shadow: inset 0 1px 0 #1212170d
+    background: linear-gradient(150deg, #ffffffec, #ffffff9e 60%);
+    box-shadow: inset 0 1px 0 #12121708
 }
 html.light .edu-in::before {
     background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #e8112d1f, transparent 60%)
@@ -1293,13 +1293,13 @@ html.light .more-card::after, html.light .all-btn::after {
 @media (hover: hover) {
     html.light .fact:hover, html.light .step:hover, html.light .about-card:hover, html.light .tk .tool:hover {
         border-color: #e8112d80;
-        box-shadow: inset 0 1px 0 #12121713, 0 24px 60px -26px #e8112d66
+        box-shadow: inset 0 1px 0 #1212170b, 0 24px 60px -26px #e8112d66
     }
 }
 @media (hover: hover) {
     html.light .cf:hover, html.light .news:hover {
         border-color: #e8112d66;
-        box-shadow: inset 0 1px 0 #12121713, 0 30px 80px -34px #e8112d55
+        box-shadow: inset 0 1px 0 #1212170b, 0 30px 80px -34px #e8112d55
     }
 }
 @media (hover: hover) {
@@ -1344,7 +1344,7 @@ html.light .flx-text {
 }
 html.light .flx-does span {
     border: 1px solid #10101126;
-    background: #1010110a;
+    background: #ffffffc8;
     color: #1f1f21
 }
 html.light .flx-does span:hover {
@@ -1363,7 +1363,7 @@ html.light .flx-num > span {
 }
 html.light .flx-quote {
     border: 1px solid #1010111f;
-    background: #10101108;
+    background: #ffffffbc;
     border-left: 3px solid var(--accent)
 }
 html.light .flx-quote p {
@@ -1389,10 +1389,10 @@ html.light .ps-dots button {
     background: none !important
 }
 html.light .ps-dots button::before {
-    background: #10101126
+    background: #ffffff
 }
 html.light .ps-dots button.on::before {
-    background: #10101140
+    background: #ffffff
 }
 html.light .rv-dots button.on::before {
     background: var(--accent)
@@ -1403,7 +1403,7 @@ html.light .rv-dots button.on::before {
     }
 }
 html.light .tagline {
-    text-shadow: 0 2px 18px #12121747, 0 0 2px #12121730
+    text-shadow: 0 2px 18px #1212172d, 0 0 2px #1212171e
 }
 html.light .edu-why {
     border-top: 1px solid var(--line)
@@ -1442,14 +1442,14 @@ html.light .vw-facts {
     background: var(--line)
 }
 html.light .vw-facts div {
-    background: #eae7e0
+    background: #fbfbfa
 }
 html.light .vw-facts dt {
     color: var(--mute)
 }
 html.light .vw-rel-img {
     border: 1px solid var(--line);
-    background: #ebe8e2
+    background: #fbfaf9
 }
 html.light .vw-rel-c {
     color: var(--mute)
@@ -1468,7 +1468,7 @@ html.light .lib-facts {
     background: var(--line)
 }
 html.light .lib-facts div {
-    background: #eae7e1
+    background: #fbfbf9
 }
 html.light .lib-facts dd {
     color: #101011
@@ -1517,7 +1517,7 @@ html.light .film-row {
     border-block: 1px solid #10101114
 }
 html.light .film-row::before, html.light .film-row::after {
-    background: repeating-linear-gradient(90deg, transparent 0 10px, #1010112e 10px 22px, transparent 22px 34px);
+    background: repeating-linear-gradient(90deg, transparent 0 10px, #ffffff 10px 22px, transparent 22px 34px);
     -webkit-mask: linear-gradient(#f8f7f4, #f8f7f4)
 }
 html.light .ns-media {
@@ -1549,7 +1549,7 @@ html.light .ns-steps button {
     background: transparent
 }
 html.light .ns-steps button::before {
-    background: #10101122
+    background: #ffffff
 }
 html.light .ns-fill {
     background: #101011
@@ -1561,9 +1561,9 @@ html.light .ns-fill.done {
     background: #10101166
 }
 html.light .snd-pop::before {
-    background: #eae7e0f2;
+    background: #fbfbfaf2;
     border: 1px solid var(--line);
-    box-shadow: 0 16px 40px -16px #12121759
+    box-shadow: 0 16px 40px -16px #12121738
 }
 html.light .snd-pop .snd-k {
     color: var(--mute)
@@ -1572,15 +1572,15 @@ html.light .snd-pop input[type=range] {
     background: transparent
 }
 html.light .snd-pop input[type=range]::-webkit-slider-runnable-track {
-    background: linear-gradient(90deg, var(--accent) var(--v), #10101133 var(--v))
+    background: linear-gradient(90deg, var(--accent) var(--v), #ffffff var(--v))
 }
 html.light .snd-pop input[type=range]::-moz-range-track {
-    background: linear-gradient(90deg, var(--accent) var(--v), #10101133 var(--v))
+    background: linear-gradient(90deg, var(--accent) var(--v), #ffffff var(--v))
 }
 html.light .snd-pop input[type=range]::-webkit-slider-thumb {
     background: #101011;
     border: 0;
-    box-shadow: 0 2px 8px #12121730
+    box-shadow: 0 2px 8px #1212171e
 }
 html.light .snd-pop input[type=range]::-moz-range-thumb {
     background: #101011;
@@ -1591,7 +1591,7 @@ html.light .snd-pop input[type=range]:focus-visible {
 }
 html.light .faq-item {
     border: 1px solid #1010111f;
-    background: #10101106
+    background: #ffffffb0
 }
 html.light .faq-item[open] {
     border-color: #e8112d66;
@@ -1629,12 +1629,12 @@ html.light .faq-ask {
 }
 html.light .btn-reel {
     border: 1px solid #10101138;
-    background: #1010110d;
+    background: #ffffffda;
     color: #101011
 }
 html.light .btn-reel:hover {
     border-color: #10101180;
-    background: #10101118
+    background: #ffffff
 }
 html.light .btn-reel:focus-visible {
     outline: 2px solid var(--accent)
@@ -1651,7 +1651,7 @@ html.light .foot-credit a {
 html.light .vf-frame {
     background: #efece8;
     border: 1px solid var(--line);
-    box-shadow: 0 50px 90px -50px #e8112d59, 0 30px 60px -30px #12121759
+    box-shadow: 0 50px 90px -50px #e8112d59, 0 30px 60px -30px #12121738
 }
 html.light .vf-corners i {
     border: 0 solid #101011b3
@@ -1662,7 +1662,7 @@ html.light .vf-bar {
 }
 html.light .vf-thumbs button {
     border: 0;
-    background: #e3dfd7;
+    background: #fefefe;
     outline: 1px solid #10101126
 }
 html.light .vf-thumbs button.on {
@@ -1676,7 +1676,7 @@ html.light .vf-fill {
 }
 html.light .vf-arrows button {
     border: 1px solid #10101133;
-    background: #1010110f;
+    background: #ffffffe6;
     color: #101011
 }
 html.light .vf-arrows button:hover {
@@ -1684,7 +1684,7 @@ html.light .vf-arrows button:hover {
     color: #f0eee9
 }
 html.light .vf-frame {
-    box-shadow: 0 40px 70px -45px #e8112d33, 0 30px 60px -30px #12121759
+    box-shadow: 0 40px 70px -45px #e8112d33, 0 30px 60px -30px #12121738
 }
 html.light .clock {
     border: 1px solid var(--line);

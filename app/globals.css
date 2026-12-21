@@ -1797,4 +1797,6 @@ html.light .theme-btn .tb-moon { opacity: 1; transform: none; }
 .menu-row .theme-btn { width: 40px; height: 40px; }
 @media (max-width: 480px) { .nav-end > .theme-btn { display: none; } }
 /* smooth colour change while switching */
-html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease !important; }
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: background-color .6s cubic-bezier(.4, 0, .2, 1), color .6s cubic-bezier(.4, 0, .2, 1), border-color .6s cubic-bezier(.4, 0, .2, 1), fill .6s cubic-bezier(.4, 0, .2, 1) !important; }
+/* circular theme wipe (View Transitions): no cross-fade, the new theme grows from the button */
+html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
