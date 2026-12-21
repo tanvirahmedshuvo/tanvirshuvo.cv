@@ -48,7 +48,7 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
     <>
       <a className="skip" href="#main">Skip to content</a>
       <header className={`nav${scrolled ? ' solid' : ''}`}>
-        <a href={home ? '#top' : '/'} className="logo" aria-label="Md Tanvir Ahmed Shuvo, back to top">MD TANVIR AHMED SHUVO</a>
+        <a href={home ? '#top' : '/'} className="logo" aria-label="Md Tanvir Ahmed Shuvo, back to top"><span className="logo-full">MD TANVIR AHMED SHUVO</span><span className="logo-mark" aria-hidden="true">TS<i>.</i></span></a>
         <nav aria-label="Main" className="pills">
           {items.map(([t, h]) => (
             <a key={h} href={to(h)} className={active === h ? 'on' : ''} aria-current={active === h ? 'true' : undefined}>

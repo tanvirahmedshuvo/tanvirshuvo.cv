@@ -1802,9 +1802,15 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 /* Small phones: logo stacks on two lines so music, theme and menu buttons all fit */
 @media (max-width: 430px) {
-  .logo { white-space: normal; max-width: 6.4em; font-size: 19px; line-height: 1.02; text-wrap: balance; padding-block: 4px; }
   .nav-end { gap: 7px; }
   .nav-end .snd, .nav-end .theme-btn, .burger { width: 42px; height: 42px; }
   .burger span { top: 17px; left: 13px; right: 13px; }
 }
-@media (max-width: 340px) { .logo { font-size: 17px; } .nav-end { gap: 6px; } .nav-end .snd, .nav-end .theme-btn, .burger { width: 40px; height: 40px; } .burger span { top: 16px; left: 12px; right: 12px; } }
+@media (max-width: 340px) { .nav-end { gap: 6px; } .nav-end .snd, .nav-end .theme-btn, .burger { width: 40px; height: 40px; } .burger span { top: 16px; left: 12px; right: 12px; } }
+/* Phones: the full name is already big in the hero, so the navbar shows a TS monogram */
+.logo-mark { display: none; }
+@media (max-width: 430px) {
+  .logo-full { display: none; }
+  .logo-mark { display: inline-block; font: 600 30px/1 var(--display); letter-spacing: .01em; }
+  .logo-mark i { font-style: normal; color: var(--accent); }
+}

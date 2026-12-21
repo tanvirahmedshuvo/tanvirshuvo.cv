@@ -1,28 +1,6 @@
 'use client';
 import { useEffect, useState, type MouseEvent } from 'react';
 
-/**
- * Keyframes for a water-like ripple: a circle whose edge wobbles with two waves running in
- * opposite directions. It grows from the button and the waves calm down as it fills the screen.
- */
-function waterWave(x: number, y: number, rad: number) {
-  const N = 96, F = 30, frames: string[] = [];
-  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  for (let f = 0; f <= F; f++) {
-    const t = f / F, e = ease(t);
-    const R = e * rad * 1.12;
-    const A = f === F ? 0 : Math.min(Math.min(44, 12 + rad * 0.03), R * 0.12) * Math.sin(Math.PI * Math.min(1, t * 1.15));
-    const pts: string[] = [];
-    for (let i = 0; i < N; i++) {
-      const a = (i / N) * Math.PI * 2;
-      const r = Math.max(0, R + A * (0.62 * Math.sin(7 * a + t * 9 * Math.PI) + 0.38 * Math.sin(12 * a - t * 7 * Math.PI)));
-      pts.push(`${(x + r * Math.cos(a)).toFixed(1)}px ${(y + r * Math.sin(a)).toFixed(1)}px`);
-    }
-    frames.push(`polygon(${pts.join(',')})`);
-  }
-  return frames;
-}
-
 /** Switch the theme. With an origin point, the new theme spreads out from it in a circle. */
 function apply(next: boolean, save: boolean, from: { x: number; y: number } | null) {
   const html = document.documentElement;
@@ -36,8 +14,8 @@ function apply(next: boolean, save: boolean, from: { x: number; y: number } | nu
     html.classList.add('theme-vt');
     const vt = doc.startViewTransition(swap);
     vt.ready.then(() => {
-      html.animate({ clipPath: waterWave(from.x, from.y, rad) },
-        { duration: 1100, easing: 'linear', pseudoElement: '::view-transition-new(root)' });
+      html.animate({ clipPath: [`circle(0px at ${from.x}px ${from.y}px)`, `circle(${rad}px at ${from.x}px ${from.y}px)`] },
+        { duration: 750, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' });
     }).catch(() => {});
     vt.finished.finally(() => html.classList.remove('theme-vt'));
     return;
