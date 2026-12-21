@@ -3,6 +3,9 @@ import { reels, works } from './data';
 
 export const dynamic = 'force-static';
 
+// Next.js writes video text into the XML as-is, so escape it here (one "&" made the whole sitemap invalid).
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   return [
@@ -18,8 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.7,
         images: ['https://tanvirahmedshuvo.com' + v.poster],
         videos: [{
-          title: `${v.title}: ${v.client}`,
-          description: v.blurb,
+          title: esc(`${v.title}: ${v.client}`),
+          description: esc(v.blurb),
           thumbnail_loc: 'https://tanvirahmedshuvo.com' + v.poster,
           content_loc: 'https://tanvirahmedshuvo.com' + v.src,
           duration: m * 60 + s,
