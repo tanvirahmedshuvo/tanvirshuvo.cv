@@ -6,10 +6,11 @@ import Label from './Label';
 import { links, reels, works, type WorkItem } from '../data';
 
 /** Full video with sound, in a dialog. */
-export function Player({ item, onClose, vertical, nav }: {
+export function Player({ item, onClose, vertical, nav, onEnded }: {
   item: WorkItem; onClose: () => void; vertical?: boolean;
-  /** Previous / next within the visible list. */
-  nav?: { pos: number; total: number; prev: () => void; next: () => void };
+  /** Previous / next within the visible list. `more: false` hides the "Video page" link. */
+  nav?: { pos: number; total: number; prev: () => void; next: () => void; more?: boolean };
+  onEnded?: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const cb = useRef(onClose);
@@ -42,13 +43,13 @@ export function Player({ item, onClose, vertical, nav }: {
           <span><b>{item.title}</b> · {item.client}</span>
           <button onClick={() => ref.current?.close()} aria-label="Close video">✕</button>
         </div>
-        <video key={item.slug} src={item.src} poster={item.poster} controls autoPlay playsInline />
+        <video key={item.slug} src={item.src} poster={item.poster} controls autoPlay playsInline onEnded={onEnded} />
         {nav && (
           <div className="player-nav">
             <button onClick={nav.prev} aria-label="Previous video"><span aria-hidden="true">←</span> Prev</button>
             <span className="player-pos mono" aria-live="polite">{nav.pos} / {nav.total}</span>
             <button onClick={nav.next} aria-label="Next video">Next <span aria-hidden="true">→</span></button>
-            <a className="player-more" href={`/videos/${item.slug}/`}>Video page <span aria-hidden="true">↗</span></a>
+            {nav.more !== false && <a className="player-more" href={`/videos/${item.slug}/`}>Video page <span aria-hidden="true">↗</span></a>}
           </div>
         )}
       </motion.div>

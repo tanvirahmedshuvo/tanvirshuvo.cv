@@ -100,6 +100,14 @@ export const showreel = {
   posterV: '/work/showreel-9x16.webp', srcV: '/work/showreel-9x16.mp4', date: '2026-12-21',
 };
 
+/** "Who am I?" intro, a vertical clip played before the showreel from the hero's "Watch reel" button. */
+export const whoAmI = {
+  slug: 'who-am-i', title: 'Who am I?', client: 'Md Tanvir Ahmed Shuvo', cat: 'creator' as const,
+  blurb: 'A short vertical intro: who I am and what I do, cut in my own red, black and white.',
+  tags: ['Intro', 'Kinetic type'], length: '0:08',
+  poster: '/work/who-am-i.webp', src: '/work/who-am-i.mp4', date: '2026-12-21',
+};
+
 export type WorkItem = {
   slug: string; title: string; client: string; blurb: string; tags: string[];
   length: string; lang?: string; poster: string; src: string; preview?: number; cat: Category;
