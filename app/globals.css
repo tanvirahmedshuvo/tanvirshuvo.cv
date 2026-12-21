@@ -1485,13 +1485,13 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 
 /* ---- Motion: an After Effects workspace the visitor scrubs by scrolling ---- */
 .kf { position: relative; padding-inline: var(--pad); }
-.kf-stick { position: relative; height: clamp(640px, 100svh, 980px); display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; padding-block: 84px 18px; max-width: 1480px; margin-inline: auto; }
+.kf-stick { position: relative; height: clamp(640px, 100svh, 980px); display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; padding-block: 84px 18px; max-width: 2400px; margin-inline: auto; }
 .kf-still { height: auto; }
 .kf-still .kf-stick { position: relative; height: auto; }
 .kf-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 6px 24px; }
 .kf-head h2 { margin: 0; justify-self: end; text-align: right; font-size: clamp(36px, 4.4vw, 68px); line-height: .95; }
 .kf-head h2 em { font-style: normal; color: var(--accent); }
-.kf-hint { grid-column: 1 / -1; justify-self: end; margin: 0; font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.kf-hint { grid-column: 1 / -1; justify-self: end; margin: 8px 0 0; font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
 .kf-hint::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; animation: kf-blink 1.4s steps(2, start) infinite; }
 @keyframes kf-blink { to { visibility: hidden; } }
 
