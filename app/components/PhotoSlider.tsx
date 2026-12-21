@@ -10,13 +10,12 @@ const photos = [
 ];
 const DELAY = 4500;
 
-/** Photo slider: autoplays, pauses on hover or focus, swipe or arrows to move. */
+/** Photo slider: changes on its own every few seconds (pauses on hover); swipe also works on phones. */
 export default function PhotoSlider() {
   const reduce = useReducedMotion();
   const [[i, dir], set] = useState<[number, number]>([0, 1]);
   const [paused, setPaused] = useState(false);
   const go = useCallback((d: number) => set(([c]) => [(c + d + photos.length) % photos.length, d]), []);
-  const to = (n: number) => set(([c]) => [n, n > c ? 1 : -1]);
 
   useEffect(() => {
     if (paused || reduce) return;
@@ -41,20 +40,6 @@ export default function PhotoSlider() {
         </AnimatePresence>
         <span className="vf-corners" aria-hidden="true"><i /><i /><i /><i /></span>
         <span className="vf-rec mono" aria-live="polite"><i aria-hidden="true" />REC <b>{String(i + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}</b></span>
-        <div className="vf-bar">
-          <div className="vf-thumbs" role="tablist" aria-label="Choose photo">
-            {photos.map((p, n) => (
-              <button key={p.src} role="tab" aria-selected={n === i} aria-label={`Photo ${n + 1}`} onClick={() => to(n)} className={n === i ? 'on' : ''}>
-                <img src={p.src} alt="" width={36} height={45} loading="lazy" />
-                {n === i && !reduce && <span key={`${i}-${paused}`} className={`vf-fill${paused ? ' hold' : ''}`} style={{ animationDuration: `${DELAY}ms` }} />}
-              </button>
-            ))}
-          </div>
-          <div className="vf-arrows">
-            <button onClick={() => go(-1)} aria-label="Previous photo">←</button>
-            <button onClick={() => go(1)} aria-label="Next photo">→</button>
-          </div>
-        </div>
       </div>
     </div>
   );

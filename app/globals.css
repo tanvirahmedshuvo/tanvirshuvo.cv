@@ -1742,3 +1742,27 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 .vf-rec { font-size: 12px; }
 /* phones and tablets have no hover: show the work thumbnails in colour */
 @media (hover: none) { .card-media img { filter: none; } }
+
+/* about photos: no controls, the slides change on their own */
+.vf-corners i:nth-child(3), .vf-corners i:nth-child(4) { opacity: 1; }
+.vf-frame::after { height: 22%; background: linear-gradient(transparent, #0a0a0b80); }
+
+/* navbar: live local time in Dhaka (replaces "Start a project") */
+.clock { display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 18px 0 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--glass); backdrop-filter: blur(8px); color: #fff; white-space: nowrap; cursor: default; }
+.clock-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 #22c55e80; animation: clock-pulse 2.4s infinite; }
+.clock-k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.clock-t { font: 600 15px/1 var(--f-body); font-variant-numeric: tabular-nums; }
+@keyframes clock-pulse { 0% { box-shadow: 0 0 0 0 #22c55e80; } 70%, 100% { box-shadow: 0 0 0 7px #22c55e00; } }
+@media (prefers-reduced-motion: reduce) { .clock-dot { animation: none; } }
+.menu-clock { height: 40px; align-self: flex-start; }
+@media (max-width: 1060px) { .nav-clock { height: 46px; padding: 0 14px 0 12px; gap: 7px; } }
+@media (max-width: 480px) { .nav-clock { display: none; } }
+/* phones: the top bar has no room for the clock, so the hero card shows Dhaka time instead of "Dhaka · Remote" */
+.glass-chips .gc-clock { display: none; }
+@media (max-width: 480px) {
+  .glass-chips .gc-place { display: none; }
+  .glass-chips .gc-clock { display: inline-flex; height: auto; padding: 4px 10px; border: 1px solid #ffffff38; background: none; backdrop-filter: none; gap: 6px; font-size: 12px; }
+  .glass-chips .gc-clock .clock-t { font-size: inherit; font-weight: 600; }
+  .glass-chips .gc-clock .clock-k { font-size: inherit; letter-spacing: .02em; text-transform: none; color: inherit; }
+}

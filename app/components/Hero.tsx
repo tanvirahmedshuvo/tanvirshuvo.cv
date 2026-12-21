@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { links, showreel } from '../data';
 import { Player } from './Work';
+import LocalTime from './LocalTime';
 
 /** A band of work thumbnails orbiting the portrait. */
 /** Shooting stars: [top %, left %, angle, cycle seconds, delay seconds, tail length px]. */
@@ -158,7 +159,7 @@ export default function Hero() {
             <a href={links.upwork} target="_blank" rel="noopener" aria-label="Hire me on Upwork" className="stack-go">↗</a>
           </div>
           <p>Motion designer &amp; video editor at SkyCommerce, open to freelance work.</p>
-          <div className="glass-chips"><span><i className="rec" />REC <Timecode /></span><span>Dhaka · Remote</span></div>
+          <div className="glass-chips"><span><i className="rec" />REC <Timecode /></span><span className="gc-place">Dhaka · Remote</span><LocalTime className="gc-clock" /></div>
         </aside>
       </div>
       <AnimatePresence>{reel && <Player key="reel" vertical={reel === 'v'} item={reel === 'v' ? { ...showreel, src: showreel.srcV, poster: showreel.posterV } : showreel} onClose={() => setReel(false)} />}</AnimatePresence>
