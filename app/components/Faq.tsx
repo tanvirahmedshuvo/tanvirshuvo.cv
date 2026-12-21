@@ -18,14 +18,14 @@ export default function Faq() {
             </div>
           </Reveal>
         </div>
-        <div className="faq-list">
+        <Reveal className="faq-list" delay={0.12}>
           {faq.map((f, i) => (
             <details key={f.q} className="faq-item" open={i === 0}>
               <summary><span className="faq-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span className="faq-q">{f.q}</span><span className="faq-ic" aria-hidden="true" /></summary>
               <p>{f.a}</p>
             </details>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

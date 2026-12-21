@@ -1657,10 +1657,10 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
   .sec h2 { line-height: 1.04; }
 }
 
-/* ---- FAQ: heading + intro on the left (sticky), questions on the right ---- */
+/* ---- FAQ: heading + intro on the left, questions on the right (both scroll together) ---- */
 .faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); align-items: start; }
 .faq-grid .faq-list { max-width: none; margin-left: 0; }
-.faq-intro { position: sticky; top: 120px; }
+.faq-intro { position: relative; }
 .faq-intro h2 { font-size: clamp(52px, 5.6vw, 92px); line-height: .98; margin-bottom: 28px; }
 .faq-lead { margin: 0 0 40px; max-width: 38ch; color: #b9b9c0; font-size: 17px; line-height: 1.7; }
 .faq-ask { display: grid; justify-items: start; gap: 16px; padding-top: 28px; border-top: 1px solid #ffffff1a; }
