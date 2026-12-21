@@ -144,7 +144,7 @@ export default function Hero() {
           <p className="tagline">Motion that grabs attention.<br />Edits that keep it.</p>
           <div className="hero-btns">
             <a className="btn-pill" href="#contact">Start a project<span className="arr">↗</span></a>
-            <button type="button" className="btn-reel" onClick={() => setReel(matchMedia('(max-width: 760px) and (orientation: portrait)').matches ? 'v' : 'h')} data-cursor="Play" aria-label="Watch my 32-second showreel">
+            <button type="button" className="btn-reel" onClick={() => setReel(matchMedia('(max-width: 760px) and (orientation: portrait)').matches ? 'v' : 'h')} data-cursor="Play">
               <span className="btn-reel-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
               Watch reel<span className="btn-reel-t">0:32</span>
             </button>
@@ -153,11 +153,11 @@ export default function Hero() {
         </div>
 
         <aside className="glass in-up" style={{ '--d': '0.55s' } as React.CSSProperties}>
-          <div className="stack" aria-hidden="true">
-            <span style={{ background: '#00005b', color: '#9999ff' }}>Ae</span>
-            <span style={{ background: '#00005b', color: '#9999ff' }}>Pr</span>
-            <span style={{ background: '#001e36', color: '#31a8ff' }}>Ps</span>
-            <span style={{ background: '#330000', color: '#ff9a00' }}>Ai</span>
+          <div className="stack">
+            <span aria-hidden="true" style={{ background: '#00005b', color: '#9999ff' }}>Ae</span>
+            <span aria-hidden="true" style={{ background: '#00005b', color: '#9999ff' }}>Pr</span>
+            <span aria-hidden="true" style={{ background: '#001e36', color: '#31a8ff' }}>Ps</span>
+            <span aria-hidden="true" style={{ background: '#330000', color: '#ff9a00' }}>Ai</span>
             <a href={links.upwork} target="_blank" rel="noopener" aria-label="Hire me on Upwork" className="stack-go">↗</a>
           </div>
           <p>Motion designer &amp; video editor at SkyCommerce, open to freelance work.</p>

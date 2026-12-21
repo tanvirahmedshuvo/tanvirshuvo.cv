@@ -70,10 +70,10 @@ export function Card({ item, i, onOpen, reel }: { item: WorkItem; i: number; onO
   return (
     <Reveal as="li" className={reel ? 'reel-card' : `card${i % 2 ? ' off' : ''}`} delay={reel ? i * 0.06 : (i % 2) * 0.1}>
       <button className={`card-media${item.square ? ' sq' : ''}`} onClick={() => onOpen(item)} onPointerEnter={enter} onPointerLeave={leave}
-        data-cursor="Play" aria-label={`Play ${item.title}, ${item.length}`}>
+        data-cursor="Play" aria-label={`Play ${item.title}, ${item.length}${item.lang ? `, ${item.lang}` : ''}`}>
         <img src={item.poster} alt="" loading="lazy" width={reel ? 540 : 1280} height={reel ? 960 : 720} />
         <video ref={v} muted playsInline loop preload="none" className={hot ? 'on' : ''} aria-hidden="true" />
-        <span className="card-len mono">{item.length}{item.lang && ` · ${item.lang}`}</span>
+        <span className="card-len mono" aria-hidden="true">{item.length}{item.lang && ` · ${item.lang}`}</span>
         <span className="card-play" aria-hidden="true"><span className="tri" /></span>
       </button>
       <div className="card-txt">

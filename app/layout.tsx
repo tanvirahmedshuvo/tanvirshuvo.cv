@@ -16,7 +16,7 @@ const desc =
 export const metadata: Metadata = {
   metadataBase: new URL('https://tanvirahmedshuvo.com'),
   title: {
-    default: 'Freelance Motion Designer & Video Editor | Md Tanvir Ahmed Shuvo',
+    default: 'Freelance Motion Designer & Video Editor | Tanvir Shuvo',
     template: '%s | Tanvir Shuvo',
   },
   description: desc,

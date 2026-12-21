@@ -139,7 +139,7 @@ export default async function Watch({ params }: { params: Promise<{ slug: string
                   <a href={`/videos/${r.slug}/`} className="vw-rel-a">
                     <span className={`vw-rel-img${rv ? ' tall' : ''}`}>
                       <img src={r.poster} alt="" loading="lazy" width={rv ? 540 : 1280} height={rv ? 960 : 720} />
-                      <span className="card-len mono">{r.length}</span>
+                      <span className="card-len mono" aria-hidden="true">{r.length}</span>
                     </span>
                     <span className="vw-rel-t">{r.title}</span>
                     <span className="vw-rel-c">{r.client}</span>

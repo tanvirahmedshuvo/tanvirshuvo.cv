@@ -48,7 +48,7 @@ export function CountUp({ to, suf, dec = 0 }: { to: number; suf: string; dec?: n
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [to]);
-  return <strong ref={ref} aria-label={`${to}${suf}`}><span aria-hidden="true">{v.toFixed(dec)}{suf === '★' ? <em className="cu-star">★</em> : suf}</span></strong>;
+  return <strong ref={ref}><span className="sr-only">{`${to}${suf}`}</span><span aria-hidden="true">{v.toFixed(dec)}{suf === '★' ? <em className="cu-star">★</em> : suf}</span></strong>;
 }
 
 export default function About() {
@@ -60,7 +60,7 @@ export default function About() {
           <Reveal delay={0.08}><PhotoSlider /></Reveal>
         </div>
         <div>
-          <Reveal as="p" className="about-big">
+          <Reveal as="h2" className="about-big">
             Making ideas move and stories stand out.
           </Reveal>
           <div className="about-body">

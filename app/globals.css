@@ -47,7 +47,7 @@ p { margin: 0 0 14px; max-width: 64ch; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .tags span { border: 1px solid var(--line); background: var(--glass); border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #d9d9de; }
 .sec { padding: clamp(80px, 10vw, 150px) var(--pad); position: relative; }
-.sec h2 { font-size: clamp(44px, 6.4vw, 96px); }
+.sec h2:not(.about-big) { font-size: clamp(44px, 6.4vw, 96px); }
 .head-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
 .head-row h2 { text-align: right; }
 @media (max-width: 760px) { .head-row { grid-template-columns: 1fr; } .head-row h2 { text-align: left; } }
@@ -367,7 +367,7 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
   .ring { --cw: 70px; }
 }
 @media (max-width: 480px) {
-  .sec h2 { font-size: clamp(40px, 12vw, 60px); }
+  .sec h2:not(.about-big) { font-size: clamp(40px, 12vw, 60px); }
   .card-txt h3 { font-size: 32px; }
   .about-big { font-size: 24px; line-height: 1.22; }
 }
@@ -1679,7 +1679,7 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 #freelance.sec, #credits.sec { padding-bottom: clamp(40px, 5vw, 70px); }
 .faq.sec { padding-bottom: clamp(110px, 10vw, 150px); }
 @media (max-width: 760px) {
-  #motion { margin-block: 56px; }
+  #motion { margin-block: -24px 12px; }
   #about.sec { padding-top: 20px; }
   #freelance.sec, #credits.sec { padding-bottom: 40px; }
   .faq.sec { padding-bottom: 170px; }
@@ -1807,9 +1807,9 @@ html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(roo
   .burger span { top: 17px; left: 13px; right: 13px; }
 }
 @media (max-width: 340px) { .nav-end { gap: 6px; } .nav-end .snd, .nav-end .theme-btn, .burger { width: 40px; height: 40px; } .burger span { top: 16px; left: 12px; right: 12px; } }
-/* Phones: the full name is already big in the hero, so the navbar shows a TS monogram */
+/* Phones and small landscape screens: the full name is already big in the hero, so the navbar shows a TS monogram */
 .logo-mark { display: none; }
-@media (max-width: 430px) {
+@media (max-width: 660px) {
   .logo-full { display: none; }
   .logo { display: inline-flex; align-items: center; min-width: 48px; min-height: 44px; }
   .logo-mark { display: inline-block; font: 600 30px/1 var(--display); letter-spacing: .01em; }
@@ -1835,3 +1835,9 @@ html { -webkit-tap-highlight-color: transparent; }
 .snd, .theme-btn, .burger { transition: transform .2s cubic-bezier(.22, 1, .36, 1), border-color .3s, background-color .3s; }
 .snd:active, .theme-btn:active, .burger:active { transform: scale(.9); }
 .glass-chips .gc-clock .clock-k { font-family: var(--f-body); font-weight: 500; letter-spacing: 0; }
+
+/* footer: keep items on one baseline */
+.foot { align-items: center; }
+h2.about-big { padding-bottom: 0; letter-spacing: normal; }
+/* small red text: a touch brighter so it passes contrast */
+.kf-app { --ae: #ff4458; }

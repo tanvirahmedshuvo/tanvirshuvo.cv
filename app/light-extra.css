@@ -16,3 +16,6 @@ html.light .faq-item[open] { background: linear-gradient(160deg, #fff0f2, #fffff
 /* Showcase and the videos-page film strip in colour on the light page */
 html.light .reel > img { filter: none; }
 html.light .film-frame img { filter: brightness(.95); }
+html.light .ns-k, html.light .ns-c, html.light .vw-client { color: #c40e26; }
+html.light .lib-n, html.light i.now { background: #c40e26; color: #fff; }
+html.light .rv-upwork b { color: #127a00; }

@@ -1746,7 +1746,7 @@ html.light .theme-btn .tb-moon {
     fill: currentColor;
     stroke: none
 }
-@media (max-width: 430px) {
+@media (max-width: 660px) {
     html.light .logo-mark i {
         color: var(--accent)
     }
