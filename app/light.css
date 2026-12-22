@@ -2113,3 +2113,12 @@ html.light .tl-item.fl .tl-card h3 {
     color: #101011;
     -webkit-text-fill-color: currentColor
 }
+html.light .cf-ferr, html.light .cf .cf-field > .cf-ferr {
+    color: #ff8a96
+}
+html.light .cf [aria-invalid], html.light .news-form [aria-invalid] {
+    border-color: #ff4d5e
+}
+html.light:not(.light) .lib-brands .mono {
+    color: #ff4a5e
+}

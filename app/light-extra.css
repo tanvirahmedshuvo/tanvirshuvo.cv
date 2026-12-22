@@ -48,3 +48,5 @@ html.light .tl-item.fl .tl-card h3 { background: none; color: #101011; }
 html.light .flx-quote small { color: #c40e26; }
 html.light .flx-star { fill: #ffffff; }
 html.light .cf-err, html.light .news-err { color: #c40e26; }
+html.light .cf-ferr, html.light .cf .cf-field > .cf-ferr { color: #c40e26; }
+html.light .lib-brands .mono { color: #c40e26; }

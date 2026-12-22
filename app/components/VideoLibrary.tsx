@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import Label from './Label';
 import { Card, Player } from './Work';
@@ -31,6 +31,17 @@ export default function VideoLibrary() {
     ['tall', 'Reels & social', reels.length],
     ...categories.map(c => [c.id, c.name, count(c.id)] as [Filter, string, number]),
   ];
+  // The chosen filter is kept in the address (/videos/?type=ads), so it can be shared and survives the back button.
+  useEffect(() => {
+    const t = new URLSearchParams(location.search).get('type');
+    if (t && (t === 'wide' || t === 'tall' || categories.some(c => c.id === t))) setF(t as Filter);
+  }, []);
+  const pick = (k: Filter) => {
+    setF(k);
+    const u = new URL(location.href);
+    if (k === 'all') u.searchParams.delete('type'); else u.searchParams.set('type', k);
+    history.replaceState(history.state, '', u);
+  };
   const list = all.filter(v => f === 'all' || (f === 'wide' ? !v.vertical : f === 'tall' ? v.vertical : v.item.cat === f));
   const wide = list.filter(v => !v.vertical);
   const tall = list.filter(v => v.vertical);
@@ -60,7 +71,7 @@ export default function VideoLibrary() {
       <LayoutGroup>
         <div className="lib-filters" role="tablist" aria-label="Filter videos by category">
           {tabs.map(([k, t, n]) => (
-            <button key={k} role="tab" aria-selected={f === k} className={f === k ? 'on' : ''} onClick={e => { setF(k); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }}>
+            <button key={k} role="tab" aria-selected={f === k} className={f === k ? 'on' : ''} onClick={e => { pick(k); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }}>
               {f === k && <motion.span layoutId="lib-pill" className="lib-pill" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
               <span className="lib-t">{t}</span><span className="lib-n">{n}</span>
             </button>

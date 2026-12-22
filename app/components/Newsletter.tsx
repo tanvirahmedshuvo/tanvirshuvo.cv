@@ -1,6 +1,7 @@
 'use client';
 import { track } from '../track';
 import { failText } from '../text';
+import { useFieldErrors } from './fieldErrors';
 import { useRef, useState } from 'react';
 
 type State = 'idle' | 'sending' | 'done' | 'error';
@@ -9,6 +10,7 @@ type State = 'idle' | 'sending' | 'done' | 'error';
 export default function Newsletter() {
   const [state, setState] = useState<State>('idle');
   const [err, setErr] = useState('');
+  const check = useFieldErrors('nl', { email: 'Please add your email.' });
   const started = useRef(Date.now());
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -41,13 +43,14 @@ export default function Newsletter() {
       {state === 'done' ? (
         <p className="news-done" role="status"><span aria-hidden="true">✓</span>You&rsquo;re on the list! Check your inbox for a welcome email.</p>
       ) : (
-        <form className="news-form" onSubmit={submit}>
+        <form className="news-form" onSubmit={submit} {...check.form}>
           <label className="sr-only" htmlFor="nl-email">Your email</label>
-          <input id="nl-email" name="email" type="email" required maxLength={120} autoComplete="email" placeholder="you@company.com" />
+          <input id="nl-email" name="email" type="email" required maxLength={120} autoComplete="email" placeholder="you@company.com" {...check.field('email')} />
           <label className="cf-hp" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
           <button className="btn-pill white" type="submit" disabled={state === 'sending'} data-cursor="Join">
             {state === 'sending' ? 'Joining…' : 'Subscribe'}<span className="arr">↗</span>
           </button>
+          {check.error('email')}
           {state === 'error' && <span className="news-err" role="alert">{err}</span>}
         </form>
       )}

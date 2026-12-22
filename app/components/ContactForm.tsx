@@ -1,6 +1,7 @@
 'use client';
 import { track } from '../track';
 import { failText } from '../text';
+import { useFieldErrors } from './fieldErrors';
 import { useEffect, useRef, useState } from 'react';
 
 const kinds = ['Video ad', 'Motion graphics', 'SaaS / product promo', 'Video editing', 'Reels', 'Something else'];
@@ -11,6 +12,7 @@ const MAX = 1500; // characters in the project details
 export default function ContactForm() {
   const [state, setState] = useState<State>('idle');
   const [err, setErr] = useState('');
+  const check = useFieldErrors('cf', { name: 'Please add your name.', email: 'Please add your email, so I can reply.', message: 'Please tell me a little about the project.' });
   const [kind, setKind] = useState<string[]>([]);
   const [len, setLen] = useState(0);
   const started = useRef(Date.now());
@@ -107,7 +109,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="cf" id="message" ref={form} onSubmit={submit} onInput={() => save()} noValidate={false}>
+    <form className="cf" id="message" ref={form} onSubmit={submit} onInput={() => save()} {...check.form}>
       <div className="cf-head">
         <span className="cf-dot" aria-hidden="true" />
         <span className="mono">New message</span>
@@ -115,10 +117,10 @@ export default function ContactForm() {
       </div>
       <div className="cf-row">
         <label className="cf-field"><span>Your name</span>
-          <input name="name" required maxLength={80} autoComplete="name" placeholder="Jane Smith" />
+          <input name="name" required maxLength={80} autoComplete="name" placeholder="Jane Smith" {...check.field('name')} />{check.error('name')}
         </label>
         <label className="cf-field"><span>Email</span>
-          <input name="email" type="email" required maxLength={120} autoComplete="email" placeholder="you@company.com" />
+          <input name="email" type="email" required maxLength={120} autoComplete="email" placeholder="you@company.com" {...check.field('email')} />{check.error('email')}
         </label>
       </div>
       <fieldset className="cf-kinds">
@@ -129,7 +131,7 @@ export default function ContactForm() {
       </fieldset>
       <label className="cf-field"><span className="cf-lab">Project details<em className={`cf-count${len > MAX * 0.9 ? ' near' : ''}`} aria-live="polite">{len} / {MAX}</em></span>
         <textarea name="message" required minLength={10} maxLength={MAX} rows={5} onChange={e => setLen(e.currentTarget.value.length)}
-          placeholder="Tell me about the video, length, deadline and budget…" />
+          placeholder="Tell me about the video, length, deadline and budget…" {...check.field('message')} />{check.error('message')}
       </label>
       <label className="cf-hp" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       <div className="cf-foot">
