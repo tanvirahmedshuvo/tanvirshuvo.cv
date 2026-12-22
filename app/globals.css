@@ -2309,3 +2309,9 @@ html[data-game] .snd-tip { display: none; }
 /* off-screen sections wait: see Still.tsx. No :has() on html, body or main: it makes the browser restyle the whole page on every small change. */
 /* only the endless loops: pop-ups live inside these sections and must still open */
 [data-still] .ac-status i, [data-still] .cf-dot, [data-still] .film-track, [data-still] .flx-badge, [data-still] .flx-star, [data-still] .ns-rec i, [data-still] .rec, [data-still] .ring, [data-still] .shoot, [data-still] .ticker-track, [data-still] .tk-track, [data-still] .tl-now i, [data-still] .vf-rec i, [data-still] .btn-reel-ic::after, [data-still] .kf-hint::before, [data-still] .sky::before, [data-still] .sky::after { animation-play-state: paused !important; }
+/* price page: several types of video at once, each with its own length and amount */
+.pc-hint { margin-left: 6px; color: var(--mute); font-size: 14px; font-weight: 400; }
+.pc-item .pc-item-t { max-width: none; } .pc-item-t { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); color: #fff; font-size: 17px; } .pc-item-t span { font-weight: 600; white-space: nowrap; }
+.pc-item { display: grid; gap: inherit; }
+.pc-list { list-style: none; width: 100%; margin: 0; padding: 0; } .pc-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); color: #fff; }
+.pc-list span { display: grid; min-width: 0; } .pc-list b { font-weight: 600; font-size: 15px; } .pc-list small { font-size: 14px; color: var(--mute); } .pc-list em { font-style: normal; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }

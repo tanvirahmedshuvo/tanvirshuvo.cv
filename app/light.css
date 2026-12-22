@@ -2209,3 +2209,17 @@ html.light .wr-steps .wr-eg {
 html.light .wr-eg b {
     color: #101011
 }
+html.light .pc-hint {
+    color: var(--mute)
+}
+html.light .pc-item-t {
+    border-top: 1px solid var(--line);
+    color: #101011
+}
+html.light .pc-list li {
+    border-top: 1px solid var(--line);
+    color: #101011
+}
+html.light .pc-list small {
+    color: var(--mute)
+}

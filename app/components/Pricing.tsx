@@ -34,22 +34,34 @@ function Stepper({ label, value, max, set }: { label: string; value: number; max
   );
 }
 
-/** The /pricing/ page. Price calculator: pick a video type, length and amount, then send the choices to the contact form. */
-export default function Pricing() {
-  const [kind, setKind] = useState<Kind | null>(null);   // nothing is picked for the visitor
-  const [mins, setMins] = useState(5);
-  const [len, setLen] = useState('');
-  const [count, setCount] = useState(1);
+type Choice = { count: number; mins: number; len: string };
+type Prices = { short: number; minute: number; longMinute: number; saas: number };
+/** Price of one video. 0 = custom quote. */
+const each = (k: Kind, c: Choice, p: Prices) => (k === 'Reels' ? p.short : k === 'Video editing' ? editPrice(c.mins, p) : k === 'SaaS / product promo' ? p.saas : 0);
+const amount = (k: Kind, n: number) => (k === 'Reels' ? s(n, 'Short/Reel').replace('Short/Reels', 'Shorts/Reels') : s(n, k === 'SaaS / product promo' ? 'project' : 'video'));
+/** How the price of one choice is worked out, e.g. "2 videos × 5 minutes × $15". */
+const math = (k: Kind, c: Choice) => {
+  const what = amount(k, c.count);
+  if (k === 'Reels') return `${what} × ${usd(prices.short)}`;
+  if (k === 'SaaS / product promo') return `${what} × ${usd(prices.saas)}`;
+  if (k === 'Video editing') return c.mins > longAfter
+    ? `${what} × (${longAfter} min × ${usd(prices.minute)} + ${c.mins - longAfter} min × ${usd(prices.longMinute)})`
+    : `${what} × ${s(c.mins, 'minute')} × ${usd(prices.minute)}`;
+  return `${what}${c.len ? `, ${c.len.toLowerCase()}` : ''}`;
+};
 
-  const t = types.find(x => x.kind === kind);
-  const edit = kind === 'Video editing';
-  const reel = kind === 'Reels', saas = kind === 'SaaS / product promo';
-  const cost = (p: { short: number; minute: number; longMinute: number; saas: number }) => (reel ? p.short : edit ? editPrice(mins, p) : saas ? p.saas : 0);
-  const each = cost(prices);
-  const total = each * count;
-  const regular = cost(prices.regular) * count;
-  const what = kind === 'Reels' ? s(count, 'Short/Reel').replace('Short/Reels', 'Shorts/Reels') : s(count, 'video');
-  const sum = kind === 'Reels' ? `${what} × ${usd(prices.short)}` : edit ? (mins > longAfter ? `${what} × (${longAfter} min × ${usd(prices.minute)} + ${mins - longAfter} min × ${usd(prices.longMinute)})` : `${what} × ${s(mins, 'minute')} × ${usd(prices.minute)}`) : saas ? `${s(count, 'project')} × ${usd(prices.saas)}` : `${what}${len ? `, ${len.toLowerCase()}` : ''}`;
+/** The /pricing/ page. Price calculator: pick one or more video types, set length and amount for each, then send the choices to the contact form. */
+export default function Pricing() {
+  // Nothing is picked for the visitor. Clearing a choice and picking it again starts it fresh.
+  const [picked, setPicked] = useState<Partial<Record<Kind, Choice>>>({});
+  const toggle = (k: Kind) => setPicked(v => { const n = { ...v }; if (n[k]) delete n[k]; else n[k] = { count: 1, mins: 5, len: '' }; return n; });
+  const change = (k: Kind, c: Partial<Choice>) => setPicked(v => (v[k] ? { ...v, [k]: { ...v[k]!, ...c } } : v));
+
+  const items = types.filter(t => picked[t.kind]).map(t => ({ ...t, c: picked[t.kind]! }));
+  const any = items.length > 0, many = items.length > 1;
+  const sumOf = (p: Prices) => items.reduce((n, x) => n + each(x.kind, x.c, p) * x.c.count, 0);
+  const total = sumOf(prices), regular = sumOf(prices.regular);
+  const quotes = items.filter(x => !each(x.kind, x.c, prices));
 
   // Phones: the price sits below the options, so a small bar shows it while the options are on screen.
   const form = useRef<HTMLDivElement>(null), price = useRef<HTMLParagraphElement>(null);
@@ -65,16 +77,22 @@ export default function Pricing() {
     return () => io.disconnect();
   }, []);
   useEffect(() => {
-    document.documentElement.toggleAttribute('data-pc-bar', bar && !!kind);   // hides the "Start a project" bar meanwhile
+    document.documentElement.toggleAttribute('data-pc-bar', bar && any);   // hides the "Start a project" bar meanwhile
     return () => document.documentElement.removeAttribute('data-pc-bar');
-  }, [bar, kind]);
+  }, [bar, any]);
 
   const send = () => {
-    if (!t) return;
-    const lines = [`Type: ${t.label}`, edit ? `Finished length: ${s(mins, 'minute')} each` : reel ? '' : `Length: ${len || 'not chosen yet'}`, `How many: ${count}`,
-      total ? `Estimate from your site: ${usd(total)} (first project price, regular ${usd(regular)})` : 'Please send me a quote.'];
-    track('price_calculator_send', { type: t.kind, value: total, currency: 'USD' });
-    dispatchEvent(new CustomEvent('project-brief', { detail: { kind: t.kind, message: lines.filter(Boolean).join('\n') + '\n\nAbout the project: ' } }));
+    if (!any) return;
+    const lines = [`Type: ${items.map(x => x.label).join(' + ')}`,
+      ...items.map(({ kind, label, c }) => {
+        const cost = each(kind, c, prices) * c.count;
+        const len = kind === 'Reels' ? '' : kind === 'Video editing' ? `, ${s(c.mins, 'minute')} each` : `, length: ${c.len || 'not chosen yet'}`;
+        return `- ${label}: ${amount(kind, c.count)}${len}, ${cost ? usd(cost) : 'custom quote'}`;
+      }),
+      total ? `Estimate from your site: ${usd(total)} (first project price, regular ${usd(regular)})` : '',
+      quotes.length ? `Please send me a quote${total ? ` for: ${quotes.map(x => x.label).join(', ')}` : ''}.` : ''];
+    track('price_calculator_send', { type: items.map(x => x.kind).join(', '), value: total, currency: 'USD' });
+    dispatchEvent(new CustomEvent('project-brief', { detail: { kinds: items.map(x => x.kind), message: lines.filter(Boolean).join('\n') + '\n\nAbout the project: ' } }));
   };
 
   return (
@@ -86,42 +104,49 @@ export default function Pricing() {
       <Reveal className="pc-box" delay={0.08}>
         <div className="pc-form" ref={form}>
           <fieldset>
-            <legend>What do you need?</legend>
+            <legend>What do you need? <small className="pc-hint">Choose one or more</small></legend>
             <div className="pc-types">
               {types.map(x => (
                 <label key={x.kind} className="pc-type">
-                  <input type="radio" name="pc-kind" checked={kind === x.kind} onChange={() => setKind(x.kind)}
-                    onClick={() => { if (kind === x.kind) setKind(null); }}
-                    onKeyDown={e => { if (e.key === ' ' && kind === x.kind) { e.preventDefault(); setKind(null); } }} />{/* a second tap clears the choice */}
+                  <input type="checkbox" checked={!!picked[x.kind]} onChange={() => toggle(x.kind)} />
                   <span><b>{x.label}</b><small>{x.was && <><span className="sr-only">Regular price </span><s>{x.was}</s><span className="sr-only">, first project </span> </>}<em>{x.note}</em></small></span>
                 </label>
               ))}
             </div>
           </fieldset>
-          {edit && (
-            <div className="pc-line">
-              <label htmlFor="pc-mins"><b>Finished length of each video</b><small>{s(mins, 'minute')}</small></label>
-              <input id="pc-mins" type="range" min={1} max={MAX_MINS} value={mins} aria-valuetext={s(mins, 'minute')} onChange={e => setMins(+e.target.value)}
-                style={{ '--p': `${(mins - 1) / (MAX_MINS - 1) * 100}%` } as React.CSSProperties} />
-              <p className="pc-long">For YouTube and other long videos: {usd(prices.minute)} per minute for the first {longAfter} minutes, then {usd(prices.longMinute)} per minute. I count the finished video, not your raw footage.</p>
+          {items.map(({ kind, label, c }, i) => (
+            <div key={kind} className="pc-item" role="group" aria-label={label}>
+              {many && <p className="pc-item-t"><b>{label}</b><span>{each(kind, c, prices) ? usd(each(kind, c, prices) * c.count) : 'Custom quote'}</span></p>}
+              {kind === 'Video editing' && (
+                <div className="pc-line">
+                  <label htmlFor="pc-mins"><b>Finished length of each video</b><small>{s(c.mins, 'minute')}</small></label>
+                  <input id="pc-mins" type="range" min={1} max={MAX_MINS} value={c.mins} aria-valuetext={s(c.mins, 'minute')} onChange={e => change(kind, { mins: +e.target.value })}
+                    style={{ '--p': `${(c.mins - 1) / (MAX_MINS - 1) * 100}%` } as React.CSSProperties} />
+                  <p className="pc-long">For YouTube and other long videos: {usd(prices.minute)} per minute for the first {longAfter} minutes, then {usd(prices.longMinute)} per minute. I count the finished video, not your raw footage.</p>
+                </div>
+              )}
+              {kind !== 'Video editing' && kind !== 'Reels' && (
+                <div className="pc-line">
+                  <label htmlFor={`pc-len-${i}`}><b>Length of each video</b></label>
+                  <select id={`pc-len-${i}`} value={c.len} onChange={e => change(kind, { len: e.target.value })}><option value="" disabled>Choose a length</option>{lengths.map(l => <option key={l}>{l}</option>)}</select>
+                </div>
+              )}
+              <div className="pc-line pc-count">
+                <b>How many videos?</b>
+                <Stepper label={`How many videos: ${label}`} value={c.count} max={50} set={n => change(kind, { count: n })} />
+              </div>
             </div>
-          )}
-          {t && !reel && !edit && (
-            <div className="pc-line">
-              <label htmlFor="pc-len"><b>Length of each video</b></label>
-              <select id="pc-len" value={len} onChange={e => setLen(e.target.value)}><option value="" disabled>Choose a length</option>{lengths.map(l => <option key={l}>{l}</option>)}</select>
-            </div>
-          )}
-          {t && <div className="pc-line pc-count">
-            <b>How many videos?</b>
-            <Stepper label="How many videos" value={count} max={50} set={setCount} />
-          </div>}
+          ))}
         </div>
         <div className="pc-sum">
           <span className="pc-badge">{total ? `${Math.round((1 - total / regular) * 100)}% off your first project` : 'First project discount'}</span>
           {total > 0 && <p className="pc-was">Regular price <s>{usd(regular)}</s></p>}
-          <p className="pc-total" aria-live="polite" ref={price}>{total ? <><span className="sr-only">Estimate: </span>{usd(total)}</> : t ? 'Custom quote' : 'Your price'}</p>
-          {t && <p className="pc-math">{sum}</p>}
+          <p className="pc-total" aria-live="polite" ref={price}>{total ? <><span className="sr-only">Estimate: </span>{usd(total)}</> : any ? 'Custom quote' : 'Your price'}</p>
+          {any && !many && <p className="pc-math">{math(items[0].kind, items[0].c)}</p>}
+          {many && <ul className="pc-list">{items.map(({ kind, label, c }) => (
+            <li key={kind}><span><b>{label}</b><small>{math(kind, c)}</small></span><em>{each(kind, c, prices) ? usd(each(kind, c, prices) * c.count) : 'Quote'}</em></li>
+          ))}</ul>}
+          {total > 0 && quotes.length > 0 && <p className="pc-math">Plus a custom quote for {quotes.map(x => x.label).join(' and ')}.</p>}
           {total > 0 && <div className="pc-pay">
             <dl>
               <div><dt>To start ({deposit}%)</dt><dd>{usd(total * deposit / 100)}</dd></div>
@@ -129,11 +154,11 @@ export default function Pricing() {
             </dl>
             <p>This is for working directly with me. On Upwork you pay through Upwork. <a href="#rules" onClick={e => { e.preventDefault(); dispatchEvent(new Event('open-rules')); }}>See the rules</a></p>
           </div>}
-          <p className="pc-note">{!t ? 'Choose what you need and your price shows here.' : total
+          <p className="pc-note">{!any ? 'Choose what you need and your price shows here.' : total
             ? 'The discount is for your first project with me. From the second project on, the regular price applies.'
             : 'The price depends on the style and the script. Send me the details and I will reply with a price, including a discount for your first project with me.'}</p>
-          {t && <button type="button" className="btn-pill" onClick={send}>{total ? 'Send details' : 'Ask for a quote'}<span className="arr" aria-hidden="true">↗</span></button>}
-          {t && <p className="pc-free">Asking is free. You pay nothing now.</p>}
+          {any && <button type="button" className="btn-pill" onClick={send}>{total ? 'Send details' : 'Ask for a quote'}<span className="arr" aria-hidden="true">↗</span></button>}
+          {any && <p className="pc-free">Asking is free. You pay nothing now.</p>}
         </div>
         <div className="pc-inc">
           <h2>Included in the price</h2>
@@ -144,9 +169,9 @@ export default function Pricing() {
           <dl>{promises.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
         </div>
       </Reveal>
-      <a className={`pc-bar${bar && t ? ' on' : ''}`} href="#pc-price" tabIndex={-1} aria-hidden="true"
+      <a className={`pc-bar${bar && any ? ' on' : ''}`} href="#pc-price" tabIndex={-1} aria-hidden="true"
         onClick={e => { e.preventDefault(); price.current?.closest('.pc-sum')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }}>
-        <span>{t?.label}<small>{total ? sum : 'Price after I see the details'}</small></span>
+        <span>{many ? `${items.length} types of video` : items[0]?.label}<small>{!total ? 'Price after I see the details' : many ? (quotes.length ? 'Plus a custom quote' : 'Total') : any && math(items[0].kind, items[0].c)}</small></span>
         <b>{total ? usd(total) : 'Custom quote'}</b><i>↓</i>
       </a>
     </section>

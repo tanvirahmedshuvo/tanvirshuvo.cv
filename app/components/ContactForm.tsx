@@ -36,8 +36,8 @@ export default function ContactForm() {
   // The price calculator sends its choices here. Text the visitor already typed is kept below them.
   useEffect(() => {
     const fill = (e: Event) => {
-      const { kind: k, message } = (e as CustomEvent<{ kind: string; message: string }>).detail;
-      setState('idle'); setKind([k]);
+      const { kinds: ks, message } = (e as CustomEvent<{ kinds: string[]; message: string }>).detail;
+      setState('idle'); setKind(ks);
       requestAnimationFrame(() => {
         const f = form.current; if (!f) return;
         const box = f.elements.namedItem('message') as HTMLTextAreaElement;
@@ -56,7 +56,7 @@ export default function ContactForm() {
         go();
         [120, 400, 900, 1600].forEach(ms => setTimeout(go, ms));
         setTimeout(stop, 1700);
-        save([k]);
+        save(ks);
       });
     };
     addEventListener('project-brief', fill);
