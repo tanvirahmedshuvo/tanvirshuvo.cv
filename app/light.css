@@ -1600,13 +1600,13 @@ html.light .clock-dot {
 html.light .clock-k {
     color: var(--mute)
 }
-@media (max-width: 480px) {
+@media (max-width: 309px) {
     html.light .glass-chips .gc-clock {
         border: 1px solid #10101138;
         background: none
     }
 }
-@media (max-width: 480px) {
+@media (max-width: 309px) {
     html.light .glass-chips .gc-clock .clock-k {
         color: inherit
     }
@@ -2018,32 +2018,48 @@ html.light .wr-pop-body:focus-visible {
     }
 }
 @media (max-width: 1200px) {
-    html.light .sh-tile {
-        border: 1px solid var(--line);
-        background: #ffffff;
-        box-shadow: inset 0 1px 0 #12121709;
+    html.light .sl li + li {
+        border-top: 1px solid #10101117
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sl-row {
         color: #101011
     }
 }
 @media (max-width: 1200px) {
-    html.light .sh-tile:active {
+    html.light .sl-row:active {
         background: #ffffff
     }
 }
 @media (max-width: 1200px) {
-    html.light .sh-tile > svg {
-        fill: none;
-        stroke: var(--accent)
+    html.light .sl-n {
+        color: #49494f
     }
 }
 @media (max-width: 1200px) {
-    html.light .sh-tile[aria-current] {
-        border-color: var(--accent)
+    html.light .sl-row small {
+        color: #3e3e43
     }
 }
 @media (max-width: 1200px) {
-    html.light .sh-txt small {
-        color: #35353a
+    html.light .sl-go {
+        background: #ffffff
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sl-row.on {
+        background: linear-gradient(90deg, #e8112d47, #e8112d0d)
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sl-row.on::before {
+        background: var(--accent)
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sl-row.on :is(small, html.light .sl-n) {
+        color: #101011
     }
 }
 @media (max-width: 1200px) {
@@ -2055,5 +2071,40 @@ html.light .wr-pop-body:focus-visible {
 @media (max-width: 1200px) {
     html.light .sheet :focus-visible {
         outline: 2px solid var(--accent)
+    }
+}
+@media (max-width: 1200px) {
+    html.light .nav, html.light .nav.solid {
+        border: 1px solid #10101124;
+        background: linear-gradient(180deg, #ffffff8f, #fdfdfd80 55%, #ffffff8f);
+        box-shadow: 0 16px 34px -18px #1212172d, inset 0 1px 0 #12121713, inset 0 -10px 18px -12px #12121709
+    }
+}
+@media (max-width: 1200px) {
+    html.light .nav .nav-end :is(.snd, html.light .theme-btn) {
+        border-color: transparent;
+        background: none
+    }
+}
+@media (max-width: 1200px) {
+    html.light .nav .nav-end :is(.snd, html.light .theme-btn):active {
+        background: #ffffff
+    }
+}
+@media (max-width: 1200px) {
+    html.light .nav .nav-end .snd.on {
+        background: #e8112d2e
+    }
+}
+@media (max-width: 1200px) {
+    html.light .nav .nav-end .nav-clock {
+        border: 0;
+        border-right: 1px solid #1010112e;
+        background: none
+    }
+}
+@media (max-width: 1200px) {
+    html.light .nav .clock-k {
+        color: #3c3c41
     }
 }

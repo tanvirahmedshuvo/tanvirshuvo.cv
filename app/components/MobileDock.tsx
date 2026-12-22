@@ -12,18 +12,19 @@ const ICONS = {
   work: 'M4 6.5h16v11H4zM10.3 9.3v5.4l4.4-2.7z',
   price: 'M12.3 4H20v7.7l-8.3 8.3L4 12.3zM16.3 7.7h.01',
   hire: 'M4 5.5h16v10.8h-7.4L8 20v-3.7H4zM8.5 11h7M12 7.7v6.6',
-  user: 'M12 11.5a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6zM4.8 20c.7-3.6 3.6-5.4 7.2-5.4s6.5 1.8 7.2 5.4',
-  spark: 'M12 4l1.9 6.1L20 12l-6.1 1.9L12 20l-1.9-6.1L4 12l6.1-1.9z',
-  bag: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
-  star: 'M12 4l2.4 5.1 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.8l5.6-.7z',
 };
 const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 
-const tiles: [string, string, string, string][] = [
-  ['About', 'Who I am', '#about', ICONS.user],
-  ['Services', 'What I can make', '#services', ICONS.spark],
-  ['Experience', 'Where I worked', '#credits', ICONS.bag],
-  ['Reviews', 'What clients say', '#reviews', ICONS.star],
+const rows: [string, string, string][] = [
+  ['About', 'Who I am', '#about'],
+  ['Work', 'Featured projects', '#work'],
+  ['Videos', 'Watch all my videos', '/videos/'],
+  ['Services', 'What I can make', '#services'],
+  ['Pricing', 'Calculate your price', '/pricing/'],
+  ['Experience', 'My past jobs', '#credits'],
+  ['Reviews', 'What clients say', '#reviews'],
+  ['Contact', 'Tell me your idea', '#contact'],
+  ['Hook game', '1-minute play', '/hook-game/'],
 ];
 const spring = { type: 'spring', stiffness: 420, damping: 38 } as const;
 
@@ -116,21 +117,21 @@ export default function MobileDock({ home, active, open, setOpen, to, go }: Prop
             onDragStartCapture={(e: React.DragEvent) => e.preventDefault()}
             onClickCapture={(e: React.MouseEvent) => { if (moved.current) { e.preventDefault(); e.stopPropagation(); } }}>
             <span className="sh-grab" aria-hidden="true" />
-            <a className="sh-tile sh-img sh-videos" href="/videos/" onClick={e => go(e, '/videos/')} aria-current={!home && active === '/videos/' ? 'true' : undefined}>
-              <img src="/work/showreel-9x16.webp" alt="" />
-              <span className="sh-play" aria-hidden="true">▶</span>
-              <span className="sh-txt"><b>Videos</b><small>Watch all my work</small></span>
-            </a>
-            {tiles.map(([t, s, h, d]) => (
-              <a key={h} className="sh-tile" href={to(h)} onClick={e => go(e, h)} aria-current={active === h ? 'true' : undefined}>
-                <Icon d={d} /><span className="sh-txt"><b>{t}</b><small>{s}</small></span>
-              </a>
-            ))}
-            <a className="sh-tile sh-wide sh-img" href="/hook-game/" onClick={e => go(e, '/hook-game/')} aria-current={active === '/hook-game/' ? 'true' : undefined}>
-              <img src="/hook/3a.webp" alt="" />
-              <span className="sh-txt"><b>Can you spot the hook?</b><small>Play my 1-minute game</small></span>
-              <span className="sh-arr" aria-hidden="true">↗</span>
-            </a>
+            <ol className="sl">
+              {rows.map(([t, d, h], i) => {
+                const now = active === h;
+                return (
+                  <motion.li key={h} initial={{ x: -14, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.04 + i * 0.022, duration: 0.3, ease: 'easeOut' }}>
+                    <a className={`sl-row${now ? ' on' : ''}`} href={to(h)} onClick={e => go(e, h)} aria-current={now ? 'true' : undefined}>
+                      <span className="sl-n mono" aria-hidden="true">0{i + 1}</span>
+                      <b>{t}</b>
+                      <small>{now ? 'You\u2019re here' : d}</small>
+                      <span className={`sl-go${h === '/videos/' ? ' play' : ''}`} aria-hidden="true">{h === '/videos/' ? '\u25b6' : home && h.startsWith('#') ? '\u2193' : '\u2197'}</span>
+                    </a>
+                  </motion.li>
+                );
+              })}
+            </ol>
             <div className="sh-soc">
               <a href={`mailto:${links.email}`}>Email</a>
               <a href={links.upwork} target="_blank" rel="noopener">Upwork</a>
