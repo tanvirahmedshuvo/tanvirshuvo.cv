@@ -30,30 +30,7 @@ html.light .hg-dots li:not([class]), html.light .hg-dots li[class=""] { backgrou
 
 /* Price calculator: the payment split needs a visible box on the white card. */
 html.light .pc-sum .pc-pay { background: #1010110d; }
-
-/* Phone dock and sheet: text on red stays white. */
-html.light .dock .dk-hire, html.light .sheet .sl-go.play { color: #ffffff; }
-html.light .dk-pill { background: #10101114; box-shadow: inset 0 1px 0 #ffffffb3; }
-/* Clear glass on the light page */
-html.light .dock { background: linear-gradient(180deg, #ffffffb8, #ffffff80 55%, #ffffffa3); border-color: #ffffffcc; box-shadow: 0 18px 40px -18px #1010114d, 0 0 0 .5px #10101124, inset 0 1px 0 #ffffff, inset 0 -10px 18px -12px #ffffffcc; }
-html.light .dk-i { color: #2c2c32; }
-html.light .dk-i.on { color: #101011; }
-html.light .dock .dk-hire { background: linear-gradient(180deg, #e01a34, #c60d24); }
-html.light .sheet-veil { background: rgb(30 28 26 / .38); }
-html.light .sheet { background: linear-gradient(180deg, #ffffffc7, #f4f2eebf 40%); border-color: #ffffffcc; box-shadow: 0 30px 70px -24px #10101180, inset 0 1px 0 #ffffff; }
-html.light .sh-soc a { background: #ffffffb3; }
-html.light .sl li + li { border-color: #1010111a; }
-html.light .sl-row:active { background: #ffffffb3; }
-html.light .sl-row small, html.light .sl-n { color: #4a4a52; }
-html.light .sl-go:not(.play) { background: #10101112; }
-html.light .sl-row.on { background: linear-gradient(90deg, #e8112d2e, #e8112d08); }
-html.light .sl-row.on :is(small, .sl-n) { color: #a30b20; }
-html.light .sh-grab { background: #10101138; }
-@media (max-width: 1200px) {
-  html.light .nav, html.light .nav.solid { background: linear-gradient(180deg, #ffffffb8, #ffffff80 55%, #ffffffa3); border-color: #ffffffcc; box-shadow: 0 16px 34px -20px #1010114d, 0 0 0 .5px #10101124, inset 0 1px 0 #ffffff, inset 0 -10px 18px -12px #ffffffcc; }
-  html.light .nav .nav-end :is(.snd, .theme-btn) { background: none; border-color: transparent; }
-  html.light .nav .nav-end .snd.on { background: #e8112d1f; }
-  html.light .nav .nav-end .nav-clock { background: none; border-color: #10101126; }
-  html.light .nav .clock-k { color: #55555d; }
-}
-html.light .sheet .sl-go.play { background: #d50f28; }
+html.light .menu-list a small, html.light .menu-d { color: #4a4a52; }
+html.light .menu-here { color: #a30b20; }
+html.light .menu-list a .menu-play { background: #d50f28; color: #ffffff; }
+html.light .menu-list a:hover .menu-play, html.light .menu-list a:active .menu-play { color: #ffffff; }

@@ -1,12 +1,17 @@
 'use client';
 import { useEffect, useState } from 'react';
-import MobileDock from './MobileDock';
+import { AnimatePresence, motion } from 'motion/react';
+import { links } from '../data';
 import QuickBar from './QuickBar';
 import Sound from './Sound';
 import LocalTime from './LocalTime';
 import ThemeToggle from './ThemeToggle';
 
 const items = [['About', '#about'], ['Work', '#work'], ['Videos', '/videos/'], ['Services', '#services'], ['Pricing', '/pricing/'], ['Experience', '#credits'], ['Reviews', '#reviews'], ['Contact', '#contact']];
+
+// Small line next to each name in the phone menu.
+const about: Record<string, string> = { '#about': 'Who I am', '#work': 'Featured projects', '/videos/': 'Watch all my videos', '#services': 'What I can make', '/pricing/': 'Calculate your price', '#credits': 'My past jobs', '#reviews': 'What clients say', '#contact': 'Tell me your idea' };
+type Closer = { onclose: (() => void) | null; destroy: () => void };
 
 export default function Nav({ home = true, page = '/videos/' }: { home?: boolean; page?: string }) {
   const to = (h: string) => (h.startsWith('#') && !home ? '/' + h : h);
@@ -26,18 +31,17 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
   const go = (e: React.MouseEvent, h: string) => {
     setOpen(false);
     document.documentElement.classList.remove('menu-open');
-    // Other pages have their own contact form; everything else with "#" lives on the homepage.
-    const el = h.startsWith('#') && (home || h === '#contact') ? document.getElementById(h.slice(1)) : null;
-    const top = home && h === '#top';
-    if (!el && !top) return; // another page: let the browser go there
+    if (!home || !h.startsWith('#')) return; // another page: let the browser go there
     e.preventDefault();
+    const el = document.getElementById(h.slice(1));
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-      // Far away: skip most of the page and glide only the last part, so it feels quick and never races past everything.
-      const y = top ? 0 : el!.getBoundingClientRect().top + scrollY, gap = y - scrollY, near = innerHeight * 0.8;
-      if (Math.abs(gap) > innerHeight * 2.5) scrollTo({ top: y - Math.sign(gap) * near, behavior: 'instant' });
-      if (top) scrollTo({ top: 0, behavior }); else el!.scrollIntoView({ behavior, block: 'start' });
-      history.replaceState(null, '', top ? location.pathname : h);
+      if (el) {
+        // Far away: jump most of the way, then glide the last part.
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, far = el.getBoundingClientRect().top;
+        if (!calm && Math.abs(far) > innerHeight * 2) scrollBy({ top: far - Math.sign(far) * innerHeight * 0.8, behavior: 'instant' });
+        el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      }
+      history.replaceState(null, '', h);
     }));
   };
   // While the phone menu is open: the page behind can't scroll, and Escape closes it.
@@ -47,7 +51,11 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
     html.classList.add('menu-open');
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     addEventListener('keydown', key);
-    return () => { html.classList.remove('menu-open'); removeEventListener('keydown', key); };
+    // The Android back button closes the menu instead of leaving the page.
+    const CW = (window as unknown as { CloseWatcher?: new () => Closer }).CloseWatcher;
+    const cw = CW ? new CW() : null;
+    if (cw) cw.onclose = () => setOpen(false);
+    return () => { cw?.destroy(); html.classList.remove('menu-open'); removeEventListener('keydown', key); };
   }, [open]);
   return (
     <>
@@ -65,9 +73,41 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
         <Sound />
         <ThemeToggle />
         <LocalTime className="nav-clock" />
+        <button className="burger" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+          <span className={open ? 'x' : ''} />
+        </button>
         </div>
       </header>
-      <MobileDock home={home} active={active} open={open} setOpen={setOpen} to={to} go={go} />
+      <AnimatePresence>
+        {open && (
+          <motion.nav id="menu" className="menu" aria-label="Menu"
+            initial={{ clipPath: 'circle(0% at 100% 0%)' }} animate={{ clipPath: 'circle(150% at 100% 0%)' }}
+            exit={{ clipPath: 'circle(0% at 100% 0%)' }} transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}>
+            <span className="menu-k mono">Menu</span>
+            <ul className="menu-list">
+              {items.map(([t, h], i) => (
+                <motion.li key={h} initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.08 + i * 0.03, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
+                  <a href={to(h)} onClick={e => go(e, h)} className={active === h ? 'on' : ''} aria-current={active === h ? 'true' : undefined}>
+                    <small className="mono">0{i + 1}</small><span className="menu-t">{t}</span>
+                    {active === h ? <em className="menu-here mono">You&rsquo;re here</em> : <span className="menu-d">{about[h]}</span>}
+                    {h === '/videos/' ? <span className="menu-arr menu-play" aria-hidden="true">▶</span> : <span className="menu-arr" aria-hidden="true">{home && h.startsWith('#') ? '↓' : '↗'}</span>}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+            <motion.div className="menu-foot" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.4 }}>
+              <a className="btn-pill" href={to('#contact')} onClick={e => go(e, '#contact')}>Start a project<span className="arr">↗</span></a>
+              <div className="menu-row"><LocalTime className="menu-clock" /></div>
+              <div className="menu-soc">
+                <a className="menu-mail" href={`mailto:${links.email}`}>Email</a>
+                <a href={links.upwork} target="_blank" rel="noopener">Upwork ↗</a>
+                <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a href={links.drive} target="_blank" rel="noopener">Drive ↗</a>
+              </div>
+            </motion.div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
       <QuickBar />
     </>
   );
