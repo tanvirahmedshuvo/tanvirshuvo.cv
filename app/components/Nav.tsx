@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { links } from '../data';
+import MobileDock from './MobileDock';
 import QuickBar from './QuickBar';
 import Sound from './Sound';
 import LocalTime from './LocalTime';
@@ -27,12 +26,15 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
   const go = (e: React.MouseEvent, h: string) => {
     setOpen(false);
     document.documentElement.classList.remove('menu-open');
-    if (!home || !h.startsWith('#')) return; // another page: let the browser go there
+    // Other pages have their own contact form; everything else with "#" lives on the homepage.
+    const el = h.startsWith('#') && (home || h === '#contact') ? document.getElementById(h.slice(1)) : null;
+    const top = home && h === '#top';
+    if (!el && !top) return; // another page: let the browser go there
     e.preventDefault();
-    const el = document.getElementById(h.slice(1));
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      history.replaceState(null, '', h);
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      if (top) scrollTo({ top: 0, behavior }); else el?.scrollIntoView({ behavior, block: 'start' });
+      history.replaceState(null, '', top ? location.pathname : h);
     }));
   };
   // While the phone menu is open: the page behind can't scroll, and Escape closes it.
@@ -60,41 +62,9 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
         <Sound />
         <ThemeToggle />
         <LocalTime className="nav-clock" />
-        <button className="burger" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
-          <span className={open ? 'x' : ''} />
-        </button>
         </div>
       </header>
-      <AnimatePresence>
-        {open && (
-          <motion.nav id="menu" className="menu" aria-label="Menu"
-            initial={{ clipPath: 'circle(0% at 100% 0%)' }} animate={{ clipPath: 'circle(150% at 100% 0%)' }}
-            exit={{ clipPath: 'circle(0% at 100% 0%)' }} transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}>
-            <span className="menu-k mono">Menu</span>
-            <ul className="menu-list">
-              {items.map(([t, h], i) => (
-                <motion.li key={h} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.15 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}>
-                  <a href={to(h)} onClick={e => go(e, h)} className={active === h ? 'on' : ''} aria-current={active === h ? 'true' : undefined}>
-                    <small className="mono">0{i + 1}</small><span className="menu-t">{t}</span>
-                    {active === h && <em className="menu-here mono">You&rsquo;re here</em>}
-                    <span className="menu-arr" aria-hidden="true">{home && h.startsWith('#') ? '↓' : '↗'}</span>
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-            <motion.div className="menu-foot" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
-              <a className="btn-pill" href={to('#contact')} onClick={e => go(e, '#contact')}>Start a project<span className="arr">↗</span></a>
-              <div className="menu-row"><LocalTime className="menu-clock" /></div>
-              <div className="menu-soc">
-                <a className="menu-mail" href={`mailto:${links.email}`}>Email</a>
-                <a href={links.upwork} target="_blank" rel="noopener">Upwork ↗</a>
-                <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a href={links.drive} target="_blank" rel="noopener">Drive ↗</a>
-              </div>
-            </motion.div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+      <MobileDock home={home} active={active} open={open} setOpen={setOpen} to={to} go={go} />
       <QuickBar />
     </>
   );

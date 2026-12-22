@@ -91,16 +91,6 @@ html.light .pills a.on {
 html.light .cta {
     background: var(--red)
 }
-html.light .burger {
-    border: 1px solid var(--line);
-    background: var(--glass)
-}
-html.light .burger span, html.light .burger span::before {
-    background: #101011
-}
-html.light .menu {
-    background: radial-gradient(120% 80% at 80% 0%, var(--red), var(--red-deep) 55%, var(--black))
-}
 html.light .hero {
     background: linear-gradient(180deg, #f1efeb 0%, #f3dbd8 45%, var(--black) 100%)
 }
@@ -335,9 +325,6 @@ html.light .btn-pill.white .arr {
 }
 html.light .tri {
     border-left-color: #f0eee9
-}
-html.light .menu {
-    background: radial-gradient(120% 80% at 80% 0%, #ffffff, #fbfbfa 55%, var(--black))
 }
 html.light .hero {
     background: linear-gradient(180deg, #f1efeb 0%, #fdfcfc 45%, var(--black) 100%)
@@ -783,53 +770,6 @@ html.light .ct-glow {
     -webkit-mask-image: linear-gradient(180deg, transparent, #f8f7f4 280px);
     mask-image: linear-gradient(180deg, transparent, #f8f7f4 280px)
 }
-html.light .menu {
-    background: radial-gradient(70% 45% at 100% 0%, #e8112d40, transparent 70%), radial-gradient(60% 40% at 0% 100%, #fffffff8, transparent 70%), #efece8
-}
-html.light .menu-k {
-    color: #72727b
-}
-html.light .menu-list {
-    border-top: 1px solid #1010111f
-}
-html.light .menu-list li {
-    border-bottom: 1px solid #1010111f
-}
-html.light .menu-list a {
-    color: #101011
-}
-html.light .menu-list a small {
-    color: #72727b
-}
-html.light .menu-arr {
-    border: 1px solid #1010112e;
-    color: #101011
-}
-html.light .menu-list a:active .menu-arr, html.light .menu-list a:hover .menu-arr {
-    background: #101011;
-    color: #f0eee9
-}
-html.light .menu-list a.on {
-    color: #101011
-}
-html.light .menu-list a.on small {
-    color: var(--accent)
-}
-html.light .menu-list a.on .menu-t::after {
-    background: var(--accent);
-    box-shadow: 0 0 12px var(--accent)
-}
-html.light .menu-list a:not(.on) {
-    color: #2f2f32
-}
-html.light .menu-mail {
-    color: #3c3c41
-}
-html.light .menu-soc a {
-    color: #242427;
-    border: 1px solid #10101126;
-    background: #ffffffc8
-}
 html.light .sr-only {
     border: 0
 }
@@ -1000,44 +940,6 @@ html.light .qbar-top {
 html.light .qbar-top:hover {
     background: #101011;
     color: #f0eee9
-}
-html.light .qbar-cta {
-    box-shadow: 0 14px 34px -12px #e8112dcc, 0 0 0 1px #12121709
-}
-html.light .menu-arr {
-    border: 0;
-    color: #72727b;
-    background: none
-}
-html.light .menu-list a:hover .menu-arr, html.light .menu-list a:active .menu-arr {
-    background: none;
-    color: #72727b
-}
-@media (hover: hover) {
-    html.light .menu-list a:hover .menu-arr {
-        color: #101011
-    }
-}
-@media (hover: hover) {
-    html.light .menu-list a:hover {
-        background: #ffffffc8
-    }
-}
-html.light .menu-list a:active {
-    background: #ffffff
-}
-html.light .menu-list a.on {
-    background: linear-gradient(90deg, #e8112d1f, transparent 70%)
-}
-html.light .menu-list a.on::before {
-    background: var(--accent);
-    box-shadow: 0 0 10px var(--accent)
-}
-html.light .menu-here {
-    color: var(--accent)
-}
-html.light .menu-soc .menu-mail {
-    color: #242427
 }
 html.light .rv-viewport::before {
     background: linear-gradient(90deg, var(--black, #f0eee9), transparent)
@@ -2056,4 +1958,95 @@ html.light .wr-pop-head {
 }
 html.light .wr-pop-body:focus-visible {
     outline: 2px solid var(--accent)
+}
+@media (max-width: 1200px) {
+    html.light .dock {
+        border: 1px solid #10101124;
+        background: #fdfdfd;
+        box-shadow: 0 20px 44px -14px #12121738, inset 0 1px 0 #12121706
+    }
+}
+@media (max-width: 1200px) {
+    html.light .dk-i {
+        border: 0;
+        background: none;
+        color: #4d4d54
+    }
+}
+@media (max-width: 1200px) {
+    html.light .dk-i.on {
+        color: #101011
+    }
+}
+@media (max-width: 1200px) {
+    html.light .dk-pill {
+        background: #ffffff
+    }
+}
+@media (max-width: 1200px) {
+    html.light .dock svg {
+        fill: none;
+        stroke: currentColor
+    }
+}
+@media (max-width: 1200px) {
+    html.light .dock :focus-visible {
+        outline: 2px solid var(--accent)
+    }
+}
+@media (max-width: 1200px) {
+    html.light .dk-grid i {
+        background: currentColor
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sheet-veil {
+        background: rgb(0 0 0 / .6)
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sheet {
+        border: 1px solid #10101124;
+        background: #edebe6;
+        box-shadow: 0 30px 70px -20px #12121738
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sh-tile {
+        border: 1px solid var(--line);
+        background: #fefefe;
+        color: #101011
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sh-tile:active {
+        background: #ffffff
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sh-tile > svg {
+        fill: none;
+        stroke: var(--accent)
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sh-tile[aria-current] {
+        border-color: var(--accent)
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sh-txt small {
+        color: #4d4d54
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sh-soc a {
+        background: #fefefe;
+        color: #242427
+    }
+}
+@media (max-width: 1200px) {
+    html.light .sheet :focus-visible {
+        outline: 2px solid var(--accent)
+    }
 }

@@ -2,11 +2,8 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Floating helpers once the visitor scrolls past the hero:
- * phones get "Start a project" (the top bar hides it in the menu) plus back-to-top;
- * computers get back-to-top only. Hidden while the contact section is on screen,
- * while the phone menu is open, while the visitor is typing, and while scrolling down
- * (so it never sits on top of what they are reading); it comes back on the way up.
+ * Back to top on computers, once the visitor scrolls past the hero (phones have the dock's Home button).
+ * Hidden near the contact section, while typing and while scrolling down.
  */
 export default function QuickBar() {
   const [show, setShow] = useState(false);
@@ -33,7 +30,6 @@ export default function QuickBar() {
   const visible = show && !atContact && !typing && !down;
   return (
     <div className={`qbar${visible ? ' in' : ''}`} aria-hidden={!visible}>
-      <a className="qbar-cta btn-pill" href="#contact" tabIndex={visible ? 0 : -1}>Start a project<span className="arr">↗</span></a>
       <button className="qbar-top" onClick={top} aria-label="Back to top" tabIndex={visible ? 0 : -1}>↑</button>
     </div>
   );

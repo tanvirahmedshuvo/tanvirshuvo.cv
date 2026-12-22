@@ -30,3 +30,8 @@ html.light .hg-dots li:not([class]), html.light .hg-dots li[class=""] { backgrou
 
 /* Price calculator: the payment split needs a visible box on the white card. */
 html.light .pc-sum .pc-pay { background: #1010110d; }
+
+/* Phone dock and sheet: text on red and on photos stays white. */
+html.light .dock .dk-hire, html.light .sheet .sh-img, html.light .sheet .sh-play { color: #ffffff; }
+html.light .sheet .sh-img .sh-txt small { color: #e2e2e6; }
+html.light .dk-pill { background: #10101112; }
