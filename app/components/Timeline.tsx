@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type AnimationPlaybackControls, type MotionValue } from 'motion/react';
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
 import Label from './Label';
 
 /* A working copy of the After Effects workspace that plays on its own in a loop:
@@ -97,19 +97,15 @@ export default function Timeline() {
   // The comp plays on its own and loops, like a RAM preview. It only runs while the section is on screen.
   const p = useMotionValue(0);
   const inView = useInView(ref, { margin: '0px 0px -15% 0px' });
-  const loop = useRef<AnimationPlaybackControls | null>(null);
+  const at = useRef(0);
   useEffect(() => {
     if (reduce) { p.set(1); return; }
+    if (!inView) return;
     const c = animate(p, [0, 1], { duration: SECONDS, ease: 'linear', repeat: Infinity, repeatDelay: 1.5 });
-    c.pause();
-    loop.current = c;
-    return () => { c.stop(); loop.current = null; };
-  }, [reduce, p]);
-  useEffect(() => {
-    const c = loop.current;
-    if (!c) return;
-    if (inView) c.play(); else c.pause();
-  }, [inView, reduce]);
+    c.time = at.current;   // carry on where it left off
+    // Stopped, not paused: a paused animation still asks for every frame.
+    return () => { at.current = c.time % (SECONDS + 1.5); c.stop(); };
+  }, [inView, reduce, p]);
 
   // Composition
   const shapeScale = useTransform(p, A.scale);

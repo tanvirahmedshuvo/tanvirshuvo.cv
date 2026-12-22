@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Antonio, Inter, JetBrains_Mono } from 'next/font/google';
+import Still from './components/Still';
 import './globals.css';
 import './light.css';
 import './light-extra.css';
@@ -58,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Video plays with sound are sent as video_start, once per video per visit. */}
         <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');(function(){function load(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s)}if(document.readyState==='complete')setTimeout(load,1);else addEventListener('load',function(){setTimeout(load,1)});var seen={};document.addEventListener('play',function(e){var v=e.target;if(!(v instanceof HTMLMediaElement)||v.muted)return;var src=(v.currentSrc||v.src||'').split('/').pop().split('?')[0];if(!src||seen[src])return;seen[src]=1;gtag('event','video_start',{video_title:(v.getAttribute('aria-label')||src.replace('.mp4','')).replace(/ video$/,''),page_path:location.pathname})},true)})();` }} />
       </head>
-      <body>{children}</body>
+      <body>{children}<Still /></body>
     </html>
   );
 }

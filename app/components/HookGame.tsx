@@ -47,6 +47,10 @@ export default function HookGame() {
     head.current?.focus({ preventScroll: true });
     box.current?.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });
   }, [step]);
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-game', step >= 0 && !done);   // hides the music hint over the Pause button
+    return () => document.documentElement.removeAttribute('data-game');
+  }, [step, done]);
   // Game over: let the score land first, then offer the two next steps.
   useEffect(() => {
     if (!done) return;

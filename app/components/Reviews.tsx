@@ -76,13 +76,11 @@ export function ReviewSlider({ list }: { list: Review[] }) {
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0, last = performance.now(), seen = true, k = 1;
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; });
-    if (track.current) io.observe(track.current);
+    let raf = 0, last = performance.now(), k = 1;
     const tick = (now: number) => {
       const dt = Math.min(now - last, 50); last = now;
       const m = metrics();
-      if (m && seen && !hold.current && now > until.current && !document.hidden) {
+      if (m && !hold.current && now > until.current && !document.hidden) {
         if (Math.abs(m.t.scrollLeft - pos.current) > 2) pos.current = m.t.scrollLeft;   // user moved it
         k += ((slow.current ? 0.25 : 1) - k) * Math.min(1, dt / 250);                   // ease the speed change
         const speed = (innerWidth < 700 ? 22 : 30) * k;                                  // pixels per second
@@ -92,7 +90,9 @@ export function ReviewSlider({ list }: { list: Review[] }) {
       }
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+    // The loop only runs while the cards are on screen.
+    const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(tick); } });
+    if (track.current) io.observe(track.current);
     return () => { cancelAnimationFrame(raf); io.disconnect(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [n]);

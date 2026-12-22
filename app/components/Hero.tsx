@@ -60,21 +60,23 @@ function Ring() {
   );
 }
 
+/** Runs at 25 frames a second while it is on screen. Writes the text directly, so React does not re-render each frame. */
 function Timecode() {
-  const [tc, setTc] = useState('00:00:00:00');
+  const el = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = el.current;
+    if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t0 = performance.now(), pad = (n: number) => String(n).padStart(2, '0');
-    let raf = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
     const tick = () => {
       const f = Math.floor((performance.now() - t0) / 40), s = Math.floor(f / 25);
-      setTc(`00:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f % 25)}`);
-      raf = requestAnimationFrame(tick);
+      box.firstChild!.nodeValue = `00:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f % 25)}`;
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const io = new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(tick, 40); });
+    io.observe(box);
+    return () => { clearInterval(timer); io.disconnect(); };
   }, []);
-  return <span className="mono tc">{tc}</span>;
+  return <span className="mono tc" ref={el}>00:00:00:00</span>;
 }
 
 const ease = [0.16, 1, 0.3, 1] as const;

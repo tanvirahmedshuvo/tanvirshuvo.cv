@@ -64,6 +64,10 @@ export default function Pricing() {
     if (price.current) io.observe(price.current);
     return () => io.disconnect();
   }, []);
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-pc-bar', bar);   // hides the "Start a project" bar meanwhile
+    return () => document.documentElement.removeAttribute('data-pc-bar');
+  }, [bar]);
 
   const send = () => {
     const lines = [`Type: ${t.label}`, edit ? `Finished length: ${s(mins, 'minute')} each` : reel ? '' : `Length: ${len}`, `How many: ${count}`,
