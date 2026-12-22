@@ -1866,3 +1866,102 @@ html.light .hg-pop-x {
 html.light .hg-pop-x:hover {
     background: #ffffff
 }
+html.light .pc-box {
+    border: 1px solid var(--line);
+    background: #fdfcfb
+}
+html.light .pc fieldset {
+    border: 0
+}
+html.light .pc legend {
+    color: #101011
+}
+html.light .pc b {
+    color: #101011
+}
+html.light .pc small {
+    color: var(--mute)
+}
+html.light .pc-type span {
+    border: 1.5px solid #10101126
+}
+html.light .pc-type:hover span {
+    border-color: #10101170
+}
+html.light .pc-type input:checked + span {
+    border-color: var(--accent);
+    background: #e8112d1f
+}
+html.light .pc-type input:focus-visible + span {
+    outline: 2px solid #101011
+}
+html.light .pc-line label small {
+    color: #101011
+}
+html.light .pc input[type=range] {
+    background: linear-gradient(to right, var(--accent) var(--p), #ffffff var(--p)) center / 100% 6px no-repeat
+}
+html.light .pc input[type=range]::-webkit-slider-thumb {
+    border: 6px solid var(--accent);
+    background: #101011
+}
+html.light .pc input[type=range]::-moz-range-thumb {
+    border: 6px solid var(--accent);
+    background: #101011
+}
+html.light .pc select {
+    border: 1px solid #10101138;
+    background: #f0ede9;
+    color: #101011
+}
+html.light .pc-step button {
+    border: 1px solid #10101138;
+    background: transparent;
+    color: #101011
+}
+html.light .pc-step button:hover:not(:disabled) {
+    background: #ffffff
+}
+html.light .pc-step output {
+    color: #101011
+}
+html.light .pc-sum {
+    border-left: 1px solid var(--line);
+    background: #ffffffc8
+}
+html.light .pc-sum .pc-total {
+    color: #101011
+}
+html.light .pc-math {
+    color: #101011
+}
+html.light .pc-note {
+    color: var(--mute)
+}
+@media (max-width: 860px) {
+    html.light .pc-sum {
+        border-left: 0;
+        border-top: 1px solid var(--line)
+    }
+}
+html.light .pc-was {
+    color: var(--mute)
+}
+html.light .pc-clear {
+    border-top: 1px solid var(--line)
+}
+html.light .pc-clear h3 {
+    color: #101011
+}
+html.light .pc-clear h4, html.light .pc-clear dt {
+    color: #101011
+}
+html.light .pc-clear ul {
+    color: #323237
+}
+html.light .pc-clear li::before {
+    color: var(--accent)
+}
+html.light .pc-clear dd {
+    color: #323237
+}

@@ -30,6 +30,35 @@ export default function ContactForm() {
       if (typeof d.message === 'string') setLen(d.message.length);
     } catch {}
   }, []);
+  // The price calculator sends its choices here. Text the visitor already typed is kept below them.
+  useEffect(() => {
+    const fill = (e: Event) => {
+      const { kind: k, message } = (e as CustomEvent<{ kind: string; message: string }>).detail;
+      setState('idle'); setKind([k]);
+      requestAnimationFrame(() => {
+        const f = form.current; if (!f) return;
+        const box = f.elements.namedItem('message') as HTMLTextAreaElement;
+        const typed = box.value.replace(/^Type: [\s\S]*?About the project: ?/, '').trim();
+        box.value = (message + typed).slice(0, MAX);
+        setLen(box.value.length);
+        const first = ['name', 'email', 'message'].map(n => f.elements.namedItem(n) as HTMLInputElement).find(x => !x.value) || box;
+        first.focus({ preventScroll: true });
+        // Pictures above the form load on the way and push it down, so line it up again until things settle
+        // or the visitor scrolls, taps or types.
+        const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+        let hands = false;
+        const stop = () => { hands = true; events.forEach(n => removeEventListener(n, stop)); };
+        events.forEach(n => addEventListener(n, stop, { passive: true }));
+        const go = () => { if (!hands) f.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+        go();
+        [120, 400, 900, 1600].forEach(ms => setTimeout(go, ms));
+        setTimeout(stop, 1700);
+        save([k]);
+      });
+    };
+    addEventListener('project-brief', fill);
+    return () => removeEventListener('project-brief', fill);
+  });
   const save = (k = kind) => {
     const f = form.current; if (!f) return;
     const v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement | null)?.value || '';

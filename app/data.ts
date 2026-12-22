@@ -18,6 +18,14 @@ export const services = [
   { n: '07', t: 'UI & graphic design', d: 'Interface and graphic design, from my time in a development team.', tag: 'Figma' },
 ];
 
+/**
+ * Prices in US dollars, used by the price calculator and the FAQ.
+ * `regular` is what clients pay from their second project on; the others are the discounted first-project prices.
+ */
+export const prices = { short: 25, minute: 15, saas: 100, regular: { short: 37.5, minute: 22.5, saas: 150 } };
+/** 37.5 -> "$37.50", 25 -> "$25" */
+export const usd = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+
 export type Job = { role: string; company: string; place: string; when: string; note: string; now?: boolean; freelance?: boolean };
 
 export const jobs: Job[] = [
@@ -219,6 +227,10 @@ export const upworkReviews: Review[] = [
 export const faq: { q: string; a: string }[] = [
   { q: 'What kind of videos do you make?',
     a: 'Video ads for Facebook, Instagram, TikTok and YouTube, motion graphics, SaaS and product promo videos, explainers, event promos and short-form reels. I also design social creatives, thumbnails and banners.' },
+  { q: 'How much does a video cost?',
+    a: `For your first project with me, Shorts and Reels are ${usd(prices.short)} each, video editing is ${usd(prices.minute)} per finished minute, and a SaaS motion video is ${usd(prices.saas)} per project. That is a discount for new clients: from the second project on, the regular prices are ${usd(prices.regular.short)}, ${usd(prices.regular.minute)} and ${usd(prices.regular.saas)}. Video ads and other motion graphics get a custom quote.` },
+  { q: 'Are there any hidden charges?',
+    a: 'No. I confirm the full price in writing before any work starts. It includes editing, colour, sound, captions, your changes after review, and exports for every platform you need. If you want something extra later, I tell you the cost first and you decide. If you hire me through Upwork, Upwork adds its own client fee.' },
   { q: 'Can I hire you if I am outside Bangladesh?',
     a: 'Yes. I work remotely with clients worldwide, either through Upwork or directly. I have freelanced on Upwork since 2022 and hold a 100% Job Success score there.' },
   { q: 'Which formats and sizes do you deliver?',
