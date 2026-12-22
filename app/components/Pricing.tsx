@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Reveal from './Reveal';
 import Label from './Label';
 import { track } from '../track';
-import { editPrice, longAfter, prices, usd } from '../data';
+import { deposit, editPrice, longAfter, prices, rounds, usd } from '../data';
 
 type Kind = 'Reels' | 'Video editing' | 'Video ad' | 'Motion graphics' | 'SaaS / product promo';
 // `kind` matches the buttons in the contact form.
@@ -16,7 +16,7 @@ const types: { kind: Kind; label: string; was?: string; note: string }[] = [
 ];
 const MAX_MINS = 60;
 const lengths = ['Up to 30 seconds', '30 to 60 seconds', '1 to 2 minutes', 'Not sure yet'];
-const included = ['Editing, colour and sound', 'Captions and on-screen text', 'Your changes after you review it', 'Exports for every platform you need', 'Source files if you ask for them'];
+const included = ['Editing, colour and sound', 'Captions and on-screen text', `${rounds} rounds of changes`, 'Exports for every platform you need', 'Source files if you ask for them'];
 const promises = [
   ['One price, agreed first', 'I confirm the full price in writing before any work starts.'],
   ['Nothing added later', 'If you want something extra, I tell you the cost first. You decide.'],
@@ -101,6 +101,7 @@ export default function Pricing() {
           {total > 0 && <p className="pc-was">Regular price <s>{usd(regular)}</s></p>}
           <p className="pc-total" aria-live="polite">{total ? <><span className="sr-only">Estimate: </span>{usd(total)}</> : 'Custom quote'}</p>
           <p className="pc-math">{sum}</p>
+          {total > 0 && <p className="pc-pay">Working directly with me: <b>{usd(total * deposit / 100)}</b> to start ({deposit}%), <b>{usd(total - total * deposit / 100)}</b> when you approve the video. <a href="#rules">See the rules</a></p>}
           <p className="pc-note">{total
             ? 'The discount is for your first project with me. From the second project on, the regular price applies.'
             : 'The price depends on the style and the script. Send me the details and I will reply with a price, including a discount for your first project with me.'}</p>

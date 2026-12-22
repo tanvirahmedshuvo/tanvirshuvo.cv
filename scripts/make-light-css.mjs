@@ -10,7 +10,7 @@ const OUT = new URL('../app/light.css', import.meta.url);
 
 // Parts that are "screens" (an app window, the video player, overlays on photos and
 // video frames): they stay dark in light mode, like a real app or a photo would.
-const KEEP_DARK = [/\.kf-/, /\.player/, /\.card-media::after/, /\.ns-media::after/, /\.vf-frame::after/, /\.ps-frame::after/, /\.vf-rec/, /\.card-dur/, /\.ns-dur/, /\.cursor/, /\.film-frame/, /\.glass-stack/, /\.btn-reel-ic/, /\.hg-clip/, /\.hg-tag/, /\.hg-mine/, /\.hgt-pics i/, /\.pc-badge/];
+const KEEP_DARK = [/\.kf-/, /\.player/, /\.card-media::after/, /\.ns-media::after/, /\.vf-frame::after/, /\.ps-frame::after/, /\.vf-rec/, /\.card-dur/, /\.ns-dur/, /\.cursor/, /\.film-frame/, /\.glass-stack/, /\.btn-reel-ic/, /\.hg-clip/, /\.hg-tag/, /\.hg-mine/, /\.hgt-pics i/, /\.pc-badge/, /\.wr-steps li::before/];
 
 const hex = h => {
   h = h.slice(1);

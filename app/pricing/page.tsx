@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Cursor from '../components/Cursor';
 import Nav from '../components/Nav';
 import Pricing from '../components/Pricing';
+import WorkRules from '../components/WorkRules';
 import Contact from '../components/Contact';
 import { prices, usd } from '../data';
 
@@ -30,6 +31,7 @@ export default function PricingPage() {
       <Nav home={false} page="/pricing/" />
       <main id="main">
         <Pricing />
+        <WorkRules />
         <Contact />
       </main>
     </>

@@ -23,6 +23,10 @@ export const services = [
  * `regular` is what clients pay from their second project on; the others are the discounted first-project prices.
  */
 export const prices = { short: 25, minute: 15, longMinute: 10, saas: 100, regular: { short: 37.5, minute: 22.5, longMinute: 15, saas: 150 } };
+/** Direct clients pay this share (percent) before work starts. */
+export const deposit = 40;
+/** Rounds of changes included in every price. */
+export const rounds = 2;
 /** Minutes of one video at the `minute` price; each minute after that costs `longMinute`. */
 export const longAfter = 8;
 /** Price of editing one video of `mins` finished minutes. */
@@ -234,7 +238,9 @@ export const faq: { q: string; a: string }[] = [
   { q: 'How much does a video cost?',
     a: `For your first project with me, Shorts and Reels are ${usd(prices.short)} each, video editing is ${usd(prices.minute)} per finished minute (${usd(prices.longMinute)} for each minute after the first ${longAfter}), and a SaaS motion video is ${usd(prices.saas)} per project. That is a discount for new clients: from the second project on, the regular prices are ${usd(prices.regular.short)}, ${usd(prices.regular.minute)} (${usd(prices.regular.longMinute)} after ${longAfter} minutes) and ${usd(prices.regular.saas)}. Video ads and other motion graphics get a custom quote.` },
   { q: 'Are there any hidden charges?',
-    a: 'No. I confirm the full price in writing before any work starts. It includes editing, colour, sound, captions, your changes after review, and exports for every platform you need. If you want something extra later, I tell you the cost first and you decide. If you hire me through Upwork, Upwork adds its own client fee.' },
+    a: `No. I confirm the full price in writing before any work starts. It includes editing, colour, sound, captions, ${rounds} rounds of changes, and exports for every platform you need. If you want something extra later, I tell you the cost first and you decide. If you hire me through Upwork, Upwork adds its own client fee.` },
+  { q: 'How do I pay?',
+    a: `On Upwork, you pay through Upwork. If you hire me directly, you pay at least ${deposit}% before I start, we both sign a contract, and you pay the rest when you approve the video, before I send the final files.` },
   { q: 'Can I hire you if I am outside Bangladesh?',
     a: 'Yes. I work remotely with clients worldwide, either through Upwork or directly. I have freelanced on Upwork since 2022 and hold a 100% Job Success score there.' },
   { q: 'Which formats and sizes do you deliver?',

@@ -1978,3 +1978,54 @@ html.light .pc-link b {
 html.light .pc-long {
     color: var(--mute)
 }
+html.light .wr h3 {
+    color: #101011
+}
+html.light .wr-way, html.light .wr-both {
+    border: 1px solid var(--line);
+    background: #fdfcfb
+}
+html.light .wr-way p {
+    color: var(--mute)
+}
+html.light .wr-way ol {
+    color: #323237
+}
+html.light .wr-way li::marker {
+    color: var(--accent)
+}
+html.light .wr-both dl > div {
+    border-top: 1px solid var(--line)
+}
+html.light .wr-both dt {
+    color: #101011
+}
+html.light .wr-both dd {
+    color: #323237
+}
+html.light .pc-sum .pc-pay {
+    background: #fffffff8;
+    color: #323237
+}
+html.light .pc-pay a {
+    color: #101011
+}
+html.light .wr-steps li {
+    color: #323237
+}
+html.light .wr-steps b {
+    color: #101011
+}
+html.light .wr-trust ul {
+    color: #323237
+}
+html.light .wr-trust li::before {
+    color: var(--accent)
+}
+html.light .wr-trust dl > div {
+    border-top: 1px solid var(--line);
+    color: #323237
+}
+html.light .wr-trust dd {
+    color: #101011
+}
