@@ -36,12 +36,12 @@ function Stepper({ label, value, max, set }: { label: string; value: number; max
 
 /** The /pricing/ page. Price calculator: pick a video type, length and amount, then send the choices to the contact form. */
 export default function Pricing() {
-  const [kind, setKind] = useState<Kind>('Reels');
+  const [kind, setKind] = useState<Kind | null>(null);   // nothing is picked for the visitor
   const [mins, setMins] = useState(5);
-  const [len, setLen] = useState(lengths[1]);
+  const [len, setLen] = useState('');
   const [count, setCount] = useState(1);
 
-  const t = types.find(x => x.kind === kind)!;
+  const t = types.find(x => x.kind === kind);
   const edit = kind === 'Video editing';
   const reel = kind === 'Reels', saas = kind === 'SaaS / product promo';
   const cost = (p: { short: number; minute: number; longMinute: number; saas: number }) => (reel ? p.short : edit ? editPrice(mins, p) : saas ? p.saas : 0);
@@ -49,7 +49,7 @@ export default function Pricing() {
   const total = each * count;
   const regular = cost(prices.regular) * count;
   const what = kind === 'Reels' ? s(count, 'Short/Reel').replace('Short/Reels', 'Shorts/Reels') : s(count, 'video');
-  const sum = kind === 'Reels' ? `${what} × ${usd(prices.short)}` : edit ? (mins > longAfter ? `${what} × (${longAfter} min × ${usd(prices.minute)} + ${mins - longAfter} min × ${usd(prices.longMinute)})` : `${what} × ${s(mins, 'minute')} × ${usd(prices.minute)}`) : saas ? `${s(count, 'project')} × ${usd(prices.saas)}` : `${what}, ${len.toLowerCase()}`;
+  const sum = kind === 'Reels' ? `${what} × ${usd(prices.short)}` : edit ? (mins > longAfter ? `${what} × (${longAfter} min × ${usd(prices.minute)} + ${mins - longAfter} min × ${usd(prices.longMinute)})` : `${what} × ${s(mins, 'minute')} × ${usd(prices.minute)}`) : saas ? `${s(count, 'project')} × ${usd(prices.saas)}` : `${what}${len ? `, ${len.toLowerCase()}` : ''}`;
 
   // Phones: the price sits below the options, so a small bar shows it while the options are on screen.
   const form = useRef<HTMLDivElement>(null), price = useRef<HTMLParagraphElement>(null);
@@ -65,15 +65,16 @@ export default function Pricing() {
     return () => io.disconnect();
   }, []);
   useEffect(() => {
-    document.documentElement.toggleAttribute('data-pc-bar', bar);   // hides the "Start a project" bar meanwhile
+    document.documentElement.toggleAttribute('data-pc-bar', bar && !!kind);   // hides the "Start a project" bar meanwhile
     return () => document.documentElement.removeAttribute('data-pc-bar');
-  }, [bar]);
+  }, [bar, kind]);
 
   const send = () => {
-    const lines = [`Type: ${t.label}`, edit ? `Finished length: ${s(mins, 'minute')} each` : reel ? '' : `Length: ${len}`, `How many: ${count}`,
+    if (!t) return;
+    const lines = [`Type: ${t.label}`, edit ? `Finished length: ${s(mins, 'minute')} each` : reel ? '' : `Length: ${len || 'not chosen yet'}`, `How many: ${count}`,
       total ? `Estimate from your site: ${usd(total)} (first project price, regular ${usd(regular)})` : 'Please send me a quote.'];
-    track('price_calculator_send', { type: kind, value: total, currency: 'USD' });
-    dispatchEvent(new CustomEvent('project-brief', { detail: { kind, message: lines.filter(Boolean).join('\n') + '\n\nAbout the project: ' } }));
+    track('price_calculator_send', { type: t.kind, value: total, currency: 'USD' });
+    dispatchEvent(new CustomEvent('project-brief', { detail: { kind: t.kind, message: lines.filter(Boolean).join('\n') + '\n\nAbout the project: ' } }));
   };
 
   return (
@@ -103,22 +104,22 @@ export default function Pricing() {
               <p className="pc-long">For YouTube and other long videos: {usd(prices.minute)} per minute for the first {longAfter} minutes, then {usd(prices.longMinute)} per minute. I count the finished video, not your raw footage.</p>
             </div>
           )}
-          {!reel && !edit && (
+          {t && !reel && !edit && (
             <div className="pc-line">
               <label htmlFor="pc-len"><b>Length of each video</b></label>
-              <select id="pc-len" value={len} onChange={e => setLen(e.target.value)}>{lengths.map(l => <option key={l}>{l}</option>)}</select>
+              <select id="pc-len" value={len} onChange={e => setLen(e.target.value)}><option value="" disabled>Choose a length</option>{lengths.map(l => <option key={l}>{l}</option>)}</select>
             </div>
           )}
-          <div className="pc-line pc-count">
+          {t && <div className="pc-line pc-count">
             <b>How many videos?</b>
             <Stepper label="How many videos" value={count} max={50} set={setCount} />
-          </div>
+          </div>}
         </div>
         <div className="pc-sum">
           <span className="pc-badge">{total ? `${Math.round((1 - total / regular) * 100)}% off your first project` : 'First project discount'}</span>
           {total > 0 && <p className="pc-was">Regular price <s>{usd(regular)}</s></p>}
-          <p className="pc-total" aria-live="polite" ref={price}>{total ? <><span className="sr-only">Estimate: </span>{usd(total)}</> : 'Custom quote'}</p>
-          <p className="pc-math">{sum}</p>
+          <p className="pc-total" aria-live="polite" ref={price}>{total ? <><span className="sr-only">Estimate: </span>{usd(total)}</> : t ? 'Custom quote' : 'Your price'}</p>
+          {t && <p className="pc-math">{sum}</p>}
           {total > 0 && <div className="pc-pay">
             <dl>
               <div><dt>To start ({deposit}%)</dt><dd>{usd(total * deposit / 100)}</dd></div>
@@ -126,11 +127,11 @@ export default function Pricing() {
             </dl>
             <p>This is for working directly with me. On Upwork you pay through Upwork. <a href="#rules" onClick={e => { e.preventDefault(); dispatchEvent(new Event('open-rules')); }}>See the rules</a></p>
           </div>}
-          <p className="pc-note">{total
+          <p className="pc-note">{!t ? 'Choose what you need and your price shows here.' : total
             ? 'The discount is for your first project with me. From the second project on, the regular price applies.'
             : 'The price depends on the style and the script. Send me the details and I will reply with a price, including a discount for your first project with me.'}</p>
-          <button type="button" className="btn-pill" onClick={send}>{total ? 'Send details' : 'Ask for a quote'}<span className="arr" aria-hidden="true">↗</span></button>
-          <p className="pc-free">Asking is free. You pay nothing now.</p>
+          {t && <button type="button" className="btn-pill" onClick={send}>{total ? 'Send details' : 'Ask for a quote'}<span className="arr" aria-hidden="true">↗</span></button>}
+          {t && <p className="pc-free">Asking is free. You pay nothing now.</p>}
         </div>
         <div className="pc-inc">
           <h2>Included in the price</h2>
@@ -141,9 +142,9 @@ export default function Pricing() {
           <dl>{promises.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
         </div>
       </Reveal>
-      <a className={`pc-bar${bar ? ' on' : ''}`} href="#pc-price" tabIndex={-1} aria-hidden="true"
+      <a className={`pc-bar${bar && t ? ' on' : ''}`} href="#pc-price" tabIndex={-1} aria-hidden="true"
         onClick={e => { e.preventDefault(); price.current?.closest('.pc-sum')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }}>
-        <span>{t.label}<small>{total ? sum : 'Price after I see the details'}</small></span>
+        <span>{t?.label}<small>{total ? sum : 'Price after I see the details'}</small></span>
         <b>{total ? usd(total) : 'Custom quote'}</b><i>↓</i>
       </a>
     </section>
