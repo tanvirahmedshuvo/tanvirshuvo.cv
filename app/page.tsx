@@ -4,6 +4,7 @@ import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Ribbons from './components/Ribbons';
 import Work from './components/Work';
+import HookTeaser from './components/HookTeaser';
 import Services from './components/Services';
 import Freelance from './components/Freelance';
 import Credits from './components/Credits';
@@ -99,6 +100,7 @@ export default function Home() {
         <Ribbons />
         <About />
         <Work />
+        <HookTeaser />
         <Services />
         <Process />
         <Timeline />

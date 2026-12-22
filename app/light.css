@@ -1760,3 +1760,84 @@ html.light .hero .hi i {
 html.light .clock-flag {
     box-shadow: 0 0 0 1px #1212170b, 0 2px 8px -2px #006a4e99
 }
+html.light .hg h1 {
+    outline: none
+}
+html.light .hg-intro p {
+    color: #323237
+}
+html.light .hg-note {
+    color: var(--mute)
+}
+html.light .hg-fan img {
+    box-shadow: 0 30px 70px #12121725
+}
+html.light .hg-bar .mono {
+    color: var(--mute)
+}
+html.light .hg-dots li {
+    background: #ffffff
+}
+html.light .hg-dots .cur {
+    background: #101011
+}
+html.light .hg-dots .ok {
+    background: #2fbf6b
+}
+html.light .hg-dots .no {
+    background: var(--accent)
+}
+html.light .hg-pause {
+    border: 1px solid #10101138;
+    background: transparent;
+    color: #101011
+}
+html.light .hg-pause:hover {
+    background: #ffffff
+}
+html.light .hg-goal {
+    color: var(--mute)
+}
+html.light .hg-hint {
+    color: var(--mute)
+}
+html.light .hg-after {
+    outline: none
+}
+html.light .hg-after p {
+    color: #323237
+}
+html.light .hg-tip {
+    background: #fffffff8
+}
+html.light .hg-score {
+    color: var(--accent)
+}
+html.light .hg-score i {
+    color: var(--mute)
+}
+html.light .hg-done > p {
+    color: #323237
+}
+html.light .hg-recap li {
+    border-top: 1px solid var(--line)
+}
+html.light .hg-recap a:hover {
+    background: #ffffffe6
+}
+html.light .hg-recap span {
+    color: #323237
+}
+html.light .hg-recap b {
+    color: #101011
+}
+html.light .hg-recap em {
+    color: var(--mute)
+}
+html.light .hgt-in {
+    border: 1px solid var(--line);
+    background: #ffffffc8
+}
+html.light .hgt p {
+    color: #323237
+}

@@ -24,3 +24,6 @@ html.light .rv-upwork b { color: #127a00; }
 html.light .player { --black2: #111114; --mute: #a3a3ab; --line: #ffffff1f; color: #fff; }
 html.light .player-bar span, html.light .player-bar b, html.light .player-nav button { color: #fff; }
 html.light .player-more { color: #d4d4da; }
+
+/* Hook game: rounds still to play need more contrast on the light page. */
+html.light .hg-dots li:not([class]), html.light .hg-dots li[class=""] { background: #10101133; }

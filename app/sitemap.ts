@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://tanvirahmedshuvo.com/', lastModified, changeFrequency: 'monthly', priority: 1, images: ['https://tanvirahmedshuvo.com/me-blazer-v2.webp', 'https://tanvirahmedshuvo.com/og.jpg'] },
     { url: 'https://tanvirahmedshuvo.com/videos/', lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://tanvirahmedshuvo.com/reviews/', lastModified, changeFrequency: 'weekly', priority: 0.6 },
+    { url: 'https://tanvirahmedshuvo.com/hook-game/', lastModified, changeFrequency: 'monthly', priority: 0.7, images: ['https://tanvirahmedshuvo.com/og-hook.jpg'] },
     ...[...works, ...reels].map(v => {
       const [m, s] = v.length.split(':').map(Number);
       return {
