@@ -35,6 +35,7 @@ function Stepper({ label, value, max, set }: { label: string; value: number; max
 }
 
 type Choice = { count: number; mins: number; len: string };
+const fresh: Choice = { count: 1, mins: 5, len: '' };
 type Prices = { short: number; minute: number; longMinute: number; saas: number };
 /** Price of one video. 0 = custom quote. */
 const each = (k: Kind, c: Choice, p: Prices) => (k === 'Reels' ? p.short : k === 'Video editing' ? editPrice(c.mins, p) : k === 'SaaS / product promo' ? p.saas : 0);
@@ -52,10 +53,17 @@ const math = (k: Kind, c: Choice) => {
 
 /** The /pricing/ page. Price calculator: pick one or more video types, set length and amount for each, then send the choices to the contact form. */
 export default function Pricing() {
+  const form = useRef<HTMLDivElement>(null), price = useRef<HTMLParagraphElement>(null);
   // Nothing is picked for the visitor. Clearing a choice and picking it again starts it fresh.
   const [picked, setPicked] = useState<Partial<Record<Kind, Choice>>>({});
-  const toggle = (k: Kind) => setPicked(v => { const n = { ...v }; if (n[k]) delete n[k]; else n[k] = { count: 1, mins: 5, len: '' }; return n; });
+  const toggle = (k: Kind) => setPicked(v => { const n = { ...v }; if (n[k]) delete n[k]; else n[k] = fresh; return n; });
   const change = (k: Kind, c: Partial<Choice>) => setPicked(v => (v[k] ? { ...v, [k]: { ...v[k]!, ...c } } : v));
+
+  // On a slow connection people tap before the scripts are ready. Take over what they already ticked.
+  useEffect(() => {
+    const early = [...(form.current?.querySelectorAll<HTMLInputElement>('.pc-type input') ?? [])].flatMap((el, i) => (el.checked ? [types[i].kind] : []));
+    if (early.length) setPicked(v => ({ ...Object.fromEntries(early.map(k => [k, fresh])), ...v }));
+  }, []);
 
   const items = types.filter(t => picked[t.kind]).map(t => ({ ...t, c: picked[t.kind]! }));
   const any = items.length > 0, many = items.length > 1;
@@ -64,7 +72,6 @@ export default function Pricing() {
   const quotes = items.filter(x => !each(x.kind, x.c, prices));
 
   // Phones: the price sits below the options, so a small bar shows it while the options are on screen.
-  const form = useRef<HTMLDivElement>(null), price = useRef<HTMLParagraphElement>(null);
   const [bar, setBar] = useState(false);
   useEffect(() => {
     const on = { form: false, price: false };
