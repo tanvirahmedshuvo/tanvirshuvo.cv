@@ -1,4 +1,8 @@
+'use client';
+import { useEffect, useRef } from 'react';
 import Reveal from './Reveal';
+import { count, firstTime } from '../count';
+import { track } from '../track';
 import { deposit, links, rounds, upwork, upworkReviews } from '../data';
 
 const ways = [
@@ -38,44 +42,109 @@ const rules = [
   ['My portfolio', 'I may show the finished video in my portfolio. If it must stay private, tell me before we start.'],
 ];
 
-/** The rules for working together, on the /pricing/ page. */
+const short = [
+  [`${deposit}% to start`, 'You pay the rest when you approve the video.'],
+  ['A signed contract', 'We both sign it before I start.'],
+  ['Or use Upwork', 'Upwork handles the contract and the payment.'],
+];
+const READ_MS = 10000; // reaching the end faster than this is skipping, not reading
+
+/** Short summary on /pricing/, with every detail in a popup. /pricing/#rules opens the popup directly. */
 export default function WorkRules() {
+  const pop = useRef<HTMLDialogElement>(null);
+  const end = useRef<HTMLDivElement>(null);
+
+  const open = () => {
+    if (!pop.current || pop.current.open) return;
+    pop.current.showModal();
+    pop.current.querySelector('.wr-pop-body')?.scrollTo(0, 0);
+    track('rules_open');
+    count('rules', { first: firstTime('rules-opened') });
+  };
+  const close = () => pop.current?.close();
+
+  useEffect(() => {
+    const hash = () => { if (location.hash === '#rules') open(); };
+    hash();
+    addEventListener('hashchange', hash);
+    addEventListener('open-rules', open);
+    return () => { removeEventListener('hashchange', hash); removeEventListener('open-rules', open); };
+  }, []);
+
+  // "Read to the end": the last line was on screen, and the popup was open long enough to read.
+  useEffect(() => {
+    const d = pop.current;
+    if (!d || !end.current) return;
+    let since = 0, timer: ReturnType<typeof setTimeout> | undefined;
+    const done = () => { if (d.open && firstTime('rules-read')) { track('rules_read'); count('rulesread'); } };
+    const seen = new IntersectionObserver(([e]) => {
+      clearTimeout(timer);
+      if (e.isIntersecting && d.open) timer = setTimeout(done, Math.max(0, READ_MS - (Date.now() - since)));
+    });
+    const toggled = new MutationObserver(() => { if (d.open) since = Date.now(); else clearTimeout(timer); });
+    toggled.observe(d, { attributeFilter: ['open'] });
+    if (d.open) since = Date.now();
+    seen.observe(end.current);
+    return () => { clearTimeout(timer); seen.disconnect(); toggled.disconnect(); };
+  }, []);
+
   return (
     <section className="wr sec" id="rules">
-      <Reveal as="h2">How we work together</Reveal>
-      <div className="wr-ways">
-        {ways.map((w, i) => (
-          <Reveal key={w.t} className="wr-way" delay={i * 0.06}>
-            <h3>{w.t}</h3>
-            <p>{w.d}</p>
-            <ol>{w.list.map(x => <li key={x}>{x}</li>)}</ol>
-          </Reveal>
-        ))}
-      </div>
-      <Reveal className="wr-both wr-steps">
-        <h3>Working directly, step by step</h3>
-        <ol>{steps.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ol>
+      <Reveal className="wr-card">
+        <h2>How we work together</h2>
+        <ul>{short.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ul>
+        <div className="wr-open">
+          <button type="button" className="btn-pill" aria-haspopup="dialog" onClick={open}>Read how we work<span className="arr" aria-hidden="true">↗</span></button>
+          <p>2-minute read: payment, changes, deadlines and cancelling.</p>
+        </div>
       </Reveal>
-      <div className="wr-ways wr-trust">
-        <Reveal className="wr-way">
-          <h3>What I promise you</h3>
-          <ul>{promises.map(x => <li key={x}>{x}</li>)}</ul>
-        </Reveal>
-        <Reveal className="wr-way" delay={0.06}>
-          <h3>Check me first</h3>
-          <p>You do not have to take my word for it. My Upwork profile is public.</p>
-          <dl>
-            <div><dt>Job Success score</dt><dd>100%</dd></div>
-            <div><dt>Projects on Upwork</dt><dd>{parseInt(upwork.jobs, 10)}+</dd></div>
-            <div><dt>Average of {upworkReviews.length} client reviews</dt><dd>{avg} / 5</dd></div>
-          </dl>
-          <a className="btn-pill" href={links.upwork} target="_blank" rel="noopener">See my Upwork profile<span className="arr" aria-hidden="true">↗</span></a>
-        </Reveal>
-      </div>
-      <Reveal className="wr-both">
-        <h3>Rules for every project</h3>
-        <dl>{rules.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-      </Reveal>
+
+      <dialog className="wr-pop" ref={pop} aria-labelledby="wr-pop-h"
+        onClick={e => { if (e.target === e.currentTarget) close(); }}
+        onClose={() => { if (location.hash === '#rules') history.replaceState(history.state, '', location.pathname + location.search); }}>
+        <div className="wr-pop-head">
+          <h2 id="wr-pop-h">How we work together</h2>
+          <button type="button" className="hg-pop-x" aria-label="Close" onClick={close}>×</button>
+        </div>
+        <div className="wr-pop-body" tabIndex={0} role="region" aria-labelledby="wr-pop-h">
+          <div className="wr-ways">
+            {ways.map(w => (
+              <div key={w.t} className="wr-way">
+                <h3>{w.t}</h3>
+                <p>{w.d}</p>
+                <ol>{w.list.map(x => <li key={x}>{x}</li>)}</ol>
+              </div>
+            ))}
+          </div>
+          <div className="wr-both wr-steps">
+            <h3>Working directly, step by step</h3>
+            <ol>{steps.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ol>
+          </div>
+          <div className="wr-both">
+            <h3>Rules for every project</h3>
+            <dl>{rules.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+          </div>
+          <div className="wr-ways wr-trust">
+            <div className="wr-way">
+              <h3>What I promise you</h3>
+              <ul>{promises.map(x => <li key={x}>{x}</li>)}</ul>
+            </div>
+            <div className="wr-way">
+              <h3>Check me first</h3>
+              <p>You do not have to take my word for it. My Upwork profile is public.</p>
+              <dl>
+                <div><dt>Job Success score</dt><dd>100%</dd></div>
+                <div><dt>Projects on Upwork</dt><dd>{parseInt(upwork.jobs, 10)}+</dd></div>
+                <div><dt>Average of {upworkReviews.length} client reviews</dt><dd>{avg} / 5</dd></div>
+              </dl>
+              <a className="btn-text" href={links.upwork} target="_blank" rel="noopener">See my Upwork profile<span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div className="wr-end" ref={end}>
+            <a className="btn-pill" href="#message" onClick={close}>Tell me about your project<span className="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </dialog>
     </section>
   );
 }

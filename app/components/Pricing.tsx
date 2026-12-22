@@ -101,7 +101,7 @@ export default function Pricing() {
           {total > 0 && <p className="pc-was">Regular price <s>{usd(regular)}</s></p>}
           <p className="pc-total" aria-live="polite">{total ? <><span className="sr-only">Estimate: </span>{usd(total)}</> : 'Custom quote'}</p>
           <p className="pc-math">{sum}</p>
-          {total > 0 && <p className="pc-pay">Working directly with me: <b>{usd(total * deposit / 100)}</b> to start ({deposit}%), <b>{usd(total - total * deposit / 100)}</b> when you approve the video. <a href="#rules">See the rules</a></p>}
+          {total > 0 && <p className="pc-pay">Working directly with me: <b>{usd(total * deposit / 100)}</b> to start ({deposit}%), <b>{usd(total - total * deposit / 100)}</b> when you approve the video. <a href="#rules" onClick={e => { e.preventDefault(); dispatchEvent(new Event('open-rules')); }}>See the rules</a></p>}
           <p className="pc-note">{total
             ? 'The discount is for your first project with me. From the second project on, the regular price applies.'
             : 'The price depends on the style and the script. Send me the details and I will reply with a price, including a discount for your first project with me.'}</p>

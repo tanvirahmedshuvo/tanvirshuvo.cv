@@ -2,18 +2,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Label from './Label';
 import { rounds } from '../hook-data';
+import { count, firstTime } from '../count';
 import { track } from '../track';
 
 const URL_ = 'https://tanvirahmedshuvo.com/hook-game/';
-/** Adds one to the private play counter (/game-stats/). The game never waits for it. */
-function count(event: 'start' | 'finish' | 'share', extra: Record<string, number | boolean> = {}) {
-  if (navigator.webdriver) return; // automated tests are not players
-  fetch('/api/game', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ event, ...extra }) }).catch(() => {});
-}
-/** True the first time this browser plays, so people can be counted apart from replays. */
-function firstPlay() {
-  try { if (localStorage.getItem('hook-played')) return false; localStorage.setItem('hook-played', '1'); return true; } catch { return false; }
-}
 type Clip = 'a' | 'b'; // a = the real opening
 const verdict = (s: number) => s === 5 ? ['Perfect eye', 'You think like an editor. Nothing gets past you.']
   : s >= 3 ? ['Sharp eye', s === 4 ? 'You know what makes people stop. Only one opening fooled you.' : 'You know what makes people stop. Two openings fooled you.']
@@ -41,7 +33,7 @@ export default function HookGame() {
     setPicks([]); setShared(''); setStep(0);
     setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
     track('hook_game_start');
-    count('start', { first: firstPlay() });
+    count('start', { first: firstTime('hook-played') });
   };
   const choose = (c: Clip) => { if (!pick) setPicks([...picks, c]); };
   const next = () => {

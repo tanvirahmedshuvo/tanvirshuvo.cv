@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light">
-<title>Hook game: play count</title><link rel="icon" href="/icon.png">
+<title>Visitor counts</title><link rel="icon" href="/icon.png">
 <style>
 :root { --bg:#0b0b0d; --card:#151518; --line:#2a2a30; --ink:#fff; --soft:#a8a8b0; --bar:#e8112d; }
 @media (prefers-color-scheme: light) { :root { --bg:#f1efea; --card:#fff; --line:#dcd9d2; --ink:#141416; --soft:#5d5d65; --bar:#d50f28; } }
@@ -16,6 +16,7 @@ h2 { font-size:17px; margin:0; } p { margin:0; } .soft { color:var(--soft); font
 button { min-height:44px; padding:0 20px; border-radius:99px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:600 15px inherit; font-family:inherit; cursor:pointer; }
 button:focus-visible, .col:focus-visible, summary:focus-visible { outline:2px solid var(--bar); outline-offset:2px; }
 .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.three { grid-template-columns:repeat(3,1fr); } .part { font-size:22px; margin:34px 0 12px; } .part:first-child { margin-top:0; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; }
 .card b { display:block; font-size:clamp(32px,6vw,48px); line-height:1.1; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
 .wide { margin-top:12px; } .wide .soft { margin-bottom:18px; }
@@ -31,13 +32,23 @@ button:focus-visible, .col:focus-visible, summary:focus-visible { outline:2px so
 details { margin-top:16px; } summary { cursor:pointer; min-height:32px; color:var(--soft); }
 table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; } th,td { text-align:right; padding:8px 6px; border-top:1px solid var(--line); } th:first-child,td:first-child { text-align:left; } th { font-size:13px; color:var(--soft); }
 #msg { padding:28px 0; } [hidden] { display:none !important; }
-@media (max-width:640px) { .tiles { grid-template-columns:1fr 1fr; } .card { padding:16px; } table { font-size:14px; } }
+@media (max-width:640px) { .tiles { grid-template-columns:1fr 1fr; } .three { grid-template-columns:1fr; } .card { padding:16px; } table { font-size:14px; } }
 </style>
 </head>
 <body><main>
-<header><div><h1>Hook game: play count</h1><p class="soft" id="when" role="status"></p></div><button type="button" id="again">Refresh</button></header>
+<header><div><h1>Visitor counts</h1><p class="soft" id="when" role="status"></p></div><button type="button" id="again">Refresh</button></header>
 <p id="msg">Loading…</p>
 <div id="data" hidden>
+  <h2 class="part">"How we work together" popup</h2>
+  <div class="tiles three">
+    <div class="card"><b id="rulesperson"></b><p class="soft">People who opened it</p></div>
+    <div class="card"><b id="rulesread"></b><p class="soft">People who read to the end</p></div>
+    <div class="card"><b id="rules"></b><p class="soft">Times opened</p></div>
+  </div>
+  <section class="card wide"><p class="soft" id="rtoday" style="margin:0"></p>
+    <details><summary>Show every day as a table</summary><table><thead><tr><th>Day</th><th>People</th><th>Read to the end</th><th>Opened</th></tr></thead><tbody id="rtb"></tbody></table></details>
+  </section>
+  <h2 class="part">Hook game</h2>
   <div class="tiles">
     <div class="card"><b id="player"></b><p class="soft">People who played</p></div>
     <div class="card"><b id="start"></b><p class="soft">Games started</p></div>
@@ -49,7 +60,7 @@ table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums;
     <details><summary>Show every day as a table</summary><table><thead><tr><th>Day</th><th>People</th><th>Started</th><th>Finished</th><th>Shared</th></tr></thead><tbody id="tb"></tbody></table></details>
   </section>
   <section class="card wide"><h2>Scores</h2><p class="soft" id="avg"></p><div id="scores"></div></section>
-  <p class="soft" style="margin-top:18px">"People" counts each browser once, so one person on a phone and a laptop counts as two. Days follow Bangladesh time.</p>
+  <p class="soft" style="margin-top:18px">"People" counts each browser once, so one person on a phone and a laptop counts as two. "Read to the end" means they reached the last line and had the popup open for at least 10 seconds. Days follow Bangladesh time.</p>
 </div>
 </main>
 <script>
@@ -70,10 +81,11 @@ async function load() {
   } catch (e) { $('msg').textContent = typeof e === 'string' ? e : 'No connection. Please try again.'; $('msg').hidden = false; $('data').hidden = true; $('when').textContent = ''; }
   $('again').disabled = false;
 }
+const GAME = ['player', 'start', 'finish', 'share'], RULES = ['rulesperson', 'rulesread', 'rules'];
 function show({ rows, today }) {
   const by = {}, sum = {};
   for (const { day, event, n } of rows) { (by[day] ||= {})[event] = n; sum[event] = (sum[event] || 0) + n; }
-  for (const k of ['player', 'start', 'finish', 'share']) $(k).textContent = (sum[k] || 0).toLocaleString('en');
+  for (const k of [...GAME, ...RULES]) $(k).textContent = (sum[k] || 0).toLocaleString('en');
   const t = Date.parse(today + 'T00:00:00Z');
   const days = Array.from({ length: 14 }, (_, i) => new Date(t - (13 - i) * 864e5).toISOString().slice(0, 10));
   const games = d => by[d]?.start || 0, top = Math.max(1, ...days.map(games));
@@ -82,7 +94,8 @@ function show({ rows, today }) {
     const c = el('div'), i = el('i'), label = `${nice(d)}: ${games(d)}`; c.className = 'col'; c.tabIndex = 0; c.setAttribute('role', 'img'); c.setAttribute('aria-label', label);
     i.style.height = games(d) / top * 100 + '%'; c.append(i, el('span', label)); return c;
   }));
-  $('tb').replaceChildren(...Object.keys(by).sort().reverse().map(d => { const r = el('tr'); r.append(el('td', nice(d)), ...['player', 'start', 'finish', 'share'].map(k => el('td', by[d][k] || 0))); return r; }));
+  const table = keys => Object.keys(by).filter(d => keys.some(k => by[d][k])).sort().reverse().map(d => { const r = el('tr'); r.append(el('td', nice(d)), ...keys.map(k => el('td', by[d][k] || 0))); return r; });
+  $('tb').replaceChildren(...table(GAME)); $('rtb').replaceChildren(...table(RULES)); $('rtoday').textContent = `Opened today: ${by[today]?.rules || 0}`;
   const sc = [5, 4, 3, 2, 1, 0].map(s => [s, sum['score' + s] || 0]), all = sc.reduce((a, x) => a + x[1], 0), max = Math.max(1, ...sc.map(x => x[1]));
   $('avg').textContent = all ? `Average ${(sc.reduce((a, x) => a + x[0] * x[1], 0) / all).toFixed(1)} out of 5` : 'No finished games yet';
   $('scores').replaceChildren(...sc.map(([s, n]) => { const r = el('div'), w = el('div'), i = el('i'); r.className = 'row'; i.style.width = n / max * 100 + '%'; w.append(i); r.append(el('span', `${s} / 5`), w, el('em', n)); return r; }));

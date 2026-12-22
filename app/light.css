@@ -2029,3 +2029,31 @@ html.light .wr-trust dl > div {
 html.light .wr-trust dd {
     color: #101011
 }
+html.light .wr-card {
+    border: 1px solid var(--line);
+    background: #fdfcfb
+}
+html.light .wr-card li {
+    border-top: 2px solid var(--accent);
+    color: #323237
+}
+html.light .wr-card li b {
+    color: #101011
+}
+html.light .wr-open p {
+    color: var(--mute)
+}
+html.light .wr-pop {
+    border: 1px solid var(--line);
+    background: #edebe6;
+    color: #101011
+}
+html.light .wr-pop::backdrop {
+    background: rgb(0 0 0 / .66)
+}
+html.light .wr-pop-head {
+    border-bottom: 1px solid var(--line)
+}
+html.light .wr-pop-body:focus-visible {
+    outline: 2px solid var(--accent)
+}

@@ -809,9 +809,9 @@ async function storyMedia(req, env, kind, id) {
   return new Response(stream, { status, headers });
 }
 
-// ---- Hook game counter: POST /api/game (adds one), GET /api/game/stats (private) ----
+// ---- Counter for the hook game and the rules popup: POST /api/game (adds one), GET /api/game/stats (private) ----
 // Only totals per day are saved: no names, addresses or cookies.
-const GAME_EVENTS = new Set(['start', 'finish', 'share']);
+const GAME_EVENTS = new Set(['start', 'finish', 'share', 'rules', 'rulesread']);
 
 async function countGame(req, env) {
   if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
@@ -824,6 +824,7 @@ async function countGame(req, env) {
   if (await overLimit(req.headers.get('cf-connecting-ip') || 'unknown', 'game', 150)) return json({ ok: false }, 429);
   const add = [d.event];
   if (d.event === 'start' && d.first === true) add.push('player');
+  if (d.event === 'rules' && d.first === true) add.push('rulesperson');
   if (d.event === 'finish') {
     if (!Number.isInteger(d.score) || d.score < 0 || d.score > 5) return json({ ok: false, error: 'Bad request' }, 400);
     add.push('score' + d.score);
