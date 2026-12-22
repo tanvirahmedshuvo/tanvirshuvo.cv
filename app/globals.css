@@ -2240,3 +2240,10 @@ html:has(.pc-bar.on) .qbar { opacity: 0; pointer-events: none; }
   .nav .logo { font-size: 16px; } .nav .pills a { padding-inline: 6px; }
   .nav .clock-k b { display: none; } .nav-clock { height: 46px; padding: 0 11px; gap: 6px; }
 }
+/* phones: 10 cards instead of 14, so the ring stays close to the body and its text stays readable */
+@media (max-width: 600px) {
+  .ring { --n: 10; --cw: clamp(62px, 19.4vw, 72px); --r: calc(var(--cw) * 10 / 6.1); }
+  .ring-card:nth-child(n+11) { display: none; }
+  .hero-left .trusted { white-space: nowrap; font-size: clamp(11.5px, 3.2vw, 13.5px); }
+}
+@media (max-width: 350px) { .hero-left .trusted { white-space: normal; text-wrap: balance; font-size: 13px; } }
