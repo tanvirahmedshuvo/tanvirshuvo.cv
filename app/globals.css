@@ -2247,3 +2247,8 @@ html:has(.pc-bar.on) .qbar { opacity: 0; pointer-events: none; }
   .hero-left .trusted { white-space: nowrap; font-size: clamp(11.5px, 3.2vw, 13.5px); }
 }
 @media (max-width: 350px) { .hero-left .trusted { white-space: normal; text-wrap: balance; font-size: 13px; } }
+@media (max-width: 900px) { .hero-left .trusted i { margin-right: 5px; } }
+/* phones: every ring card keeps its icon and at most two lines of text */
+@media (max-width: 600px) { .rs-face { padding: 5px; } .rs-name { font-size: 10.5px; letter-spacing: -.01em; } }
+/* desktop-site view: the ring turns above the buttons, not behind them */
+@media (min-width: 901px) and (max-aspect-ratio: 13/20) { .ring { top: 51%; } }
