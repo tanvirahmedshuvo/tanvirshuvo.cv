@@ -79,14 +79,15 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
         </div>
       </header>
       <AnimatePresence>
+        {open && <motion.div key="veil" className="menu-veil" aria-hidden="true" onClick={() => setOpen(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }} />}
         {open && (
-          <motion.nav id="menu" className="menu" aria-label="Menu"
-            initial={{ clipPath: 'circle(0% at 100% 0%)' }} animate={{ clipPath: 'circle(150% at 100% 0%)' }}
-            exit={{ clipPath: 'circle(0% at 100% 0%)' }} transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}>
-            <span className="menu-k mono">Menu</span>
+          <motion.nav key="menu" id="menu" className="menu" aria-label="Menu"
+            initial={{ opacity: 0, scale: 0.92, y: -10 }} animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -8, transition: { duration: 0.16, ease: 'easeIn' } }} transition={{ type: 'spring', stiffness: 460, damping: 36 }}>
+            <div className="menu-top"><span className="menu-k mono">Menu</span><LocalTime className="menu-clock" /></div>
             <ul className="menu-list">
               {items.map(([t, h], i) => (
-                <motion.li key={h} initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.08 + i * 0.03, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
+                <motion.li key={h} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.03 + i * 0.018, duration: 0.28, ease: 'easeOut' }}>
                   <a href={to(h)} onClick={e => go(e, h)} className={active === h ? 'on' : ''} aria-current={active === h ? 'true' : undefined}>
                     <small className="mono">0{i + 1}</small><span className="menu-t">{t}</span>
                     {active === h ? <em className="menu-here mono">You&rsquo;re here</em> : <span className="menu-d">{about[h]}</span>}
@@ -95,16 +96,15 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
                 </motion.li>
               ))}
             </ul>
-            <motion.div className="menu-foot" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.4 }}>
+            <div className="menu-foot">
               <a className="btn-pill" href={to('#contact')} onClick={e => go(e, '#contact')}>Start a project<span className="arr">↗</span></a>
-              <div className="menu-row"><LocalTime className="menu-clock" /></div>
               <div className="menu-soc">
                 <a className="menu-mail" href={`mailto:${links.email}`}>Email</a>
-                <a href={links.upwork} target="_blank" rel="noopener">Upwork ↗</a>
-                <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a href={links.drive} target="_blank" rel="noopener">Drive ↗</a>
+                <a href={links.upwork} target="_blank" rel="noopener">Upwork</a>
+                <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+                <a href={links.drive} target="_blank" rel="noopener">Drive</a>
               </div>
-            </motion.div>
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>

@@ -30,7 +30,10 @@ html.light .hg-dots li:not([class]), html.light .hg-dots li[class=""] { backgrou
 
 /* Price calculator: the payment split needs a visible box on the white card. */
 html.light .pc-sum .pc-pay { background: #1010110d; }
-html.light .menu-list a small, html.light .menu-d { color: #4a4a52; }
-html.light .menu-here { color: #a30b20; }
-html.light .menu-list a .menu-play { background: #d50f28; color: #ffffff; }
-html.light .menu-list a:hover .menu-play, html.light .menu-list a:active .menu-play { color: #ffffff; }
+/* Phone menu panel */
+html.light .menu-veil { background: rgb(16 16 17 / .28); }
+html.light .menu.menu { background: radial-gradient(80% 40% at 100% 0%, #e8112d24, transparent 70%), #fbfaf8e6; border-color: #ffffff; box-shadow: 0 30px 70px -24px #10101166, 0 0 0 .5px #10101126; }
+html.light .menu :is(.menu-k, .menu-d, .menu-clock .clock-k), html.light .menu .menu-list a small { color: #4a4a52; }
+html.light .menu .menu-here { color: #a30b20; }
+html.light .menu .menu-list a .menu-play { background: #d50f28; color: #ffffff; }
+html.light .menu .menu-soc a { background: #1010110d; border-color: transparent; }

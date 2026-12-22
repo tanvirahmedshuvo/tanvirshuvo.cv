@@ -2051,22 +2051,42 @@ h2.about-big { padding-bottom: 0; letter-spacing: normal; }
 @media (max-width: 760px) { .wr-card ul { grid-template-columns: 1fr; gap: 18px; } }
 @media (max-width: 600px) { .wr-pop { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); border-radius: 20px; } }
 @media (prefers-reduced-motion: reduce) { .wr-pop[open] { animation: none; } }
-/* ---- Phone menu v3: same list, rows share the free height, a short line says what is inside ---- */
-.menu-list { flex: 1 0 auto; display: flex; flex-direction: column; }
-.menu-list li { flex: 1 0 auto; max-height: 76px; display: grid; }
-.menu-list a { padding-right: 6px; -webkit-tap-highlight-color: transparent; }
-.menu-list a small { font-size: 12px; color: #a5a5ad; }
-.menu-d { font: 400 14px/1.3 var(--f-body); color: #b4b4bc; white-space: nowrap; }
-.menu-arr { width: 30px; height: 30px; flex: none; }
-.menu-list a .menu-play { width: 30px; height: 30px; padding-left: 2px; border-radius: 50%; background: #d50f28; color: #ffffff; font-size: 11px; }
+/* ---- Phone menu v4: the same list in a small panel under the menu button ---- */
+.menu-veil { position: fixed; inset: 0; z-index: 54; background: rgb(0 0 0 / .55); }
+.menu.menu { inset: calc(72px + env(safe-area-inset-top)) 12px auto auto; width: min(348px, calc(100vw - 24px)); height: auto; max-height: calc(100dvh - 84px - env(safe-area-inset-top)); padding: 12px; gap: 0; transform-origin: calc(100% - 24px) 0;
+  border: 1px solid #ffffff24; border-radius: 24px; box-shadow: 0 30px 70px -20px #000, inset 0 1px 0 #ffffff2e;
+  background: radial-gradient(80% 40% at 100% 0%, #e8112d33, transparent 70%), #141417e0; backdrop-filter: blur(20px) saturate(1.6); }
+.menu-top { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 8px; }
+.menu .menu-k { margin: 0; font-size: 11px; color: #a5a5ad; }
+.menu .menu-clock { height: auto; padding: 0; gap: 7px; border: 0; background: none; box-shadow: none; backdrop-filter: none; }
+.menu .menu-clock .clock-txt { flex-direction: row; display: flex; align-items: center; gap: 7px; }
+.menu .menu-clock .clock-k { font-size: 10px; color: #a5a5ad; }
+.menu .menu-clock .clock-k b { display: none; }
+.menu .menu-clock .clock-t { font-size: 16px; }
+.menu .menu-list { border: 0; }
+.menu .menu-list li { border: 0; }
+.menu .menu-list li + li { border-top: 1px solid #ffffff14; }
+.menu .menu-list a { min-height: 44px; gap: 10px; padding: 0 4px 0 10px; border-radius: 12px; font-size: 23px; -webkit-tap-highlight-color: transparent; }
+.menu .menu-list a small { min-width: 18px; font-size: 11px; color: #a5a5ad; }
+.menu-d { font: 400 13px/1.3 var(--f-body); color: #b4b4bc; white-space: nowrap; }
+.menu .menu-arr { width: 26px; height: 26px; flex: none; font-size: 16px; }
+.menu-list a .menu-play { padding-left: 2px; border-radius: 50%; background: #d50f28; color: #ffffff; }
+.menu .menu-list .menu-play { font-size: 10px; }
 .menu-list a:hover .menu-play, .menu-list a:active .menu-play { background: #d50f28; color: #ffffff; }
-.menu-list a.on { background: linear-gradient(90deg, #e8112d38, #e8112d0a); }
-.menu-here { font-size: 11px; color: #ff6b7d; }
-@media (max-width: 340px) { .menu-list a { gap: 10px; } .menu-d { font-size: 12.5px; } }
+.menu .menu-list a.on { background: linear-gradient(90deg, #e8112d47, #e8112d0d); }
+.menu .menu-list a.on::before { left: 0; }
+.menu .menu-here { font-size: 10px; color: #ff8593; }
+.menu .menu-foot { margin: 0; padding-top: 10px; gap: 8px; }
+.menu .menu-foot .btn-pill { min-height: 46px; padding-left: 18px; font-size: 15px; }
+.menu .menu-soc { gap: 6px; flex-wrap: nowrap; }
+.menu .menu-soc a { min-height: 44px; padding: 0 4px; border-radius: 14px; font-size: 13px !important; }
 /* phone held sideways: two columns, so everything fits */
 @media (max-height: 480px) and (min-width: 560px) and (max-width: 1200px) {
-  .menu { padding-top: 74px; padding-bottom: 14px; }
-  .menu-k { display: none; }
-  .menu-list { flex: 0 0 auto; display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 28px; }
+  .menu.menu { inset: calc(64px + env(safe-area-inset-top)) 12px auto auto; width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 70px); }
+  .menu .menu-list { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 14px; }
+  .menu .menu-list li:nth-child(5) { border-top: 0; }
+  .menu .menu-list a { min-height: 40px; }
+  .menu .menu-top { display: none; }
+  .menu .menu-foot { grid-template-columns: 1fr 1.4fr; }
 }
-@media (max-height: 600px) and (max-width: 1200px) { .menu-list a { padding-block: 4px; } .menu-arr, .menu-list a .menu-play { height: 26px; } .menu-list a .menu-play { width: 26px; margin-right: 2px; } }
+@media (max-height: 610px) and (max-width: 559px) { .menu.menu { padding-block: 10px; } .menu-top { padding-bottom: 5px; } .menu .menu-list a { min-height: 40px; } }
