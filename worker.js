@@ -64,12 +64,12 @@ const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '
 const clean = (v, max) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n').trim().slice(0, max) : '');
 
 // At most 5 messages per visitor per hour, counted in the edge cache.
-async function overLimit(ip, bucket = 'contact') {
+async function overLimit(ip, bucket = 'contact', max = 5) {
   const key = new Request(`${SITE}/__ratelimit/${bucket}/${encodeURIComponent(ip)}`);
   const cache = caches.default;
   const hit = await cache.match(key);
   const n = hit ? Number(await hit.text()) || 0 : 0;
-  if (n >= 5) return true;
+  if (n >= max) return true;
   await cache.put(key, new Response(String(n + 1), { headers: { 'cache-control': 'max-age=3600' } }));
   return false;
 }
@@ -809,6 +809,39 @@ async function storyMedia(req, env, kind, id) {
   return new Response(stream, { status, headers });
 }
 
+// ---- Hook game counter: POST /api/game (adds one), GET /api/game/stats (private) ----
+// Only totals per day are saved: no names, addresses or cookies.
+const GAME_EVENTS = new Set(['start', 'finish', 'share']);
+
+async function countGame(req, env) {
+  if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
+  if (!sameSite(req)) return json({ ok: false, error: 'Not allowed' }, 403);
+  const raw = await req.text();
+  if (raw.length > 200) return json({ ok: false, error: 'Bad request' }, 413);
+  let d;
+  try { d = JSON.parse(raw); } catch { d = null; }
+  if (!d || !GAME_EVENTS.has(d.event)) return json({ ok: false, error: 'Bad request' }, 400);
+  if (await overLimit(req.headers.get('cf-connecting-ip') || 'unknown', 'game', 150)) return json({ ok: false }, 429);
+  const add = [d.event];
+  if (d.event === 'start' && d.first === true) add.push('player');
+  if (d.event === 'finish') {
+    if (!Number.isInteger(d.score) || d.score < 0 || d.score > 5) return json({ ok: false, error: 'Bad request' }, 400);
+    add.push('score' + d.score);
+  }
+  const day = new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10); // Bangladesh date
+  const sql = env.DB.prepare('INSERT INTO counts (day, event, n) VALUES (?1, ?2, 1) ON CONFLICT (day, event) DO UPDATE SET n = n + 1');
+  await env.DB.batch(add.map(e => sql.bind(day, e)));
+  return json({ ok: true });
+}
+
+async function gameStats(req, env) {
+  const hash = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
+  const [a, b] = await Promise.all([hash(req.headers.get('x-stats-key') || ''), hash(env.STATS_KEY || crypto.randomUUID())]);
+  if (a.reduce((x, v, i) => x | (v ^ b[i]), 0)) return json({ ok: false, error: 'Wrong link' }, 401);
+  const { results } = await env.DB.prepare('SELECT day, event, n FROM counts ORDER BY day').all();
+  return json({ ok: true, today: new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10), rows: results });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -823,6 +856,8 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname === '/api/contact') return contact(req, env);
+    if (url.pathname === '/api/game') return countGame(req, env);
+    if (url.pathname === '/api/game/stats') return gameStats(req, env);
     if (url.pathname === '/api/subscribe') return subscribe(req, env);
     if (url.pathname === '/api/unsubscribe') return unsubscribe(req, env);
     if (url.pathname === '/api/stories' || url.pathname.startsWith('/api/stories/')) return stories(req, env, url);
