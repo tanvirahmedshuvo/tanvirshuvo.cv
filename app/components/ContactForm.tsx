@@ -1,5 +1,6 @@
 'use client';
 import { track } from '../track';
+import { failText } from '../text';
 import { useEffect, useRef, useState } from 'react';
 
 const kinds = ['Video ad', 'Motion graphics', 'SaaS / product promo', 'Video editing', 'Reels', 'Something else'];
@@ -89,7 +90,7 @@ export default function ContactForm() {
       setState('sent');
       try { localStorage.removeItem(KEY); } catch {}
     } catch (x) {
-      setErr(x instanceof Error ? x.message : 'Something went wrong.');
+      setErr(failText(x));
       setState('error');
     }
   }

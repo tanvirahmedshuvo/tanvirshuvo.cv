@@ -1,5 +1,6 @@
 'use client';
 import { track } from '../track';
+import { failText } from '../text';
 import { useRef, useState } from 'react';
 
 type State = 'idle' | 'sending' | 'done' | 'error';
@@ -25,7 +26,7 @@ export default function Newsletter() {
       track('sign_up', { method: 'newsletter' });
       setState('done');
     } catch (x) {
-      setErr(x instanceof Error ? x.message : 'Something went wrong.');
+      setErr(failText(x));
       setState('error');
     }
   }

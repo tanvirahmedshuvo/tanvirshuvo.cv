@@ -5,6 +5,7 @@ import Label from './Label';
 import { Card, Player } from './Work';
 import { FilmStrip, NowShowing } from './Showcase';
 import { categories, links, reels, works, type Category, type WorkItem } from '../data';
+import { keepWords } from '../text';
 
 type Filter = 'all' | 'wide' | 'tall' | Category;
 const all = [...works.map(item => ({ item, vertical: false })), ...reels.map(item => ({ item, vertical: true }))];
@@ -40,9 +41,9 @@ export default function VideoLibrary() {
       <a className="lib-back btn-text" href="/#work"><span>←</span> Back to home</a>
       <div className="lib-head">
         <Label>My work</Label>
-        <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
+        <h1 className="h1-in">
           Made to be <span className="outline">watched</span>
-        </motion.h1>
+        </h1>
         <p className="muted">SaaS launches, video ads, event promos and creator-style edits. Click any video to watch it with sound.</p>
         <dl className="lib-facts">
           {facts.map(([n, t]) => <div key={t}><dt>{t}</dt><dd>{n}</dd></div>)}
@@ -71,7 +72,7 @@ export default function VideoLibrary() {
         {cat && (
           <div className="lib-ghead">
             <h2 className="lib-h">{cat.name}</h2>
-            <p className="muted">{cat.blurb}</p>
+            <p className="muted">{keepWords(cat.blurb)}</p>
           </div>
         )}
         {wide.length > 0 && (

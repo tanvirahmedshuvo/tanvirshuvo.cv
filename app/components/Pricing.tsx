@@ -62,7 +62,7 @@ export default function Pricing() {
     <section className="pc sec" id="pricing">
       <div className="head-row">
         <Reveal><Label>Pricing</Label></Reveal>
-        <Reveal as="h1" delay={0.05}>Calculate your price</Reveal>
+        <h1 className="h1-in">Calculate your price</h1>
       </div>
       <Reveal className="pc-box" delay={0.08}>
         <div className="pc-form">

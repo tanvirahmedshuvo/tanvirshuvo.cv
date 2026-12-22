@@ -5,6 +5,7 @@ import Nav from '../../components/Nav';
 import Label from '../../components/Label';
 import Contact from '../../components/Contact';
 import { categories, links, reels, works } from '../../data';
+import { keepWords } from '../../text';
 
 const base = 'https://tanvirahmedshuvo.com';
 const all = [...works.map(item => ({ item, vertical: false })), ...reels.map(item => ({ item, vertical: true }))];
@@ -113,14 +114,14 @@ export default async function Watch({ params }: { params: Promise<{ slug: string
             <div className="vw-txt">
               <Label>{cat.name}</Label>
               <h1>{item.title}<span className="vw-client">{item.client}</span></h1>
-              <p className="vw-blurb">{item.blurb}</p>
+              <p className="vw-blurb">{keepWords(item.blurb)}</p>
               <dl className="vw-facts">
                 <div><dt className="mono">Length</dt><dd>{item.length}</dd></div>
                 <div><dt className="mono">Format</dt><dd>{item.square ? '1:1 square' : vertical ? '9:16 reel' : '16:9 video'}</dd></div>
                 <div><dt className="mono">Language</dt><dd>{item.lang ? 'Bangla' : 'English'}</dd></div>
               </dl>
               <div className="tags">{item.tags.map(t => <span key={t}>{t}</span>)}</div>
-              <p className="vw-cat muted">{cat.blurb}</p>
+              <p className="vw-cat muted">{keepWords(cat.blurb)}</p>
               <div className="vw-btns">
                 <a className="btn-pill" href="/#contact">Start a similar project<span className="arr">→</span></a>
                 <a className="btn-pill white" href={links.upwork} target="_blank" rel="noopener">Hire me on Upwork<span className="arr">↗</span></a>

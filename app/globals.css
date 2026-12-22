@@ -2120,3 +2120,7 @@ h2.about-big { padding-bottom: 0; letter-spacing: normal; }
   .hero .glass p { margin-inline: 0; }
 }
 @media (max-width: 1200px) { .about .hero-btns { justify-content: flex-start; } }
+/* page titles appear with plain CSS, so they never wait for the scripts on a slow connection */
+.h1-in { animation: h1-in .8s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes h1-in { from { opacity: 0; transform: translateY(30px); } }
+@media (prefers-reduced-motion: reduce) { .h1-in { animation: none; } }
