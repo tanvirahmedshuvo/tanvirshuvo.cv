@@ -2128,3 +2128,83 @@ html.light:not(.light) .lib-brands .mono {
         mask-image: linear-gradient(#f8f7f4 46%, transparent 74%)
     }
 }
+html.light .pc-type em {
+    color: #101011
+}
+html.light .pc .pc-inc h2 {
+    border-top: 1px solid var(--line);
+    color: #101011
+}
+html.light .pc-inc ul {
+    color: #323237
+}
+html.light .pc-inc li::before {
+    color: var(--accent)
+}
+html.light .pc-pay dl > div + div {
+    border-left: 1px solid var(--line)
+}
+html.light .pc-pay dd {
+    color: #101011
+}
+html.light .pc-sum .pc-free {
+    color: var(--mute)
+}
+@media (max-width: 860px) {
+    html.light .pc-inc h2 {
+        border-top: 0
+    }
+}
+@media (max-width: 860px) {
+    html.light .pc .pc-inc {
+        border-top: 1px solid var(--line)
+    }
+}
+@media (max-width: 860px) {
+    html.light .pc .pc-inc h2 {
+        border-top: 0
+    }
+}
+@media (max-width: 860px) {
+    html.light .pc-bar {
+        border: 1px solid #10101138;
+        background: #fdfcfb;
+        color: #101011;
+        box-shadow: 0 14px 40px -12px #12121727
+    }
+}
+@media (max-width: 860px) {
+    html.light .pc-bar i {
+        color: var(--accent)
+    }
+}
+html.light .wr-jump {
+    border-bottom: 1px solid var(--line)
+}
+html.light .wr-jump button {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: #101011
+}
+html.light .wr-jump button:hover {
+    background: #ffffff
+}
+html.light .wr-pick {
+    border: 1px solid var(--line);
+    background: #ffffffc8
+}
+html.light .wr-pick button {
+    border: 0;
+    background: transparent;
+    color: #323237
+}
+html.light .wr-pick button[aria-pressed=true] {
+    background: #c90e27;
+    color: #101011
+}
+html.light .wr-steps p {
+    color: var(--mute)
+}
+html.light .wr-cancel b {
+    color: #101011
+}

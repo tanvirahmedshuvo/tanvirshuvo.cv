@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Reveal from './Reveal';
 import Label from './Label';
 import { track } from '../track';
@@ -51,6 +51,20 @@ export default function Pricing() {
   const what = kind === 'Reels' ? s(count, 'Short/Reel').replace('Short/Reels', 'Shorts/Reels') : s(count, 'video');
   const sum = kind === 'Reels' ? `${what} × ${usd(prices.short)}` : edit ? (mins > longAfter ? `${what} × (${longAfter} min × ${usd(prices.minute)} + ${mins - longAfter} min × ${usd(prices.longMinute)})` : `${what} × ${s(mins, 'minute')} × ${usd(prices.minute)}`) : saas ? `${s(count, 'project')} × ${usd(prices.saas)}` : `${what}, ${len.toLowerCase()}`;
 
+  // Phones: the price sits below the options, so a small bar shows it while the options are on screen.
+  const form = useRef<HTMLDivElement>(null), price = useRef<HTMLParagraphElement>(null);
+  const [bar, setBar] = useState(false);
+  useEffect(() => {
+    const on = { form: false, price: false };
+    const io = new IntersectionObserver(es => {
+      for (const e of es) on[e.target === form.current ? 'form' : 'price'] = e.isIntersecting;
+      setBar(on.form && !on.price);
+    }, { rootMargin: '-72px 0px 0px 0px' });
+    if (form.current) io.observe(form.current);
+    if (price.current) io.observe(price.current);
+    return () => io.disconnect();
+  }, []);
+
   const send = () => {
     const lines = [`Type: ${t.label}`, edit ? `Finished length: ${s(mins, 'minute')} each` : reel ? '' : `Length: ${len}`, `How many: ${count}`,
       total ? `Estimate from your site: ${usd(total)} (first project price, regular ${usd(regular)})` : 'Please send me a quote.'];
@@ -65,14 +79,14 @@ export default function Pricing() {
         <h1 className="h1-in">Calculate your price</h1>
       </div>
       <Reveal className="pc-box" delay={0.08}>
-        <div className="pc-form">
+        <div className="pc-form" ref={form}>
           <fieldset>
             <legend>What do you need?</legend>
             <div className="pc-types">
               {types.map(x => (
                 <label key={x.kind} className="pc-type">
                   <input type="radio" name="pc-kind" checked={kind === x.kind} onChange={() => setKind(x.kind)} />
-                  <span><b>{x.label}</b><small>{x.was && <><span className="sr-only">Regular price </span><s>{x.was}</s><span className="sr-only">, first project </span> </>}{x.note}</small></span>
+                  <span><b>{x.label}</b><small>{x.was && <><span className="sr-only">Regular price </span><s>{x.was}</s><span className="sr-only">, first project </span> </>}<em>{x.note}</em></small></span>
                 </label>
               ))}
             </div>
@@ -99,23 +113,35 @@ export default function Pricing() {
         <div className="pc-sum">
           <span className="pc-badge">{total ? `${Math.round((1 - total / regular) * 100)}% off your first project` : 'First project discount'}</span>
           {total > 0 && <p className="pc-was">Regular price <s>{usd(regular)}</s></p>}
-          <p className="pc-total" aria-live="polite">{total ? <><span className="sr-only">Estimate: </span>{usd(total)}</> : 'Custom quote'}</p>
+          <p className="pc-total" aria-live="polite" ref={price}>{total ? <><span className="sr-only">Estimate: </span>{usd(total)}</> : 'Custom quote'}</p>
           <p className="pc-math">{sum}</p>
-          {total > 0 && <p className="pc-pay">Working directly with me: <b>{usd(total * deposit / 100)}</b> to start ({deposit}%), <b>{usd(total - total * deposit / 100)}</b> when you approve the video. <a href="#rules" onClick={e => { e.preventDefault(); dispatchEvent(new Event('open-rules')); }}>See the rules</a></p>}
+          {total > 0 && <div className="pc-pay">
+            <dl>
+              <div><dt>To start ({deposit}%)</dt><dd>{usd(total * deposit / 100)}</dd></div>
+              <div><dt>On approval</dt><dd>{usd(total - total * deposit / 100)}</dd></div>
+            </dl>
+            <p>This is for working directly with me. On Upwork you pay through Upwork. <a href="#rules" onClick={e => { e.preventDefault(); dispatchEvent(new Event('open-rules')); }}>See the rules</a></p>
+          </div>}
           <p className="pc-note">{total
             ? 'The discount is for your first project with me. From the second project on, the regular price applies.'
             : 'The price depends on the style and the script. Send me the details and I will reply with a price, including a discount for your first project with me.'}</p>
           <button type="button" className="btn-pill" onClick={send}>{total ? 'Send details' : 'Ask for a quote'}<span className="arr" aria-hidden="true">↗</span></button>
+          <p className="pc-free">Asking is free. You pay nothing now.</p>
+        </div>
+        <div className="pc-inc">
+          <h2>Included in the price</h2>
+          <ul>{included.map(x => <li key={x}>{x}</li>)}</ul>
         </div>
         <div className="pc-clear">
           <h2>No hidden charges</h2>
-          <div>
-            <h3>Included in the price</h3>
-            <ul>{included.map(x => <li key={x}>{x}</li>)}</ul>
-          </div>
           <dl>{promises.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
         </div>
       </Reveal>
+      <a className={`pc-bar${bar ? ' on' : ''}`} href="#pc-price" tabIndex={-1} aria-hidden="true"
+        onClick={e => { e.preventDefault(); price.current?.closest('.pc-sum')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }}>
+        <span>{t.label}<small>{total ? sum : 'Price after I see the details'}</small></span>
+        <b>{total ? usd(total) : 'Custom quote'}</b><i>↓</i>
+      </a>
     </section>
   );
 }
