@@ -2217,3 +2217,26 @@ html:has(.pc-bar.on) .qbar { opacity: 0; pointer-events: none; }
 @media (max-width: 430px) { .pc-type span { padding-inline: 13px; column-gap: 6px; } .pc-type b { font-size: 15px; } .pc small { letter-spacing: -.01em; } .pc-pay dl { grid-template-columns: auto auto; } .pc-pay dt { white-space: nowrap; } }
 @media (max-width: 430px) { .pc-type small { font-size: 13px; } }
 @media (max-width: 380px) { .wr-jump { gap: 4px; } .wr-jump button { padding: 0 8px; font-size: 13px; } }
+/* ---- A phone's "Desktop site" view (980px wide, very tall): the same first screen and open menu as on a computer ---- */
+@media (min-width: 901px) and (max-aspect-ratio: 13/20) {
+  .hero { --hh: 76vw; }
+  .hero-name { top: clamp(92px, 10vw, 130px); }
+  .hero-me { height: calc(var(--hh) - 17vw); }
+  .hero-me img { -webkit-mask-image: linear-gradient(#000 70%, transparent 98%); mask-image: linear-gradient(#000 70%, transparent 98%); }
+  .ring { --cw: 8.4vw; top: 60%; }
+  .hero-left { max-width: 40vw; }
+  .hero-left .tagline { font-size: clamp(36px, 3.9vw, 50px); }
+  .hero-left .trusted, .hero .hi { font-size: 15px; }
+}
+@media (min-width: 901px) and (max-width: 1200px) and (max-aspect-ratio: 13/20) {
+  .nav { grid-template-columns: auto 1fr auto; gap: 12px; }
+  .nav .pills { display: flex; justify-self: center; gap: 2px; } .nav .burger { display: none; }
+  .nav .pills a { padding: 9px 7px; font-size: 13px; }
+  .nav .logo { font-size: 18px; }
+  .nav-end { gap: 6px; } .nav .snd, .nav .theme-btn { width: 40px; height: 40px; }
+}
+@media (min-width: 901px) and (max-aspect-ratio: 13/20) { .hero-left .trusted { max-width: 27vw; align-items: flex-start; } }
+@media (min-width: 901px) and (max-width: 1200px) and (max-aspect-ratio: 13/20) {
+  .nav .logo { font-size: 16px; } .nav .pills a { padding-inline: 6px; }
+  .nav .clock-k b { display: none; } .nav-clock { height: 46px; padding: 0 11px; gap: 6px; }
+}

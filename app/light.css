@@ -2208,3 +2208,9 @@ html.light .wr-steps p {
 html.light .wr-cancel b {
     color: #101011
 }
+@media (min-width: 901px) and (max-aspect-ratio: 13/20) {
+    html.light .hero-me img {
+        -webkit-mask-image: linear-gradient(#f8f7f4 70%, transparent 98%);
+        mask-image: linear-gradient(#f8f7f4 70%, transparent 98%)
+    }
+}
