@@ -90,7 +90,9 @@ export default function Pricing() {
             <div className="pc-types">
               {types.map(x => (
                 <label key={x.kind} className="pc-type">
-                  <input type="radio" name="pc-kind" checked={kind === x.kind} onChange={() => setKind(x.kind)} />
+                  <input type="radio" name="pc-kind" checked={kind === x.kind} onChange={() => setKind(x.kind)}
+                    onClick={() => { if (kind === x.kind) setKind(null); }}
+                    onKeyDown={e => { if (e.key === ' ' && kind === x.kind) { e.preventDefault(); setKind(null); } }} />{/* a second tap clears the choice */}
                   <span><b>{x.label}</b><small>{x.was && <><span className="sr-only">Regular price </span><s>{x.was}</s><span className="sr-only">, first project </span> </>}<em>{x.note}</em></small></span>
                 </label>
               ))}
