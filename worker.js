@@ -43,7 +43,7 @@ const SECURITY = {
 
 async function notFound() {
   // The site's own "page not found" page, with a 404 status so search engines drop the address.
-  const page = await fetch(SRC + '/404.html', { cf: { cacheEverything: true, cacheTtl: 3600 } });
+  const page = await fetch(SRC + '/404.html', { cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 3600, '400-599': 0 } } });
   const body = page.ok ? page.body : 'Not found';
   const type = page.ok ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8';
   return new Response(body, { status: 404, headers: { 'content-type': type, 'cache-control': 'public, max-age=300', ...SECURITY } });
@@ -53,7 +53,7 @@ async function notFound() {
 const OWNER = 'tanvir.ahmed96421@gmail.com';
 const SENDER = 'service@tanvirahmedshuvo.com';
 const SITE = 'https://tanvirahmedshuvo.com';
-// The site moved from tanvirahmedshuvo.com; forms are still accepted from both domains.
+// The site moved from tanvirshuvo.cv; forms are still accepted from both domains.
 const ORIGINS = new Set([SITE, 'https://tanvirshuvo.cv']);
 const KINDS = new Set(['Video ad', 'Motion graphics', 'SaaS / product promo', 'Video editing', 'Reels', 'Something else']);
 
@@ -201,13 +201,13 @@ async function sendReply(env, { to, subject, text, html, headers }) {
 
 async function contact(req, env) {
   if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
-  const origin = req.headers.get('origin');
-  if (origin && !ORIGINS.has(origin)) return json({ ok: false, error: 'Not allowed' }, 403);
+  if (!sameSite(req)) return json({ ok: false, error: 'Not allowed' }, 403);
   if (!(req.headers.get('content-type') || '').includes('application/json')) return json({ ok: false, error: 'Bad request' }, 415);
   const raw = await req.text();
   if (raw.length > 12000) return json({ ok: false, error: 'Message is too long.' }, 413);
   let d;
-  try { d = JSON.parse(raw); } catch { return json({ ok: false, error: 'Bad request' }, 400); }
+  try { d = JSON.parse(raw); } catch { d = null; }
+  if (!d || typeof d !== 'object') return json({ ok: false, error: 'Bad request' }, 400);
 
   // Bots: a hidden field people never fill, and forms sent faster than a person can type.
   if (d.website || Number(d.elapsed) < 2500) return json({ ok: true });
@@ -249,8 +249,10 @@ async function contact(req, env) {
   // 2. Thank-you copy to the sender, from Tanvir's address.
   // Sent through Resend when its key is saved as the Worker secret RESEND_API_KEY
   // (Cloudflare's own sending reaches verified addresses only); otherwise through Cloudflare.
+  // One address gets at most 3 of these an hour, so the form can't be used to flood someone else's inbox.
   let autoReply = true;
   try {
+    if (await overLimit(email.toLowerCase(), 'reply', 3)) return json({ ok: true, autoReply: false });
     const first = name.split(' ')[0];
     await sendReply(env, {
       to: email,
@@ -292,12 +294,25 @@ async function saveContact(env, email) {
   return `Resend ${made.status}: ${made.text.slice(0, 200)}`;
 }
 
+// Signatures for links and the sign-in cookie. Without the secret nothing is signed or accepted:
+// falling back to a public value would let anyone make a valid link.
+async function hmac(env, purpose, msg) {
+  if (!env.RESEND_API_KEY) throw new Error('signing secret is missing');
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(purpose + env.RESEND_API_KEY),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(msg));
+  return [...new Uint8Array(mac)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+// Compares two secrets in the same time whether they nearly match or not.
+async function same(a, b) {
+  const hash = async v => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)));
+  const [x, y] = await Promise.all([hash(a), hash(b)]);
+  return x.reduce((d, v, i) => d | (v ^ y[i]), 0) === 0;
+}
+
 // Unsubscribe links carry a signature, so nobody can unsubscribe someone else.
 async function signEmail(env, email) {
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('unsub:' + (env.RESEND_API_KEY || SITE)),
-    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(email.toLowerCase()));
-  return [...new Uint8Array(mac)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('');
+  return hmac(env, 'unsub:', email.toLowerCase());
 }
 async function unsubUrl(env, email) {
   return `${SITE}/api/unsubscribe?e=${encodeURIComponent(email)}&t=${await signEmail(env, email)}`;
@@ -359,13 +374,13 @@ function welcomeHtml(unsub) {
 
 async function subscribe(req, env) {
   if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
-  const origin = req.headers.get('origin');
-  if (origin && !ORIGINS.has(origin)) return json({ ok: false, error: 'Not allowed' }, 403);
+  if (!sameSite(req)) return json({ ok: false, error: 'Not allowed' }, 403);
   if (!(req.headers.get('content-type') || '').includes('application/json')) return json({ ok: false, error: 'Bad request' }, 415);
   const raw = await req.text();
   if (raw.length > 2000) return json({ ok: false, error: 'Bad request' }, 413);
   let d;
-  try { d = JSON.parse(raw); } catch { return json({ ok: false, error: 'Bad request' }, 400); }
+  try { d = JSON.parse(raw); } catch { d = null; }
+  if (!d || typeof d !== 'object') return json({ ok: false, error: 'Bad request' }, 400);
   if (d.website || Number(d.elapsed) < 1500) return json({ ok: true });
 
   const email = clean(d.email, 120).toLowerCase();
@@ -396,6 +411,7 @@ async function subscribe(req, env) {
 
   // Welcome email, with a one-click unsubscribe.
   try {
+    if (await overLimit(email, 'welcome', 2)) return json({ ok: true });
     const unsub = await unsubUrl(env, email);
     await sendReply(env, {
       to: email,
@@ -423,7 +439,7 @@ async function unsubscribe(req, env) {
   const url = new URL(req.url);
   const email = (url.searchParams.get('e') || '').toLowerCase();
   const t = url.searchParams.get('t') || '';
-  if (!EMAIL_RE.test(email) || t !== await signEmail(env, email)) {
+  if (!EMAIL_RE.test(email) || !await same(t, await signEmail(env, email))) {
     return plainPage('Link not valid', `<p style="color:#a3a3ab">This unsubscribe link is broken or out of date. Email <a style="color:#fff" href="mailto:${OWNER}">${OWNER}</a> and I'll take you off the list.</p>`, 400);
   }
   // Opening the link only asks; the button (or a mail app's one-click unsubscribe) does it.
@@ -457,12 +473,7 @@ async function unsubscribe(req, env) {
 // buttons. Only reviews he approves are listed on the site.
 const PUBLIC_REVIEW = r => ({ id: r.id, name: r.name, role: r.role, kind: r.kind, rating: r.rating, text: r.text, date: r.date });
 
-async function sign(env, msg) {
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('review:' + (env.RESEND_API_KEY || SITE)),
-    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(msg));
-  return [...new Uint8Array(mac)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('');
-}
+const sign = (env, msg) => hmac(env, 'review:', msg);
 async function approvedReviews(env) {
   return (await env.REVIEWS.get('approved', 'json')) || [];
 }
@@ -476,14 +487,14 @@ async function listReviews(env) {
 
 async function submitReview(req, env) {
   if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
-  const origin = req.headers.get('origin');
-  if (origin && !ORIGINS.has(origin)) return json({ ok: false, error: 'Not allowed' }, 403);
+  if (!sameSite(req)) return json({ ok: false, error: 'Not allowed' }, 403);
   if (!(req.headers.get('content-type') || '').includes('application/json')) return json({ ok: false, error: 'Bad request' }, 415);
   if (!env.REVIEWS) return json({ ok: false, error: 'Reviews are not open yet.' }, 503);
   const raw = await req.text();
   if (raw.length > 6000) return json({ ok: false, error: 'Review is too long.' }, 413);
   let d;
-  try { d = JSON.parse(raw); } catch { return json({ ok: false, error: 'Bad request' }, 400); }
+  try { d = JSON.parse(raw); } catch { d = null; }
+  if (!d || typeof d !== 'object') return json({ ok: false, error: 'Bad request' }, 400);
   if (d.website || Number(d.elapsed) < 4000) return json({ ok: true });
 
   const name = clean(d.name, 60).replace(/\n/g, ' ');
@@ -556,7 +567,7 @@ async function moderateReview(req, env, action) {
   const url = new URL(req.url);
   const id = (url.searchParams.get('id') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
   const t = url.searchParams.get('t') || '';
-  if (!env.REVIEWS || !id || t !== await sign(env, action + ':' + id)) return plainPage('Link not valid', '<p style="color:#a3a3ab">This link is broken or out of date.</p>', 400);
+  if (!env.REVIEWS || !id || !await same(t, await sign(env, action + ':' + id))) return plainPage('Link not valid', '<p style="color:#a3a3ab">This link is broken or out of date.</p>', 400);
   const pending = await env.REVIEWS.get('p:' + id, 'json');
   const list = await approvedReviews(env);
   const live = list.find(r => r.id === id);
@@ -613,7 +624,7 @@ async function storyAdmin(req, env) {
   const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + STORY_COOKIE + '=(\\d+)\\.([a-f0-9]+)'));
   if (!m) return false;
   const exp = Number(m[1]);
-  return exp > Date.now() && m[2] === await sign(env, 'story-admin:' + exp);
+  return exp > Date.now() && await same(m[2], await sign(env, 'story-admin:' + exp));
 }
 const needAdmin = () => json({ ok: false, error: 'Please sign in again.' }, 401);
 
@@ -661,7 +672,7 @@ async function stories(req, env, url) {
   }
   if (path === '/api/stories/auth') {
     const e = Number(url.searchParams.get('e')) || 0, t = url.searchParams.get('t') || '';
-    const valid = e > Date.now() && t === await sign(env, 'story-login:' + e);
+    const valid = e > Date.now() && await same(t, await sign(env, 'story-login:' + e));
     if (!valid) return plainPage('Link not valid', '<p style="color:#a3a3ab">This sign-in link is out of date. Ask for a new one on the stories page.</p>', 400);
     // Opening the link only shows a button, so mail scanners that open links do not sign anyone in.
     if (req.method !== 'POST') {
@@ -836,89 +847,108 @@ async function countGame(req, env) {
 }
 
 async function gameStats(req, env) {
-  const hash = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
-  const [a, b] = await Promise.all([hash(req.headers.get('x-stats-key') || ''), hash(env.STATS_KEY || crypto.randomUUID())]);
-  if (a.reduce((x, v, i) => x | (v ^ b[i]), 0)) return json({ ok: false, error: 'Wrong link' }, 401);
+  if (!env.STATS_KEY || !await same(req.headers.get('x-stats-key') || '', env.STATS_KEY)) return json({ ok: false, error: 'Wrong link' }, 401);
   const { results } = await env.DB.prepare('SELECT day, event, n FROM counts ORDER BY day').all();
   return json({ ok: true, today: new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10), rows: results });
 }
 
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url);
-    // The old domain sends visitors to the new one. Links in emails already sent
-    // (review approve, unsubscribe) and signature images keep working on it.
-    const oldHost = url.hostname === 'tanvirshuvo.cv' || url.hostname === 'www.tanvirshuvo.cv';
-    if (oldHost && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/email/')) {
-      return Response.redirect(SITE + url.pathname + url.search, 301);
+    try {
+      return await handle(req, env);
+    } catch (e) {
+      // Only the path is logged: the rest of an address can hold a sign-in or unsubscribe link.
+      const path = new URL(req.url).pathname;
+      console.error('unhandled', req.method, path, e && e.message);
+      return path.startsWith('/api/')
+        ? json({ ok: false, error: 'Something went wrong. Please try again, or email me directly.' }, 500)
+        : new Response('Something went wrong. Please try again in a moment.', { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', ...SECURITY } });
     }
-    if (url.hostname.startsWith('www.')) {
-      url.hostname = url.hostname.slice(4);
-      return Response.redirect(url.toString(), 301);
-    }
-    if (url.pathname === '/api/contact') return contact(req, env);
-    if (url.pathname === '/api/game') return countGame(req, env);
-    if (url.pathname === '/api/game/stats') return gameStats(req, env);
-    if (url.pathname === '/api/subscribe') return subscribe(req, env);
-    if (url.pathname === '/api/unsubscribe') return unsubscribe(req, env);
-    if (url.pathname === '/api/stories' || url.pathname.startsWith('/api/stories/')) return stories(req, env, url);
-    if (url.pathname === '/api/reviews') return listReviews(env);
-    if (url.pathname === '/api/review') return submitReview(req, env);
-    if (url.pathname === '/api/review/approve') return moderateReview(req, env, 'approve');
-    if (url.pathname === '/api/review/remove') return moderateReview(req, env, 'remove');
-    if (req.method !== 'GET' && req.method !== 'HEAD') {
-      return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD', ...SECURITY } });
-    }
-
-    let path;
-    try { path = decodeURIComponent(url.pathname); } catch { return notFound(); }
-
-    // One address per page, so search engines never see duplicates:
-    // /videos -> /videos/ and /index.html or /videos/index.html -> the folder address.
-    const last = url.pathname.split('/').pop();
-    if (url.pathname.endsWith('/index.html')) {
-      url.pathname = url.pathname.slice(0, -'index.html'.length);
-      return Response.redirect(url.toString(), 301);
-    }
-    if (last && !last.includes('.')) {
-      url.pathname += '/';
-      return Response.redirect(url.toString(), 301);
-    }
-
-    if (path.endsWith('/')) path += 'index.html';
-    else if (!path.split('/').pop().includes('.')) path += '/index.html';
-    if (path.includes('..') || /\/\./.test(path) || HIDDEN.has(path)) return notFound();
-
-    const ext = path.split('.').pop().toLowerCase();
-    const type = TYPES[ext];
-    if (!type) return notFound();
-
-    // Built scripts and styles have content hashes in their names, so they never change.
-    const immutable = path.startsWith('/_next/static/');
-    const edgeTtl = immutable ? 31536000 : ext === 'html' || ext === 'txt' || ext === 'xml' ? 60 : 3600;
-    const range = req.headers.get('range');
-    const upstream = await fetch(SRC + path.split('/').map(encodeURIComponent).join('/'), {
-      headers: range ? { range } : {},
-      cf: range ? undefined : { cacheEverything: true, cacheTtl: edgeTtl },
-    });
-    if (upstream.status === 404) return notFound();
-    if (!upstream.ok && upstream.status !== 206) {
-      return new Response('Upstream error', { status: 502, headers: SECURITY });
-    }
-
-    const headers = new Headers({
-      'content-type': type,
-      'cache-control': immutable ? 'public, max-age=31536000, immutable'
-        : ext === 'html' ? 'no-cache' : 'public, max-age=86400',
-      'accept-ranges': 'bytes',
-      ...SECURITY,
-    });
-    // Pictures used inside emails are loaded by mail apps on other sites.
-    if (path.startsWith('/email/')) headers.set('cross-origin-resource-policy', 'cross-origin');
-    for (const h of ['content-length', 'content-range', 'etag', 'last-modified']) {
-      const v = upstream.headers.get(h);
-      if (v) headers.set(h, v);
-    }
-    return new Response(req.method === 'HEAD' ? null : upstream.body, { status: upstream.status, headers });
   },
 };
+
+async function handle(req, env) {
+  const url = new URL(req.url);
+  // The old domain sends visitors to the new one. Links in emails already sent
+  // (review approve, unsubscribe) and signature images keep working on it.
+  const oldHost = url.hostname === 'tanvirshuvo.cv' || url.hostname === 'www.tanvirshuvo.cv';
+  if (oldHost && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/email/')) {
+    return Response.redirect(SITE + url.pathname + url.search, 301);
+  }
+  if (url.hostname.startsWith('www.')) {
+    url.hostname = url.hostname.slice(4);
+    return Response.redirect(url.toString(), 301);
+  }
+  if (url.pathname === '/api/contact') return contact(req, env);
+  if (url.pathname === '/api/game') return countGame(req, env);
+  if (url.pathname === '/api/game/stats') return gameStats(req, env);
+  if (url.pathname === '/api/subscribe') return subscribe(req, env);
+  if (url.pathname === '/api/unsubscribe') return unsubscribe(req, env);
+  if (url.pathname === '/api/stories' || url.pathname.startsWith('/api/stories/')) return stories(req, env, url);
+  if (url.pathname === '/api/reviews') return listReviews(env);
+  if (url.pathname === '/api/review') return submitReview(req, env);
+  if (url.pathname === '/api/review/approve') return moderateReview(req, env, 'approve');
+  if (url.pathname === '/api/review/remove') return moderateReview(req, env, 'remove');
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD', ...SECURITY } });
+  }
+
+  let path;
+  try { path = decodeURIComponent(url.pathname); } catch { return notFound(); }
+
+  // One address per page, so search engines never see duplicates:
+  // /videos -> /videos/ and /index.html or /videos/index.html -> the folder address.
+  const last = url.pathname.split('/').pop();
+  if (url.pathname.endsWith('/index.html')) {
+    url.pathname = url.pathname.slice(0, -'index.html'.length);
+    return Response.redirect(url.toString(), 301);
+  }
+  if (last && !last.includes('.')) {
+    url.pathname += '/';
+    return Response.redirect(url.toString(), 301);
+  }
+
+  if (path.endsWith('/')) path += 'index.html';
+  else if (!path.split('/').pop().includes('.')) path += '/index.html';
+  if (path.includes('..') || /\/\./.test(path) || HIDDEN.has(path)) return notFound();
+
+  const ext = path.split('.').pop().toLowerCase();
+  const type = TYPES[ext];
+  if (!type) return notFound();
+
+  // Built scripts and styles have content hashes in their names, so they never change.
+  const immutable = path.startsWith('/_next/static/');
+  const edgeTtl = immutable ? 31536000 : ext === 'html' || ext === 'txt' || ext === 'xml' ? 60 : 3600;
+  const range = req.headers.get('range');
+  const upstream = await fetch(SRC + path.split('/').map(encodeURIComponent).join('/'), {
+    headers: range ? { range } : {},
+    // Only good answers are kept. A missing file is asked for again soon, because a new build may bring it.
+    cf: range ? undefined : { cacheEverything: true, cacheTtlByStatus: { '200-299': edgeTtl, '404': 30, '500-599': 0 } },
+  });
+  if (upstream.status === 404) return notFound();
+  if (!upstream.ok && upstream.status !== 206) {
+    return new Response('Upstream error', { status: 502, headers: SECURITY });
+  }
+
+  const headers = new Headers({
+    'content-type': type,
+    'cache-control': immutable ? 'public, max-age=31536000, immutable'
+      : ext === 'html' ? 'no-cache' : 'public, max-age=86400',
+    'accept-ranges': 'bytes',
+    ...SECURITY,
+  });
+  // Pictures used inside emails are loaded by mail apps on other sites.
+  if (path.startsWith('/email/')) headers.set('cross-origin-resource-policy', 'cross-origin');
+  for (const h of ['content-length', 'content-range', 'etag', 'last-modified']) {
+    const v = upstream.headers.get(h);
+    if (v) headers.set(h, v);
+  }
+  // The visitor already has this exact version: say so instead of sending it again.
+  const bare = v => (v || '').trim().replace(/^W\//, '');
+  const tag = bare(headers.get('etag'));
+  if (!range && tag && (req.headers.get('if-none-match') || '').split(',').some(v => bare(v) === tag)) {
+    headers.delete('content-length');
+    return new Response(null, { status: 304, headers });
+  }
+  return new Response(req.method === 'HEAD' ? null : upstream.body, { status: upstream.status, headers });
+}
