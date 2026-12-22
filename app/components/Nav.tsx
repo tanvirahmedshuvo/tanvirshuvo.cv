@@ -21,11 +21,13 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
   useEffect(() => {
     if (!home) { const on = () => setScrolled(scrollY > 40); on(); addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on); }
     const ids = items.filter(([, h]) => h.startsWith('#')).map(([, h]) => h.slice(1));
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive('#' + e.target.id)), { rootMargin: '-45% 0px -50% 0px' });
-    ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
-    const on = () => setScrolled(scrollY > 40);
+    const secs = ids.map(id => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    // The current section is the last one that has reached the middle of the screen, also after a big jump.
+    let raf = 0;
+    const mark = () => { raf = 0; let now = ids[0]; for (const el of secs) if (el.getBoundingClientRect().top <= innerHeight * 0.5) now = el.id; setActive('#' + now); };
+    const on = () => { setScrolled(scrollY > 40); if (!raf) raf = requestAnimationFrame(mark); };
     on(); addEventListener('scroll', on, { passive: true });
-    return () => { io.disconnect(); removeEventListener('scroll', on); };
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', on); };
   }, [home]);
   // Menu link: unlock the page first, then move to the section, so the phone never keeps a half-locked scroll.
   const go = (e: React.MouseEvent, h: string) => {

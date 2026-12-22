@@ -93,9 +93,11 @@ export default function Sound() {
       const remove = () => ['pointerdown', 'keydown'].forEach(ev => removeEventListener(ev, first!, true));
       ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, first!, true));
     }
-    // A short nudge for first-time visitors.
-    const h = pref ? 0 : window.setTimeout(() => setHint(true), 6000);
-    const h2 = pref ? 0 : window.setTimeout(() => setHint(false), 14000);
+    // A short nudge for first-time visitors: once per visit, not again on every page.
+    let nudged = !!pref;
+    try { nudged = nudged || sessionStorage.getItem('music-hint') === '1'; } catch {}
+    const h = nudged ? 0 : window.setTimeout(() => { setHint(true); try { sessionStorage.setItem('music-hint', '1'); } catch {} }, 6000);
+    const h2 = nudged ? 0 : window.setTimeout(() => setHint(false), 10500);
     // Make room for the site's own videos when they play with sound.
     const playing = new Set<HTMLMediaElement>();
     const upd = () => {
