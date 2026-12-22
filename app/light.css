@@ -2122,12 +2122,6 @@ html.light .cf [aria-invalid], html.light .news-form [aria-invalid] {
 html.light:not(.light) .lib-brands .mono {
     color: #ff4a5e
 }
-@media (min-width: 901px) and (max-aspect-ratio: 9/10) {
-    html.light .hero-me img {
-        -webkit-mask-image: linear-gradient(#f8f7f4 46%, transparent 74%);
-        mask-image: linear-gradient(#f8f7f4 46%, transparent 74%)
-    }
-}
 html.light .pc-type em {
     color: #101011
 }
@@ -2207,10 +2201,4 @@ html.light .wr-steps p {
 }
 html.light .wr-cancel b {
     color: #101011
-}
-@media (min-width: 901px) and (max-aspect-ratio: 13/20) {
-    html.light .hero-me img {
-        -webkit-mask-image: linear-gradient(#f8f7f4 70%, transparent 98%);
-        mask-image: linear-gradient(#f8f7f4 70%, transparent 98%)
-    }
 }

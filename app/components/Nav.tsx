@@ -18,6 +18,13 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(home ? '#about' : page === '/reviews/' ? '#reviews' : page);
   const [scrolled, setScrolled] = useState(false);
+  // A window made wide enough for the full menu closes the small one (its button is gone there; 980px in globals.css).
+  useEffect(() => {
+    const wide = matchMedia('(min-width: 980px)');
+    const on = () => { if (wide.matches) setOpen(false); };
+    wide.addEventListener('change', on);
+    return () => wide.removeEventListener('change', on);
+  }, []);
   useEffect(() => {
     if (!home) { const on = () => setScrolled(scrollY > 40); on(); addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on); }
     const ids = items.filter(([, h]) => h.startsWith('#')).map(([, h]) => h.slice(1));
