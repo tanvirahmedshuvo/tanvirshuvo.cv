@@ -61,7 +61,7 @@ export default function About() {
         </div>
         <div>
           <Reveal as="h2" className="about-big">
-            Making ideas move and stories stand out.
+            I animate, edit and design for brands.
           </Reveal>
           <div className="about-body">
             <div className="about-copy">
@@ -69,7 +69,7 @@ export default function About() {
                 Hey, I’m <strong>Tanvir Ahmed Shuvo</strong>, a Motion Designer, Video Editor and Graphic Designer based in Dhaka, Bangladesh.
               </Reveal>
               <Reveal as="p" delay={0.08}>
-                I turn ideas, products and brands into motion graphics, edited videos, graphic design, animated user interfaces, product promos and social media content. Every piece needs a clear purpose and a story behind it.
+                I make motion graphics, product promos, social media videos and animated user interfaces, and I do graphic design too. Whatever the piece is, it needs a clear purpose and a story.
               </Reveal>
               <Reveal as="p" delay={0.1}>
                 I studied <strong>Computer Science &amp; Engineering</strong>, so I come to creative work with an engineer’s habit of breaking problems down.
@@ -88,7 +88,7 @@ export default function About() {
             </Reveal>
           </div>
           <Reveal as="p" className="about-quote" delay={0.14}>
-            I want every video to catch attention, get the idea across and stay in people’s heads.
+            I want people to get the idea, and still remember the video later.
           </Reveal>
           <Reveal className="hero-btns" delay={0.15}>
             <a className="btn-pill" href="#contact">Start a project<span className="arr">↗</span></a>
@@ -114,7 +114,7 @@ export default function About() {
               <h3>Computer Science &amp; Engineering</h3>
               <p className="edu-school">Daffodil International University · Dhaka</p>
               <p className="edu-text">
-                I completed my BSc in Computer Science &amp; Engineering at Daffodil International University, where I developed a foundation in programming, technology, logical thinking, and problem-solving.
+                I completed my BSc in Computer Science &amp; Engineering at Daffodil International University. That is where I learned programming, and how to think logically and solve problems.
               </p>
               <div className="edu-proj">
                 <span className="edu-proj-k mono">Final-year project</span>
@@ -123,8 +123,8 @@ export default function About() {
               </div>
               <div className="edu-why">
                 <span className="edu-proj-k mono">Why motion design</span>
-                <p>Although my academic background is in technology, my passion for creativity led me toward motion design, video editing, and visual storytelling. I chose this career because it allows me to combine technical knowledge with artistic expression, turning ideas into engaging visual experiences.</p>
-                <p>My background in CSE continues to shape how I approach creative challenges, think through problems, and bring concepts to life.</p>
+                <p>I studied technology, but I love creative work, so I moved into motion design, video editing and visual storytelling. I chose this career because I get to use both my technical and my artistic side.</p>
+                <p>I still use what I learned in CSE when a creative project gets difficult.</p>
               </div>
             </div>
           </div>

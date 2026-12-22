@@ -35,7 +35,7 @@ export default function Newsletter() {
     <div className="news">
       <div className="news-copy">
         <span className="mono news-k"><i aria-hidden="true" />The cut · Newsletter</span>
-        <h3>Fresh work, straight to your inbox.</h3>
+        <h3>Get my new work by email.</h3>
         <p>New reels, motion pieces and open project slots. A few emails a month at most. Unsubscribe anytime.</p>
       </div>
       {state === 'done' ? (

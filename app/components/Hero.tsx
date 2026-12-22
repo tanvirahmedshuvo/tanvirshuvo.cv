@@ -32,10 +32,10 @@ const ic: Record<string, React.ReactNode> = {
 
 /** What a motion designer and video editor does, one short line per tag. */
 const lines14: [string, string][] = [
-  ['Bring ideas to life', 'bulb'], ['Cut stories that flow', 'cut'], ['Ads that stop the scroll', 'ad'], ['Animate every interface', 'ui'],
-  ['Make words move', 'type'], ['Grade every frame', 'grade'], ['Sync sound to motion', 'wave'], ['Give logos a pulse', 'logo'],
+  ['Start with an idea', 'bulb'], ['Cut stories that flow', 'cut'], ['Ads that stop the scroll', 'ad'], ['Animate every interface', 'ui'],
+  ['Make words move', 'type'], ['Grade every frame', 'grade'], ['Sync sound to motion', 'wave'], ['Animate your logo', 'logo'],
   ['Explain it in seconds', 'bolt'], ['Reels that get replayed', 'loop'], ['Launch products in motion', 'rocket'], ['Hook in 3 seconds', 'hook'],
-  ['Turn footage into feeling', 'heart'], ['Design for the feed', 'phone'],
+  ['Cut to the beat', 'heart'], ['Design for the feed', 'phone'],
 ];
 
 /** The orbiting ring of glass tags around the portrait. Each tag has a front and a back, so its text always reads the right way. */

@@ -115,7 +115,7 @@ export default function Work() {
 
       <div className="work-meta">
         <Reveal>
-          <h3><a href={`/videos/${featured.slug}/`}>{featured.title}</a> — {featured.client}</h3>
+          <h3><a href={`/videos/${featured.slug}/`}>{featured.title}</a> · {featured.client}</h3>
           <p>{featured.blurb}</p>
           <div className="tags">{featured.tags.map(t => <span key={t}>{t}</span>)}<span>{featured.length} · 16:9</span></div>
         </Reveal>

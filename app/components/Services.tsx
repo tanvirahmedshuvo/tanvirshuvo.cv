@@ -15,7 +15,7 @@ export default function Services() {
     <section className="services sec" id="services">
       <div className="head-row">
         <Reveal><Label>My services</Label></Reveal>
-        <Reveal as="h2" delay={0.05}>How I help brands grow</Reveal>
+        <Reveal as="h2" delay={0.05}>What I can make for you</Reveal>
       </div>
       <ol className="svc-cards">
         {services.map((s, i) => (
@@ -32,7 +32,7 @@ export default function Services() {
           <a className="svc-in" href="#contact" onPointerMove={spot}>
             <div className="svc-top"><span className="svc-num mono">08</span><span className="svc-arr" aria-hidden="true">↗</span></div>
             <h3>Your project</h3>
-            <p>From a raw brief to a finished, on-brand video, ready for every platform.</p>
+            <p>Send me a brief and I’ll turn it into a finished video that fits your brand and every platform you need.</p>
             <span className="btn-pill white">Start a project<span className="arr">↗</span></span>
           </a>
         </Reveal>

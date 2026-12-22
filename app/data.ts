@@ -11,10 +11,10 @@ export const rotating = ['brands', 'products', 'stories', 'pixels'];
 export const services = [
   { n: '01', t: 'Motion graphics', d: 'Animated logos, kinetic typography, explainers and product highlights.', tag: 'After Effects' },
   { n: '02', t: 'Video ads', d: 'Ads for Facebook, Instagram, TikTok and YouTube with a hook in the first seconds, a clear offer and a strong call to action.', tag: 'Paid social' },
-  { n: '03', t: 'Promo video editing', d: 'Story-led cuts with pacing, colour, sound and captions that sell the product.', tag: 'Premiere Pro' },
-  { n: '04', t: 'Short-form reels', d: 'Vertical videos for Reels, TikTok and Shorts, built to stop the scroll.', tag: '9:16' },
-  { n: '05', t: 'Social creatives', d: 'Posts, thumbnails, banners and ad creatives that stay true to the brand.', tag: 'Photoshop · Illustrator' },
-  { n: '06', t: 'Brand storytelling', d: 'Campaign videos and visual systems, consistent across every platform.', tag: 'Campaigns' },
+  { n: '03', t: 'Promo video editing', d: 'Product videos cut around a story, with pacing, colour, sound and captions.', tag: 'Premiere Pro' },
+  { n: '04', t: 'Short-form reels', d: 'Vertical videos for Reels, TikTok and Shorts, with the hook up front.', tag: '9:16' },
+  { n: '05', t: 'Social creatives', d: 'Posts, thumbnails, banners and ad creatives that match your brand.', tag: 'Photoshop · Illustrator' },
+  { n: '06', t: 'Brand storytelling', d: 'Campaign videos and visual systems that look the same on every platform.', tag: 'Campaigns' },
   { n: '07', t: 'UI & graphic design', d: 'Interface and graphic design, from my time in a development team.', tag: 'Figma' },
 ];
 
