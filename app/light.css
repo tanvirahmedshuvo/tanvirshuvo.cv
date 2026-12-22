@@ -1841,3 +1841,28 @@ html.light .hgt-in {
 html.light .hgt p {
     color: #323237
 }
+html.light .hg-pop {
+    border: 1px solid var(--line);
+    background: #fdfcfb;
+    color: #101011
+}
+html.light .hg-pop::backdrop {
+    background: rgb(0 0 0 / .66)
+}
+html.light .hg-pop-score {
+    color: var(--accent)
+}
+html.light .hg-pop-score i {
+    color: var(--mute)
+}
+html.light .hg-pop p {
+    color: #323237
+}
+html.light .hg-pop-x {
+    border: 0;
+    background: transparent;
+    color: #101011
+}
+html.light .hg-pop-x:hover {
+    background: #ffffff
+}

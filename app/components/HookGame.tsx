@@ -29,6 +29,7 @@ export default function HookGame() {
   const box = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLHeadingElement>(null);
   const after = useRef<HTMLDivElement>(null);
+  const pop = useRef<HTMLDialogElement>(null);
 
   const r = rounds[step];
   const pick = picks[step];
@@ -54,6 +55,12 @@ export default function HookGame() {
     head.current?.focus({ preventScroll: true });
     box.current?.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });
   }, [step]);
+  // Game over: let the score land first, then offer the two next steps.
+  useEffect(() => {
+    if (!done) return;
+    const t = setTimeout(() => { if (!pop.current?.open) pop.current?.showModal(); }, 1100);
+    return () => clearTimeout(t);
+  }, [done]);
   // Answer given: show the explanation (it can be below the fold on phones).
   useEffect(() => {
     if (!pick) return;
@@ -125,6 +132,17 @@ export default function HookGame() {
 
       {done && (
         <div className="hg-done">
+          <dialog className="hg-pop" ref={pop} aria-labelledby="hg-pop-h" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+            <div className="hg-pop-in">
+              <span className="hg-pop-score" aria-hidden="true">{score}<i>/{rounds.length}</i></span>
+              <h2 id="hg-pop-h">{score === rounds.length ? 'Can your friend get 5 out of 5 too?' : score < 2 ? 'Can your friend do better?' : `Can your friend beat ${score} out of ${rounds.length}?`}</h2>
+              <p>Send them the game, or have a look at the rest of my work.</p>
+              <button type="button" className="btn-pill" onClick={share}>Share with a friend<span className="arr" aria-hidden="true">↗</span></button>
+              <a className="hg-pause big" href="/" onClick={() => track('hook_game_to_site', { score })}>Go to the main site</a>
+              <p className="hg-pop-note" role="status">{shared}</p>
+              <button type="button" className="hg-pop-x" aria-label="Close" onClick={() => pop.current?.close()}>×</button>
+            </div>
+          </dialog>
           <span className="hg-score" aria-hidden="true">{score}<i>/{rounds.length}</i></span>
           <h1 ref={head} tabIndex={-1}><span className="sr-only">You got {score} of {rounds.length}. </span>{verdict(score)[0]}</h1>
           <p>{verdict(score)[1]}</p>
