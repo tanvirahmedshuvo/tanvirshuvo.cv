@@ -9,6 +9,9 @@ const photos = [
   { src: '/photos/about-4-bb143d18.webp', alt: 'Md Tanvir Ahmed Shuvo in a navy suit, hands in pockets, looking to the side' },
 ];
 const DELAY = 4500;
+// Phones get the 800px copies (62vw, not the real 92vw, so 3x screens do too: still over 2x sharp).
+const srcSet = (src: string) => `${src.replace('.webp', '-800.webp')} 800w, ${src} 1200w`;
+const SIZES = '(max-width: 760px) 62vw, 560px';
 
 /** Photo slider: changes on its own every few seconds (pauses on hover); swipe also works on phones. */
 export default function PhotoSlider() {
@@ -30,9 +33,9 @@ export default function PhotoSlider() {
       onKeyDown={e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); }}>
       <div className="vf-frame">
         {/* preload the others so slides change instantly */}
-        {photos.map(p => <link key={p.src} rel="preload" as="image" href={p.src} />)}
+        {photos.map(p => <link key={p.src} rel="preload" as="image" href={p.src} imageSrcSet={srcSet(p.src)} imageSizes={SIZES} />)}
         <AnimatePresence initial={false}>
-          <motion.img key={i} src={photos[i].src} alt={photos[i].alt} width={960} height={1200} draggable={false}
+          <motion.img key={i} src={photos[i].src} srcSet={srcSet(photos[i].src)} sizes={SIZES} alt={photos[i].alt} width={960} height={1200} draggable={false}
             initial={{ opacity: 0, scale: reduce ? 1 : 1.07 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
             transition={{ opacity: { duration: 0.9, ease: 'easeInOut' }, scale: { duration: 4.6, ease: [0.16, 1, 0.3, 1] } }}
             drag="x" dragDirectionLock dragConstraints={{ left: 0, right: 0 }} dragElastic={0.15}

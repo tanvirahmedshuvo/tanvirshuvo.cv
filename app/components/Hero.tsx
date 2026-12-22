@@ -136,7 +136,7 @@ export default function Hero() {
 
       <motion.div className="hero-me" style={{ x: meX, scale: meScale }}>
         <div className="scene">
-          <img className="in-up" src="/me-blazer-v2.webp" alt="Portrait of Md Tanvir Ahmed Shuvo in a navy blazer" width={1600} height={1629}
+          <img className="in-up" src="/me-blazer-v2.webp" srcSet="/me-blazer-v2-640.webp 640w, /me-blazer-v2-1000.webp 1000w, /me-blazer-v2.webp 1600w" sizes="(max-width: 760px) 82vw, 800px" alt="Portrait of Md Tanvir Ahmed Shuvo in a navy blazer" width={1600} height={1629}
             fetchPriority="high" style={{ '--d': '0.15s' } as React.CSSProperties} />
           <Ring />
         </div>
@@ -170,7 +170,7 @@ export default function Hero() {
       </div>
       <AnimatePresence>{reel && <Player key="reel" vertical={part === 0 || reel === 'v'} item={reelItems[part]} onClose={() => setReel(false)}
         onEnded={() => { if (part === 0) setPart(1); }}
-        nav={{ pos: part + 1, total: 2, prev: () => setPart(0), next: () => setPart(1), more: false }} />}</AnimatePresence>
+        nav={{ pos: part + 1, total: 2, prev: () => setPart(0), next: () => setPart(1), more: false, ends: true }} />}</AnimatePresence>
     </section>
   );
 }

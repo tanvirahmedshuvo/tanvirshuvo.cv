@@ -1340,6 +1340,7 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 .player-nav { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--black2); border-top: 1px solid var(--line); }
 .player-nav button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: #fff; font-size: 14px; font-weight: 500; transition: background .2s, border-color .2s; }
 .player-nav button:hover { background: #ffffff12; border-color: #ffffff40; }
+.player-nav button[aria-disabled] { opacity: .35; pointer-events: none; }
 .player-pos { font-size: 12px; color: var(--mute); min-width: 52px; text-align: center; }
 .player-more { margin-left: auto; font-size: 13px; color: #d4d4da; padding: 10px 4px; }
 .player-more:hover { color: var(--accent); }

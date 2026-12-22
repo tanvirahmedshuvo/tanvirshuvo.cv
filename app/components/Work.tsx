@@ -8,8 +8,8 @@ import { links, reels, works, type WorkItem } from '../data';
 /** Full video with sound, in a dialog. */
 export function Player({ item, onClose, vertical, nav, onEnded }: {
   item: WorkItem; onClose: () => void; vertical?: boolean;
-  /** Previous / next within the visible list. `more: false` hides the "Video page" link. */
-  nav?: { pos: number; total: number; prev: () => void; next: () => void; more?: boolean };
+  /** Previous / next within the visible list. `more: false` hides the "Video page" link; `ends: true` greys out the buttons at the first and last video. */
+  nav?: { pos: number; total: number; prev: () => void; next: () => void; more?: boolean; ends?: boolean };
   onEnded?: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -46,9 +46,9 @@ export function Player({ item, onClose, vertical, nav, onEnded }: {
         <video key={item.slug} src={item.src} poster={item.poster} controls autoPlay playsInline onEnded={onEnded} />
         {nav && (
           <div className="player-nav">
-            <button onClick={nav.prev} aria-label="Previous video"><span aria-hidden="true">←</span> Prev</button>
+            <button onClick={nav.prev} aria-disabled={(nav.ends && nav.pos === 1) || undefined} aria-label="Previous video"><span aria-hidden="true">←</span> Prev</button>
             <span className="player-pos mono" aria-live="polite">{nav.pos} / {nav.total}</span>
-            <button onClick={nav.next} aria-label="Next video">Next <span aria-hidden="true">→</span></button>
+            <button onClick={nav.next} aria-disabled={(nav.ends && nav.pos === nav.total) || undefined} aria-label="Next video">Next <span aria-hidden="true">→</span></button>
             {nav.more !== false && <a className="player-more" href={`/videos/${item.slug}/`}>Video page <span aria-hidden="true">↗</span></a>}
           </div>
         )}
