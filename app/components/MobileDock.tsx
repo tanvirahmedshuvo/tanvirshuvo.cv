@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { links } from '../data';
 
@@ -25,58 +25,97 @@ const tiles: [string, string, string, string][] = [
   ['Experience', 'Where I worked', '#credits', ICONS.bag],
   ['Reviews', 'What clients say', '#reviews', ICONS.star],
 ];
-const ease = [0.16, 1, 0.3, 1] as const;
+const spring = { type: 'spring', stiffness: 420, damping: 38 } as const;
 
 /** Phones and tablets: a floating bar at the bottom, in reach of the thumb. "Menu" lifts a sheet with the other pages. */
 export default function MobileDock({ home, active, open, setOpen, to, go }: Props) {
   const [slim, setSlim] = useState(false);
   const [typing, setTyping] = useState(false);
+  const [atTop, setAtTop] = useState(home); // the homepage opens clean; the dock floats in with the first scroll
   useEffect(() => {
-    let last = scrollY;
+    // Shrinks after a clear move down and grows after a clear move up, so small finger wobbles don't make it flicker.
+    let last = scrollY, run = 0;
     const on = () => {
-      const y = scrollY;
-      if (y < 80) setSlim(false);
-      else if (Math.abs(y - last) > 8) setSlim(y > last);
-      if (Math.abs(y - last) > 8) last = y;
+      const y = scrollY, d = y - last;
+      if (home) setAtTop(v => (v ? y < 90 : y < 40));
+      last = y;
+      run = Math.sign(d) === Math.sign(run) ? run + d : d;
+      if (y < 80 || y + innerHeight > document.documentElement.scrollHeight - 60 || run < -24) setSlim(false);
+      else if (run > 48 && (!home || y > innerHeight)) setSlim(true); // first show it with its names
     };
     // The keyboard needs the room while someone types.
     const focus = (e: FocusEvent) => setTyping(!!(e.target as HTMLElement).matches?.('textarea, input:not([type=range]):not([type=checkbox]):not([type=radio])'));
     const blur = () => setTyping(false);
-    addEventListener('scroll', on, { passive: true });
+    on(); addEventListener('scroll', on, { passive: true });
     addEventListener('focusin', focus); addEventListener('focusout', blur);
     return () => { removeEventListener('scroll', on); removeEventListener('focusin', focus); removeEventListener('focusout', blur); };
+  }, [home]);
+
+  // Phones only: fetch the two pages behind the dock early, so they open at once.
+  useEffect(() => {
+    if (!matchMedia('(max-width: 1200px)').matches || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const t = setTimeout(() => ['/pricing/', '/videos/'].filter(h => h !== location.pathname).forEach(h => {
+      document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: h }));
+    }), 2500);
+    return () => clearTimeout(t);
   }, []);
 
-  const here = open ? 'menu' : home ? (active === '#work' ? 'work' : active === '#contact' ? 'hire' : 'home')
+  // The tapped button lights up at once, before the page has finished moving.
+  const [tapped, setTapped] = useState('');
+  useEffect(() => { if (!tapped) return; const t = setTimeout(() => setTapped(''), 1300); return () => clearTimeout(t); }, [tapped]);
+
+  // Android: the back button closes the menu instead of leaving the site.
+  const sheet = useRef<HTMLElement>(null);
+  const moved = useRef(false);
+  const [fits, setFits] = useState(false); // no inner scrolling needed, so a swipe down can close it
+  useEffect(() => {
+    if (!open) return;
+    moved.current = false;
+    const el = sheet.current;
+    if (el) setFits(el.scrollHeight <= el.clientHeight + 1);
+    const CW = (window as unknown as { CloseWatcher?: new () => { onclose: (() => void) | null; destroy: () => void } }).CloseWatcher;
+    if (!CW) return;
+    const w = new CW();
+    w.onclose = () => setOpen(false);
+    return () => w.destroy();
+  }, [open, setOpen]);
+
+  const here = open ? 'menu' : tapped ? tapped : home ? (active === '#work' ? 'work' : active === '#contact' ? 'hire' : 'home')
     : active === '/pricing/' ? 'price' : active === '/videos/' ? 'work' : '';
   const link = (id: string, t: string, h: string, d: string) => (
-    <a className={`dk-i${here === id ? ' on' : ''}`} href={h === '#top' && !home ? '/' : to(h)} onClick={e => go(e, h)} aria-current={here === id ? 'true' : undefined}>
-      {here === id && <motion.span className="dk-pill" layoutId="dk-pill" transition={{ duration: 0.45, ease }} />}
+    <a className={`dk-i${here === id ? ' on' : ''}`} href={h === '#top' && !home ? '/' : to(h)} onClick={e => { setTapped(id); go(e, h); }} aria-current={here === id ? 'true' : undefined}>
+      {here === id && <motion.span className="dk-pill" layoutId="dk-pill" transition={spring} />}
       <Icon d={d} /><span className="dk-t">{t}</span>
     </a>
   );
   return (
     <>
-      <nav className={`dock${slim && !open ? ' slim' : ''}${typing ? ' away' : ''}`} aria-label="Quick menu">
+      <nav className={`dock${slim && !open ? ' slim' : ''}${(typing || atTop) && !open ? ' away' : ''}`} aria-label="Quick menu">
         {link('home', 'Home', '#top', ICONS.home)}
         {link('work', 'Work', '#work', ICONS.work)}
-        <a className="dk-hire" href={to('#contact')} onClick={e => go(e, '#contact')} aria-current={here === 'hire' ? 'true' : undefined}>
+        <a className="dk-hire" href={to('#contact')} onClick={e => { setTapped('hire'); go(e, '#contact'); }} aria-current={here === 'hire' ? 'true' : undefined}>
           <Icon d={ICONS.hire} /><span className="dk-t">Hire me</span>
         </a>
         {link('price', 'Pricing', '/pricing/', ICONS.price)}
         <button type="button" className={`dk-i dk-menu${open ? ' on' : ''}`} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
-          {open && <motion.span className="dk-pill" layoutId="dk-pill" transition={{ duration: 0.45, ease }} />}
+          {open && <motion.span className="dk-pill" layoutId="dk-pill" transition={spring} />}
           <span className={`dk-grid${open ? ' x' : ''}`} aria-hidden="true"><i /><i /><i /><i /></span>
           <span className="dk-t">{open ? 'Close' : 'Menu'}</span>
         </button>
       </nav>
       <AnimatePresence>
         {open && (
-          <motion.div key="veil" className="sheet-veil" onClick={() => setOpen(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} />
+          <motion.div key="veil" className="sheet-veil" onClick={() => setOpen(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} />
         )}
         {open && (
-          <motion.nav key="sheet" id="menu" className="sheet" aria-label="Menu"
-            initial={{ y: 60, opacity: 0, scale: 0.94 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 40, opacity: 0, scale: 0.96 }} transition={{ duration: 0.42, ease }}>
+          <motion.nav key="sheet" id="menu" className="sheet" aria-label="Menu" ref={sheet}
+            initial={{ y: 80, opacity: 0, scale: 0.95 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 90, opacity: 0, scale: 0.97, transition: { duration: 0.2, ease: 'easeIn' } }} transition={spring}
+            drag="y" dragListener={fits} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.04, bottom: 0.7 }}
+            onPointerDown={() => { moved.current = false; }} onDragStart={() => { moved.current = true; }}
+            onDragEnd={(_, i) => { if (i.offset.y > 90 || i.velocity.y > 500) setOpen(false); }}
+            onDragStartCapture={(e: React.DragEvent) => e.preventDefault()}
+            onClickCapture={(e: React.MouseEvent) => { if (moved.current) { e.preventDefault(); e.stopPropagation(); } }}>
+            <span className="sh-grab" aria-hidden="true" />
             <a className="sh-tile sh-img sh-videos" href="/videos/" onClick={e => go(e, '/videos/')} aria-current={!home && active === '/videos/' ? 'true' : undefined}>
               <img src="/work/showreel-9x16.webp" alt="" />
               <span className="sh-play" aria-hidden="true">▶</span>

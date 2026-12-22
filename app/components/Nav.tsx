@@ -33,7 +33,10 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
     e.preventDefault();
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-      if (top) scrollTo({ top: 0, behavior }); else el?.scrollIntoView({ behavior, block: 'start' });
+      // Far away: skip most of the page and glide only the last part, so it feels quick and never races past everything.
+      const y = top ? 0 : el!.getBoundingClientRect().top + scrollY, gap = y - scrollY, near = innerHeight * 0.8;
+      if (Math.abs(gap) > innerHeight * 2.5) scrollTo({ top: y - Math.sign(gap) * near, behavior: 'instant' });
+      if (top) scrollTo({ top: 0, behavior }); else el!.scrollIntoView({ behavior, block: 'start' });
       history.replaceState(null, '', top ? location.pathname : h);
     }));
   };

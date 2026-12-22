@@ -34,4 +34,15 @@ html.light .pc-sum .pc-pay { background: #1010110d; }
 /* Phone dock and sheet: text on red and on photos stays white. */
 html.light .dock .dk-hire, html.light .sheet .sh-img, html.light .sheet .sh-play { color: #ffffff; }
 html.light .sheet .sh-img .sh-txt small { color: #e2e2e6; }
-html.light .dk-pill { background: #10101112; }
+html.light .dk-pill { background: #10101114; box-shadow: inset 0 1px 0 #ffffffb3; }
+/* Clear glass on the light page */
+html.light .dock { background: linear-gradient(180deg, #ffffffb8, #ffffff80 55%, #ffffffa3); border-color: #ffffffcc; box-shadow: 0 18px 40px -18px #1010114d, 0 0 0 .5px #10101124, inset 0 1px 0 #ffffff, inset 0 -10px 18px -12px #ffffffcc; }
+html.light .dk-i { color: #2c2c32; }
+html.light .dk-i.on { color: #101011; }
+html.light .dock .dk-hire { background: linear-gradient(180deg, #e01a34, #c60d24); }
+html.light .sheet-veil { background: rgb(30 28 26 / .38); }
+html.light .sheet { background: linear-gradient(180deg, #ffffffc7, #f4f2eebf 40%); border-color: #ffffffcc; box-shadow: 0 30px 70px -24px #10101180, inset 0 1px 0 #ffffff; }
+html.light .sh-tile, html.light .sh-soc a { background: #ffffffb3; border-color: #ffffffd9; }
+html.light .sh-tile:active { background: #ffffff; }
+html.light .sh-txt small { color: #4a4a52; }
+html.light .sh-grab { background: #10101138; }
