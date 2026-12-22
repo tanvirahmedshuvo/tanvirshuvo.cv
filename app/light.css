@@ -2202,3 +2202,10 @@ html.light .wr-steps p {
 html.light .wr-cancel b {
     color: #101011
 }
+html.light .wr-steps .wr-eg {
+    background: #ffffffda;
+    color: #323237
+}
+html.light .wr-eg b {
+    color: #101011
+}

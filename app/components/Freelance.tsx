@@ -4,7 +4,7 @@ import Label from './Label';
 import { CountUp } from './About';
 import { links, upwork, upworkReviews } from '../data';
 
-const DOES = ['Video ads', 'Short-form reels', 'Product promos', 'Motion graphics', 'Social media videos'];
+const DOES = ['Video ads', 'Short-form reels', 'Product promos', 'Motion graphics', 'YouTube & long videos', 'Social media videos'];
 
 export default function Freelance() {
   const list = upworkReviews;

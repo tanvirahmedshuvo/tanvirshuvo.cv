@@ -9,7 +9,7 @@ type Kind = 'Reels' | 'Video editing' | 'Video ad' | 'Motion graphics' | 'SaaS /
 // `kind` matches the buttons in the contact form.
 const types: { kind: Kind; label: string; was?: string; note: string }[] = [
   { kind: 'Reels', label: 'Shorts & Reels', was: usd(prices.regular.short), note: `${usd(prices.short)} each` },
-  { kind: 'Video editing', label: 'Video editing', was: usd(prices.regular.minute), note: `${usd(prices.minute)} per minute` },
+  { kind: 'Video editing', label: 'YouTube & video editing', was: usd(prices.regular.minute), note: `${usd(prices.minute)} per minute` },
   { kind: 'SaaS / product promo', label: 'SaaS motion video', was: usd(prices.regular.saas), note: `${usd(prices.saas)} per project` },
   { kind: 'Video ad', label: 'Video ad', note: 'Custom quote' },
   { kind: 'Motion graphics', label: 'Motion graphics', note: 'Custom quote' },
@@ -96,7 +96,7 @@ export default function Pricing() {
               <label htmlFor="pc-mins"><b>Finished length of each video</b><small>{s(mins, 'minute')}</small></label>
               <input id="pc-mins" type="range" min={1} max={MAX_MINS} value={mins} aria-valuetext={s(mins, 'minute')} onChange={e => setMins(+e.target.value)}
                 style={{ '--p': `${(mins - 1) / (MAX_MINS - 1) * 100}%` } as React.CSSProperties} />
-              <p className="pc-long">Longer video, lower price: {usd(prices.minute)} per minute for the first {longAfter} minutes, then {usd(prices.longMinute)} per minute.</p>
+              <p className="pc-long">For YouTube and other long videos: {usd(prices.minute)} per minute for the first {longAfter} minutes, then {usd(prices.longMinute)} per minute. I count the finished video, not your raw footage.</p>
             </div>
           )}
           {!reel && !edit && (

@@ -69,7 +69,7 @@ export default function About() {
                 Hey, I’m <strong>Tanvir Ahmed Shuvo</strong>, a Motion Designer, Video Editor and Graphic Designer based in Dhaka, Bangladesh.
               </Reveal>
               <Reveal as="p" delay={0.08}>
-                I make motion graphics, product promos, social media videos and animated user interfaces, and I do graphic design too. Whatever the piece is, it needs a clear purpose and a story.
+                I make motion graphics, product promos, YouTube videos, social media videos and animated user interfaces, and I do graphic design too. Whatever the piece is, it needs a clear purpose and a story.
               </Reveal>
               <Reveal as="p" delay={0.1}>
                 I studied <strong>Computer Science &amp; Engineering</strong>, so I come to creative work with an engineer’s habit of breaking problems down.

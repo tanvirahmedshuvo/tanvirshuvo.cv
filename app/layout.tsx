@@ -11,7 +11,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['500'], variable: '--
 const GA_ID = 'G-YLQ15YN16W';
 
 const desc =
-  'Freelance motion designer & video editor in Dhaka: video ads, motion graphics, SaaS promos and reels for clients worldwide. 100% Job Success on Upwork.';
+  'Freelance motion designer & video editor in Dhaka: video ads, YouTube videos, SaaS promos and reels for clients worldwide. 100% Job Success on Upwork.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tanvirahmedshuvo.com'),
@@ -27,14 +27,14 @@ export const metadata: Metadata = {
     'motion designer', 'video editor', 'motion graphics designer', 'motion designer Bangladesh', 'video editor Bangladesh',
     'video editor Dhaka', 'freelance video editor', 'freelance motion designer', 'video ads', 'SaaS promo video',
     'product promo video', 'explainer video', 'After Effects animator', 'Premiere Pro editor', 'short-form video editor',
-    'YouTube video editor', 'hire motion designer', 'hire video editor', 'motion graphics for SaaS', 'Bangla video editor', 'Md Tanvir Ahmed Shuvo', 'Tanvir Shuvo',
+    'YouTube video editor', 'long-form video editor', 'hire motion designer', 'hire video editor', 'motion graphics for SaaS', 'Bangla video editor', 'Md Tanvir Ahmed Shuvo', 'Tanvir Shuvo',
   ],
   category: 'design',
   alternates: { canonical: '/' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-video-preview': -1, 'max-snippet': -1 } },
   openGraph: {
     title: 'Md Tanvir Ahmed Shuvo | Motion Designer & Video Editor',
-    description: 'Video ads, motion graphics, SaaS and product promos, explainers and short-form reels for clients worldwide. 100% Job Success on Upwork.',
+    description: 'Video ads, motion graphics, SaaS and product promos, YouTube videos and short-form reels for clients worldwide. 100% Job Success on Upwork.',
     url: 'https://tanvirahmedshuvo.com/',
     siteName: 'Md Tanvir Ahmed Shuvo',
     locale: 'en_US',

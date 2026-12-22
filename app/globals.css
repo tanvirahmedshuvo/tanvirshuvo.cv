@@ -1991,7 +1991,7 @@ h2.about-big { padding-bottom: 0; letter-spacing: normal; }
 @media (max-width: 860px) { .pc-clear { grid-template-columns: 1fr; } }
 .pc-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; margin-top: 28px; padding: 24px clamp(20px, 3vw, 34px); border: 1px solid var(--line); border-radius: 22px; background: #ffffff0a; }
 .pc-link p { margin: 0; color: #d4d4da; } .pc-link b { color: #fff; }
-@media (max-width: 860px) { .pc h1 { text-align: left; } }
+@media (max-width: 760px) { .pc h1 { text-align: left; } }
 /* Eight menu items: on laptops the pills sit between the name and the clock with even space, a little tighter. */
 @media (min-width: 1201px) and (max-width: 1560px) { .nav { grid-template-columns: auto 1fr auto; } .nav .pills { justify-self: center; gap: 4px; } }
 @media (min-width: 1201px) and (max-width: 1440px) { .nav .pills a { padding: 7px 9px; font-size: 13px; } }
@@ -2250,12 +2250,13 @@ html:has(.pc-bar.on) .qbar { opacity: 0; pointer-events: none; }
 /* half-width windows and upright tablets: still the computer layout (name on one line, text left and card right),
    with the text row below the portrait instead of over it. Phones, upright or sideways, keep their own layout. */
 @media (min-width: 681px) and (max-width: 900px) and (min-height: 501px) {
-  .hero { min-height: calc(300px + 60vw); padding-bottom: 26px; }
+  /* --row is the height of the text row, --hh fits the window so the buttons stay on the first screen */
+  .hero { --row: 200px; --hh: max(540px, min(100px + var(--row) + 60vw, 100svh)); min-height: var(--hh); padding-bottom: 26px; }
   .hero-name { position: absolute; top: 80px; padding-top: 0; }
   .hero .hi { margin-bottom: 8px; font-size: 12px; }
   .hero h1 { font-size: 10.6vw; } .hero h1 .nl { display: inline; } .hero h1 .nl + .nl::before { content: '\00a0'; }
   .hero h1 .ch.pre > span { font-size: inherit; margin-top: -.08em; letter-spacing: inherit; vertical-align: baseline; }
-  .hero-me { position: absolute; left: 50%; bottom: 200px; translate: -50% 0; margin: 0; width: auto; height: 54vw; }
+  .hero-me { position: absolute; left: 50%; bottom: var(--row); translate: -50% 0; margin: 0; width: auto; height: calc(var(--hh) - 100px - var(--row) - 6vw); }
   .ring { --cw: 8.4vw; top: 57%; }
   .hero-bottom { flex-direction: row; align-items: flex-end; justify-content: space-between; margin-top: 0; gap: 24px; text-align: left; }
   .hero-left .tagline { font-size: clamp(30px, 4.4vw, 38px); } .hero-left .trusted { font-size: 13px; }
@@ -2266,3 +2267,39 @@ html:has(.pc-bar.on) .qbar { opacity: 0; pointer-events: none; }
   .about-card { max-width: none; }
 }
 @media (min-width: 601px) and (max-width: 900px) { #main:has(.rv-write) > :first-child { padding-top: 104px; } }
+/* half-width and short: the portrait reaches lower behind the text row, so it does not get tiny */
+@media (min-width: 681px) and (max-width: 900px) and (min-height: 501px) and (max-height: 720px) {
+  .hero { --row: 120px; } .ring { --cw: 6.6vw; }
+  /* the words stay left of the jacket */
+  .hero-left .tagline { max-width: 27vw; font-size: clamp(24px, 3.5vw, 30px); text-wrap: balance; }
+  .hero-left .trusted { max-width: 25vw; font-size: 12px; line-height: 1.5; }
+}
+/* services: the eight cards fill two rows, "Your project" closes the list as one wide card */
+@media (min-width: 561px) and (max-width: 640px) { .svc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.svc-cta { grid-column: 1 / -1; } .svc-cta .svc-in { min-height: 0; } .svc-cta .svc-in p { max-width: 62ch; }
+@media (min-width: 761px) {
+  .svc-cta .svc-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 0 clamp(20px, 3vw, 44px); }
+  .svc-cta .svc-top { display: contents; } .svc-cta .svc-arr { order: 4; } .svc-cta .svc-txt { order: 1; } .svc-cta .btn-pill { order: 2; margin: 0; align-self: center; }
+  .svc-cta .svc-in h3 { margin-bottom: 8px; } .svc-cta .svc-in p { margin: 0; }
+}
+/* price page between phone and laptop: one option per row, so long names and prices never break apart */
+@media (min-width: 861px) and (max-width: 1240px) {
+  .pc-types { grid-template-columns: 1fr; gap: 8px; } .pc-type.pc-type { grid-column: auto; }
+  .pc-type span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 13px 16px; } .pc-type small { margin-left: auto; }
+}
+/* labels that must stay on one line */
+.player-more, .wr-pick button { white-space: nowrap; }
+.btn-text > span, .player-more > span { white-space: nowrap; }
+@media (max-width: 400px) {
+  .wr-pick button { padding: 0 4px; font-size: 13.5px; letter-spacing: -.01em; }
+  .player-more { font-size: 13px; } .mr .btn-text, .btn-text { white-space: nowrap; }
+}
+.wr-steps .wr-eg { margin-top: 20px; padding: 12px 16px; border-radius: 14px; background: #ffffff0d; color: #d4d4da; max-width: none; } .wr-eg b { color: #fff; }
+/* small screens and tablets: comfortable to tap, with or without a touch sensor */
+@media (max-width: 1100px) {
+  .cf-kinds button, .ct-mail button { min-height: 44px; }
+  .rv-kind { min-height: 34px; }
+}
+/* footer: two tidy rows when four items do not fit on one */
+@media (min-width: 761px) and (max-width: 1100px) { .foot { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; } .foot > :nth-child(even) { text-align: right; } }
+@media (max-width: 374px) { .ns-btns { flex-wrap: wrap; } .ns-btns .btn-pill { white-space: nowrap; } }

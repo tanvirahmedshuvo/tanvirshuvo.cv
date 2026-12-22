@@ -6,16 +6,20 @@ export const links = {
   email: 'service@tanvirahmedshuvo.com',
 };
 
+/** Project types offered in the contact and review forms. worker.js accepts only these. */
+export const kinds = ['Video ad', 'Motion graphics', 'SaaS / product promo', 'YouTube / long video', 'Video editing', 'Reels', 'Something else'];
+
 export const rotating = ['brands', 'products', 'stories', 'pixels'];
 
 export const services = [
   { n: '01', t: 'Motion graphics', d: 'Animated logos, kinetic typography, explainers and product highlights.', tag: 'After Effects' },
   { n: '02', t: 'Video ads', d: 'Ads for Facebook, Instagram, TikTok and YouTube with a hook in the first seconds, a clear offer and a strong call to action.', tag: 'Paid social' },
   { n: '03', t: 'Promo video editing', d: 'Product videos cut around a story, with pacing, colour, sound and captions.', tag: 'Premiere Pro' },
-  { n: '04', t: 'Short-form reels', d: 'Vertical videos for Reels, TikTok and Shorts, with the hook up front.', tag: '9:16' },
-  { n: '05', t: 'Social creatives', d: 'Posts, thumbnails, banners and ad creatives that match your brand.', tag: 'Photoshop · Illustrator' },
-  { n: '06', t: 'Brand storytelling', d: 'Campaign videos and visual systems that look the same on every platform.', tag: 'Campaigns' },
-  { n: '07', t: 'UI & graphic design', d: 'Interface and graphic design, from my time in a development team.', tag: 'Figma' },
+  { n: '04', t: 'YouTube & long videos', d: 'Full YouTube videos and other long edits. I cut the slow parts and add captions, graphics, colour and sound.', tag: '16:9' },
+  { n: '05', t: 'Short-form reels', d: 'Vertical videos for Reels, TikTok and Shorts, with the hook up front.', tag: '9:16' },
+  { n: '06', t: 'Social creatives', d: 'Posts, thumbnails, banners and ad creatives that match your brand.', tag: 'Photoshop · Illustrator' },
+  { n: '07', t: 'Brand storytelling', d: 'Campaign videos and visual systems that look the same on every platform.', tag: 'Campaigns' },
+  { n: '08', t: 'UI & graphic design', d: 'Interface and graphic design, from my time in a development team.', tag: 'Figma' },
 ];
 
 /**
@@ -72,7 +76,7 @@ export const tools: Tool[] = [
 
 export const marquee = ['Motion graphics', 'Video editing', 'Short-form reels', 'Product promos', 'Kinetic type', 'Social creatives', 'Brand stories'];
 
-export const stats = ['100% Job Success on Upwork', 'Motion graphics', '32+ Upwork jobs', 'International clients', 'Video editing', 'Freelancing since 2022', 'Video ads', 'Short-form reels', '3 studio & brand roles', 'After Effects · Premiere Pro'];
+export const stats = ['100% Job Success on Upwork', 'Motion graphics', '32+ Upwork jobs', 'International clients', 'Video editing', 'Freelancing since 2022', 'Video ads', 'YouTube videos', 'Short-form reels', '3 studio & brand roles', 'After Effects · Premiere Pro'];
 
 export const upwork = {
   title: 'Video Editor & Motion Designer | Short-Form Content, Ads & Reels',
@@ -90,10 +94,11 @@ export const serviceTags: Record<string, string[]> = {
   '01': ['Logo animation', 'Kinetic type', 'Explainers', 'UI animation'],
   '02': ['Facebook & Instagram ads', 'TikTok ads', 'YouTube ads', 'Product ads', 'Software ads', 'Hooks & CTAs'],
   '03': ['Story & pacing', 'Colour', 'Sound design', 'Captions'],
-  '04': ['Reels', 'TikTok', 'Shorts', 'Hooks'],
-  '05': ['Ad creatives', 'Thumbnails', 'Banners'],
-  '06': ['Campaigns', 'Brand systems', 'Product launches'],
-  '07': ['Figma', 'Interfaces', 'Graphics'],
+  '04': ['YouTube videos', 'Talking head', 'Captions', 'Sound'],
+  '05': ['Reels', 'TikTok', 'Shorts', 'Hooks'],
+  '06': ['Ad creatives', 'Thumbnails', 'Banners'],
+  '07': ['Campaigns', 'Brand systems', 'Product launches'],
+  '08': ['Figma', 'Interfaces', 'Graphics'],
 };
 
 export type Category = 'saas' | 'ads' | 'brand' | 'creator';
@@ -234,13 +239,15 @@ export const upworkReviews: Review[] = [
 /** Questions clients ask before hiring. Shown on the home page and sent to search engines as FAQPage data. */
 export const faq: { q: string; a: string }[] = [
   { q: 'What kind of videos do you make?',
-    a: 'Video ads for Facebook, Instagram, TikTok and YouTube, motion graphics, SaaS and product promo videos, explainers, event promos and short-form reels. I also design social creatives, thumbnails and banners.' },
+    a: 'Video ads for Facebook, Instagram, TikTok and YouTube, full YouTube videos and other long edits, motion graphics, SaaS and product promo videos, explainers, event promos and short-form reels. I also design social creatives, thumbnails and banners.' },
+  { q: 'Do you edit YouTube videos and other long videos?',
+    a: `Yes. I cut the footage and add captions, on-screen graphics, colour and sound. I count the minutes of the finished video, not your raw footage: ${usd(prices.minute)} per minute for the first ${longAfter} minutes, then ${usd(prices.longMinute)} per minute. For example, a 10-minute video costs ${usd(editPrice(10, prices))} on your first project with me.` },
   { q: 'How much does a video cost?',
     a: `For your first project with me, Shorts and Reels are ${usd(prices.short)} each, video editing is ${usd(prices.minute)} per finished minute (${usd(prices.longMinute)} for each minute after the first ${longAfter}), and a SaaS motion video is ${usd(prices.saas)} per project. That is a discount for new clients: from the second project on, the regular prices are ${usd(prices.regular.short)}, ${usd(prices.regular.minute)} (${usd(prices.regular.longMinute)} after ${longAfter} minutes) and ${usd(prices.regular.saas)}. Video ads and other motion graphics get a custom quote.` },
   { q: 'Are there any hidden charges?',
     a: `No. I confirm the full price in writing before any work starts. It includes editing, colour, sound, captions, ${rounds} rounds of changes, and exports for every platform you need. If you want something extra later, I tell you the cost first and you decide. If you hire me through Upwork, Upwork adds its own client fee.` },
   { q: 'How do I pay?',
-    a: `On Upwork, you pay through Upwork. If you hire me directly, you pay at least ${deposit}% before I start, we both sign a contract, and you pay the rest when you approve the video, before I send the final files.` },
+    a: `On Upwork, you pay through Upwork. If you hire me directly, we both sign a contract and you pay ${deposit}% before I start. You pay the rest when you approve the video, and then I send the final files.` },
   { q: 'Can I hire you if I am outside Bangladesh?',
     a: 'Yes. I work remotely with clients worldwide, either through Upwork or directly. I have freelanced on Upwork since 2022 and hold a 100% Job Success score there.' },
   { q: 'Which formats and sizes do you deliver?',

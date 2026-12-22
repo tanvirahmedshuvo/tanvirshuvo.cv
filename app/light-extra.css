@@ -52,3 +52,5 @@ html.light .cf-ferr, html.light .cf .cf-field > .cf-ferr { color: #c40e26; }
 html.light .lib-brands .mono { color: #c40e26; }
 /* chosen way of working in the rules popup: white on red */
 html.light .wr-pop .wr-pick button[aria-pressed=true] { background: #c90e27; color: #ffffff; }
+/* rules popup: the example line, a shade darker than its white card */
+html.light .wr-steps .wr-eg { background: #0a0a0b0d; }

@@ -2,9 +2,9 @@
 import { track } from '../track';
 import { failText } from '../text';
 import { useFieldErrors } from './fieldErrors';
+import { kinds } from '../data';
 import { useRef, useState } from 'react';
 
-const kinds = ['Video ad', 'Motion graphics', 'SaaS / product promo', 'Video editing', 'Reels', 'Something else'];
 const MAX = 600;
 const words = ['', 'Poor', 'Okay', 'Good', 'Great', 'Excellent'];
 type State = 'idle' | 'sending' | 'sent' | 'error';

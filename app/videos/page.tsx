@@ -21,7 +21,7 @@ const videoList = {
 
 export const metadata: Metadata = {
   title: 'Video portfolio: ads, promos & motion graphics',
-  description: 'Video portfolio of motion designer and video editor Md Tanvir Ahmed Shuvo: video ads, SaaS and product promos, motion graphics, event promos and short-form reels.',
+  description: 'Video portfolio of motion designer and video editor Md Tanvir Ahmed Shuvo: video ads, SaaS and product promos, motion graphics, YouTube edits, event promos and short-form reels.',
   alternates: { canonical: '/videos/' },
   openGraph: {
     title: 'Video portfolio · Md Tanvir Ahmed Shuvo',

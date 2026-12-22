@@ -7,7 +7,7 @@ import Contact from '../components/Contact';
 import { prices, usd } from '../data';
 
 const title = 'Video editing prices: calculate your project';
-const description = `Work out your own price: Shorts and Reels ${usd(prices.short)} each, video editing ${usd(prices.minute)} per minute, SaaS motion video ${usd(prices.saas)}. First-project prices, no hidden charges.`;
+const description = `Work out your own price: Shorts and Reels ${usd(prices.short)} each, YouTube and video editing ${usd(prices.minute)} per minute, SaaS motion video ${usd(prices.saas)}. First-project prices, no hidden charges.`;
 
 export const metadata: Metadata = {
   title,

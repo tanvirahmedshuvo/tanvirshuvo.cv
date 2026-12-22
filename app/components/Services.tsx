@@ -30,15 +30,15 @@ export default function Services() {
         ))}
         <Reveal as="li" delay={0.18} className="svc-card svc-cta">
           <a className="svc-in" href="#contact" onPointerMove={spot}>
-            <div className="svc-top"><span className="svc-num mono">08</span><span className="svc-arr" aria-hidden="true">↗</span></div>
-            <h3>Your project</h3>
-            <p>Send me a brief and I’ll turn it into a finished video that fits your brand and every platform you need.</p>
+            <div className="svc-top"><span className="svc-num mono">09</span><span className="svc-arr" aria-hidden="true">↗</span></div>
+            <div className="svc-txt"><h3>Your project</h3>
+            <p>Send me a brief and I’ll turn it into a finished video that fits your brand and every platform you need.</p></div>
             <span className="btn-pill white">Start a project<span className="arr">↗</span></span>
           </a>
         </Reveal>
       </ol>
       <Reveal className="pc-link">
-        <p><b>Want to know the cost?</b> Shorts and Reels {usd(prices.short)} each, editing {usd(prices.minute)} per minute on your first project.</p>
+        <p><b>Want to know the cost?</b> Shorts and Reels {usd(prices.short)} each, YouTube and other editing {usd(prices.minute)} per minute, on your first project.</p>
         <a className="btn-pill" href="/pricing/">Calculate your price<span className="arr" aria-hidden="true">↗</span></a>
       </Reveal>
     </section>

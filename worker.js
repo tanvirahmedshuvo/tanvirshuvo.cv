@@ -55,7 +55,7 @@ const SENDER = 'service@tanvirahmedshuvo.com';
 const SITE = 'https://tanvirahmedshuvo.com';
 // The site moved from tanvirshuvo.cv; forms are still accepted from both domains.
 const ORIGINS = new Set([SITE, 'https://tanvirshuvo.cv']);
-const KINDS = new Set(['Video ad', 'Motion graphics', 'SaaS / product promo', 'Video editing', 'Reels', 'Something else']);
+const KINDS = new Set(['Video ad', 'Motion graphics', 'SaaS / product promo', 'YouTube / long video', 'Video editing', 'Reels', 'Something else']);
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SECURITY } });
@@ -215,7 +215,7 @@ async function contact(req, env) {
   const name = clean(d.name, 80).replace(/\n/g, ' ');
   const email = clean(d.email, 120);
   const message = clean(d.message, 1500);
-  const kind = Array.isArray(d.kind) ? d.kind.filter(k => KINDS.has(k)).slice(0, 6) : [];
+  const kind = Array.isArray(d.kind) ? d.kind.filter(k => KINDS.has(k)).slice(0, 7) : [];
   if (!name) return json({ ok: false, error: 'Please add your name.' }, 400);
   if (!/^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i.test(email)) return json({ ok: false, error: 'Please check your email address.' }, 400);
   if (message.length < 10) return json({ ok: false, error: 'Please tell me a little more about the project.' }, 400);
