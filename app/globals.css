@@ -2097,8 +2097,6 @@ h2.about-big { padding-bottom: 0; letter-spacing: normal; }
 /* computers: the hero text and the turning cards no longer sit on top of each other */
 @media (min-width: 901px) and (max-width: 1800px) {
   .ring { --cw: clamp(84px, 8vw, 146px); }
-  .hero-left .tagline { font-size: clamp(27px, 2.5vw, 42px); }
-  .hero-left .trusted { font-size: 12px; gap: 6px; }
 }
 /* sections sit closer together, so there is less empty scrolling */
 .sec { padding-block: clamp(66px, 5.8vw, 96px); }
@@ -2109,8 +2107,6 @@ h2.about-big { padding-bottom: 0; letter-spacing: normal; }
   .head-row { margin-bottom: 34px; }
   .faq.sec { padding-bottom: 100px; }
 }
-/* headings: one writing style everywhere (normal case, like the section titles) */
-.faq-q, .faq-ask > span, .news h3, .ns-t, .vw-txt h1, .vw-more-head h2, .vw-rel-t { text-transform: none; }
 .tl-item.fl .tl-card h3 { background: none; color: #fff; -webkit-text-fill-color: currentColor; }
 /* the preview zooms inside its own window and never covers the tabs */
 .kf-viewer { overflow: hidden; }
@@ -2145,3 +2141,28 @@ a, button, input, textarea, summary { scroll-margin-block: 96px 24px; }
   .vw-crumbs a { padding-inline: 8px; margin-inline: -8px; }
 }
 html:not(.light) .lib-brands .mono { color: #ff4a5e; }
+/* ---- Tall screens wider than a phone: a phone's "Desktop site" view (980px wide), big tablets and monitors turned upright ----
+   The first screen follows the width instead of the full height, so the portrait stays right under the name. */
+@media (min-width: 901px) and (max-aspect-ratio: 9/10) {
+  .hero { --hh: min(100svh, 134vw); min-height: var(--hh); }
+  .hero-name { top: clamp(96px, 11vw, 150px); }
+  .hero-me { height: min(calc(var(--hh) - 24vw), 104vw); }
+  /* the blazer fades out before the text starts, so the text is easy to read in both themes */
+  .hero-me img { -webkit-mask-image: linear-gradient(#000 46%, transparent 74%); mask-image: linear-gradient(#000 46%, transparent 74%); }
+  .ring { --cw: 11vw; top: 48%; }
+  .hero-left { max-width: 54vw; }
+  .hero-left .tagline { font-size: clamp(44px, 5vw, 64px); }
+  .hero-left .trusted { font-size: 16px; }
+  .hero .hi { font-size: 16px; }
+  .hero .glass p { font-size: 16px; }
+}
+/* phones held sideways: the name fits on one line, so the portrait shows on the first screen too */
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .hero-name { padding-top: 72px; text-align: center; }
+  .hero h1 { font-size: 10vw; }
+  .hero h1 .nl { display: inline; }
+  .hero h1 .nl + .nl::before { content: '\00a0'; }
+  .hero h1 .ch.pre > span { font-size: inherit; margin-top: -.08em; letter-spacing: inherit; vertical-align: baseline; }
+  .hero .hi { margin-bottom: 6px; }
+  .hero-me { width: min(46vw, 400px); margin-top: -2vw; }
+}

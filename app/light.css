@@ -2122,3 +2122,9 @@ html.light .cf [aria-invalid], html.light .news-form [aria-invalid] {
 html.light:not(.light) .lib-brands .mono {
     color: #ff4a5e
 }
+@media (min-width: 901px) and (max-aspect-ratio: 9/10) {
+    html.light .hero-me img {
+        -webkit-mask-image: linear-gradient(#f8f7f4 46%, transparent 74%);
+        mask-image: linear-gradient(#f8f7f4 46%, transparent 74%)
+    }
+}
