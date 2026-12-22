@@ -2108,3 +2108,8 @@ html.light .card-client, html.light .faq-n, html.light .ns-k, html.light .ns-c, 
 html.light .ns-k em {
     color: var(--mute)
 }
+html.light .tl-item.fl .tl-card h3 {
+    background: none;
+    color: #101011;
+    -webkit-text-fill-color: currentColor
+}

@@ -1662,7 +1662,7 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 .faq-intro h2 { font-size: clamp(52px, 5.6vw, 92px); line-height: .98; margin-bottom: 28px; }
 .faq-lead { margin: 0 0 40px; max-width: 38ch; color: #b9b9c0; font-size: 17px; line-height: 1.7; }
 .faq-ask { display: grid; justify-items: start; gap: 16px; padding-top: 28px; border-top: 1px solid #ffffff1a; }
-.faq-ask span { font: 400 clamp(22px, 1.8vw, 28px)/1.1 var(--display); text-transform: uppercase; }
+.faq-ask > span { font: 400 clamp(22px, 1.8vw, 28px)/1.1 var(--display); text-transform: uppercase; }
 @media (max-width: 960px) {
   .faq-grid { grid-template-columns: 1fr; gap: 36px; }
   .faq-intro { position: static; }
@@ -2093,3 +2093,30 @@ h2.about-big { padding-bottom: 0; letter-spacing: normal; }
 /* small red text: a slightly lighter red so it reads easily on black */
 .card-client, .faq-n, .ns-k, .ns-c, .trusted .mono { color: #ff4a5e; }
 .ns-k em { color: var(--mute); }
+/* ---- Design pass ---- */
+/* computers: the hero text and the turning cards no longer sit on top of each other */
+@media (min-width: 901px) and (max-width: 1800px) {
+  .ring { --cw: clamp(84px, 8vw, 146px); }
+  .hero-left .tagline { font-size: clamp(27px, 2.5vw, 42px); }
+  .hero-left .trusted { font-size: 12px; gap: 6px; }
+}
+/* sections sit closer together, so there is less empty scrolling */
+.sec { padding-block: clamp(66px, 5.8vw, 96px); }
+.head-row { margin-bottom: clamp(38px, 4vw, 62px); }
+.faq.sec { padding-bottom: clamp(80px, 7vw, 110px); }
+@media (max-width: 760px) {
+  .sec { padding-block: 60px; }
+  .head-row { margin-bottom: 34px; }
+  .faq.sec { padding-bottom: 100px; }
+}
+/* headings: one writing style everywhere (normal case, like the section titles) */
+.faq-q, .faq-ask > span, .news h3, .ns-t, .vw-txt h1, .vw-more-head h2, .vw-rel-t { text-transform: none; }
+.tl-item.fl .tl-card h3 { background: none; color: #fff; -webkit-text-fill-color: currentColor; }
+/* the preview zooms inside its own window and never covers the tabs */
+.kf-viewer { overflow: hidden; }
+/* phones and tablets: small card and buttons line up on the left like the text around them */
+@media (max-width: 900px) {
+  .hero .glass { text-align: left; }
+  .hero .glass p { margin-inline: 0; }
+}
+@media (max-width: 1200px) { .about .hero-btns { justify-content: flex-start; } }

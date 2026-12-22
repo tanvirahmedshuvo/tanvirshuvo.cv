@@ -25,7 +25,7 @@ export default function Freelance() {
         <div className="flx-copy">
           <Reveal><Label>Freelance</Label></Reveal>
           <Reveal as="h2" delay={0.05}>Freelancing on Upwork since 2022</Reveal>
-          <Reveal as="p" delay={0.08} className="flx-title">{upwork.title}</Reveal>
+          <Reveal as="p" delay={0.08} className="flx-title">{upwork.title.split(' | ').map((t, i) => <span key={t}>{i > 0 && <br />}{t}</span>)}</Reveal>
           <Reveal as="p" delay={0.1} className="flx-text">
             Alongside my full-time roles, I take on motion graphics and video editing projects through Upwork for clients around the world.
           </Reveal>

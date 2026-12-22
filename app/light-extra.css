@@ -44,3 +44,6 @@ html.light .tl-now i { background: #ffffff; }
 html.light .card-play { background: #d50f28; color: #ffffff; -webkit-text-fill-color: #ffffff; }
 html.light .card-play .tri { border-left-color: #ffffff; }
 html.light .label-ic { background: #d50f28; color: #ffffff; -webkit-text-fill-color: #ffffff; }
+html.light .tl-item.fl .tl-card h3 { background: none; color: #101011; }
+html.light .flx-quote small { color: #c40e26; }
+html.light .flx-star { fill: #ffffff; }
