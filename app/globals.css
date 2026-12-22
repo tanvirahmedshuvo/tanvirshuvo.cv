@@ -2247,3 +2247,22 @@ html:has(.pc-bar.on) .qbar { opacity: 0; pointer-events: none; }
 /* tall windows: the game page does not stretch to the full height */
 @media (min-width: 901px) and (max-aspect-ratio: 9/10) { .hg { min-height: 0; } .hg-intro { min-height: 0; padding-block: 24px; } .hg-pair { width: min(100%, 720px); } }
 @media (min-width: 901px) and (max-width: 979px) { .hero-left { zoom: .74; } }
+/* half-width windows and upright tablets: still the computer layout (name on one line, text left and card right),
+   with the text row below the portrait instead of over it. Phones, upright or sideways, keep their own layout. */
+@media (min-width: 681px) and (max-width: 900px) and (min-height: 501px) {
+  .hero { min-height: calc(300px + 60vw); padding-bottom: 26px; }
+  .hero-name { position: absolute; top: 80px; padding-top: 0; }
+  .hero .hi { margin-bottom: 8px; font-size: 12px; }
+  .hero h1 { font-size: 10.6vw; } .hero h1 .nl { display: inline; } .hero h1 .nl + .nl::before { content: '\00a0'; }
+  .hero h1 .ch.pre > span { font-size: inherit; margin-top: -.08em; letter-spacing: inherit; vertical-align: baseline; }
+  .hero-me { position: absolute; left: 50%; bottom: 200px; translate: -50% 0; margin: 0; width: auto; height: 54vw; }
+  .ring { --cw: 8.4vw; top: 57%; }
+  .hero-bottom { flex-direction: row; align-items: flex-end; justify-content: space-between; margin-top: 0; gap: 24px; text-align: left; }
+  .hero-left .tagline { font-size: clamp(30px, 4.4vw, 38px); } .hero-left .trusted { font-size: 13px; }
+  .hero-btns { justify-content: flex-start; gap: 10px; }
+  .hero-left .trusted { justify-content: flex-start; text-align: left; } .hero .glass { width: clamp(236px, 32vw, 268px); flex: none; }
+  .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 32px; }
+  .about .pslider.vf { width: 100%; max-width: none; margin: 0 0 28px; }
+  .about-card { max-width: none; }
+}
+@media (min-width: 601px) and (max-width: 900px) { #main:has(.rv-write) > :first-child { padding-top: 104px; } }
