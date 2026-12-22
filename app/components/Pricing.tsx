@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Reveal from './Reveal';
 import Label from './Label';
 import { track } from '../track';
-import { prices, usd } from '../data';
+import { editPrice, longAfter, prices, usd } from '../data';
 
 type Kind = 'Reels' | 'Video editing' | 'Video ad' | 'Motion graphics' | 'SaaS / product promo';
 // `kind` matches the buttons in the contact form.
@@ -14,6 +14,7 @@ const types: { kind: Kind; label: string; was?: string; note: string }[] = [
   { kind: 'Video ad', label: 'Video ad', note: 'Custom quote' },
   { kind: 'Motion graphics', label: 'Motion graphics', note: 'Custom quote' },
 ];
+const MAX_MINS = 60;
 const lengths = ['Up to 30 seconds', '30 to 60 seconds', '1 to 2 minutes', 'Not sure yet'];
 const included = ['Editing, colour and sound', 'Captions and on-screen text', 'Your changes after you review it', 'Exports for every platform you need', 'Source files if you ask for them'];
 const promises = [
@@ -33,7 +34,7 @@ function Stepper({ label, value, max, set }: { label: string; value: number; max
   );
 }
 
-/** Price calculator: pick a video type, length and amount, then send the choices to the contact form. */
+/** The /pricing/ page. Price calculator: pick a video type, length and amount, then send the choices to the contact form. */
 export default function Pricing() {
   const [kind, setKind] = useState<Kind>('Reels');
   const [mins, setMins] = useState(5);
@@ -43,12 +44,12 @@ export default function Pricing() {
   const t = types.find(x => x.kind === kind)!;
   const edit = kind === 'Video editing';
   const reel = kind === 'Reels', saas = kind === 'SaaS / product promo';
-  const cost = (p: { short: number; minute: number; saas: number }) => (reel ? p.short : edit ? p.minute * mins : saas ? p.saas : 0);
+  const cost = (p: { short: number; minute: number; longMinute: number; saas: number }) => (reel ? p.short : edit ? editPrice(mins, p) : saas ? p.saas : 0);
   const each = cost(prices);
   const total = each * count;
   const regular = cost(prices.regular) * count;
   const what = kind === 'Reels' ? s(count, 'Short/Reel').replace('Short/Reels', 'Shorts/Reels') : s(count, 'video');
-  const sum = kind === 'Reels' ? `${what} × ${usd(prices.short)}` : edit ? `${what} × ${s(mins, 'minute')} × ${usd(prices.minute)}` : saas ? `${s(count, 'project')} × ${usd(prices.saas)}` : `${what}, ${len.toLowerCase()}`;
+  const sum = kind === 'Reels' ? `${what} × ${usd(prices.short)}` : edit ? (mins > longAfter ? `${what} × (${longAfter} min × ${usd(prices.minute)} + ${mins - longAfter} min × ${usd(prices.longMinute)})` : `${what} × ${s(mins, 'minute')} × ${usd(prices.minute)}`) : saas ? `${s(count, 'project')} × ${usd(prices.saas)}` : `${what}, ${len.toLowerCase()}`;
 
   const send = () => {
     const lines = [`Type: ${t.label}`, edit ? `Finished length: ${s(mins, 'minute')} each` : reel ? '' : `Length: ${len}`, `How many: ${count}`,
@@ -61,7 +62,7 @@ export default function Pricing() {
     <section className="pc sec" id="pricing">
       <div className="head-row">
         <Reveal><Label>Pricing</Label></Reveal>
-        <Reveal as="h2" delay={0.05}>What will it cost?</Reveal>
+        <Reveal as="h1" delay={0.05}>Calculate your price</Reveal>
       </div>
       <Reveal className="pc-box" delay={0.08}>
         <div className="pc-form">
@@ -79,8 +80,9 @@ export default function Pricing() {
           {edit && (
             <div className="pc-line">
               <label htmlFor="pc-mins"><b>Finished length of each video</b><small>{s(mins, 'minute')}</small></label>
-              <input id="pc-mins" type="range" min={1} max={30} value={mins} aria-valuetext={s(mins, 'minute')} onChange={e => setMins(+e.target.value)}
-                style={{ '--p': `${(mins - 1) / 29 * 100}%` } as React.CSSProperties} />
+              <input id="pc-mins" type="range" min={1} max={MAX_MINS} value={mins} aria-valuetext={s(mins, 'minute')} onChange={e => setMins(+e.target.value)}
+                style={{ '--p': `${(mins - 1) / (MAX_MINS - 1) * 100}%` } as React.CSSProperties} />
+              <p className="pc-long">Longer video, lower price: {usd(prices.minute)} per minute for the first {longAfter} minutes, then {usd(prices.longMinute)} per minute.</p>
             </div>
           )}
           {!reel && !edit && (
@@ -105,9 +107,9 @@ export default function Pricing() {
           <button type="button" className="btn-pill" onClick={send}>{total ? 'Send details' : 'Ask for a quote'}<span className="arr" aria-hidden="true">↗</span></button>
         </div>
         <div className="pc-clear">
-          <h3>No hidden charges</h3>
+          <h2>No hidden charges</h2>
           <div>
-            <h4>Included in the price</h4>
+            <h3>Included in the price</h3>
             <ul>{included.map(x => <li key={x}>{x}</li>)}</ul>
           </div>
           <dl>{promises.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>

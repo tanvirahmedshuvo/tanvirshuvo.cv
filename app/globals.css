@@ -853,7 +853,7 @@ h1, h2, h3, .about-big, .about-quote, .tagline { text-wrap: balance; }
 .rv-consent input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
 /* 7 nav pills: tighter on small laptops, burger menu below 1060px (wide desktops unchanged) */
 @media (max-width: 1240px) and (min-width: 981px) { .pills { gap: 4px; } .pills a { padding: 7px 11px; font-size: 13px; } }
-@media (max-width: 1060px) { .nav { grid-template-columns: 1fr auto; } .pills, .cta { display: none; } .burger { display: block; } }
+@media (max-width: 1200px) { .nav { grid-template-columns: 1fr auto; } .pills, .cta { display: none; } .burger { display: block; } }
 .rv-write { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
 .rv-how { position: sticky; top: 110px; padding-top: 8px; }
 .rv-how-k { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #c9c9cf; }
@@ -906,7 +906,7 @@ html.menu-open .qbar { opacity: 0; pointer-events: none; }
   background: #141417cc; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 12px 30px -12px #000; transition: background .3s, color .3s, transform .3s; }
 .qbar-top:hover { background: #fff; color: #0a0a0b; transform: translateY(-3px); }
 .qbar-cta { display: none; box-shadow: 0 14px 34px -12px #e8112dcc, 0 0 0 1px #ffffff1f; }
-@media (max-width: 1060px) {
+@media (max-width: 1200px) {
   .qbar { left: max(16px, env(safe-area-inset-left)); justify-content: space-between; }
   .qbar-cta { display: inline-flex; flex: 1; max-width: 300px; justify-content: space-between; min-height: 50px; }
 }
@@ -1757,7 +1757,7 @@ a.svc-in:focus-visible, .svc-in:focus-visible { outline: 2px solid #fff; outline
 @keyframes clock-pulse { 0% { box-shadow: 0 0 0 0 #22c55e80; } 70%, 100% { box-shadow: 0 0 0 7px #22c55e00; } }
 @media (prefers-reduced-motion: reduce) { .clock-dot { animation: none; } }
 .menu-clock { height: 40px; align-self: flex-start; }
-@media (max-width: 1060px) { .nav-clock { height: 46px; padding: 0 14px 0 12px; gap: 7px; } }
+@media (max-width: 1200px) { .nav-clock { height: 46px; padding: 0 14px 0 12px; gap: 7px; } }
 @media (max-width: 480px) { .nav-clock { display: none; } }
 /* phones: the top bar has no room for the clock, so the hero card shows Dhaka time instead of "Dhaka · Remote" */
 .glass-chips .gc-clock { display: none; }
@@ -1942,7 +1942,9 @@ h2.about-big { padding-bottom: 0; letter-spacing: normal; }
 @media (max-height: 480px) { .hg-pop-score, .hg-pop-note:empty { display: none; } .hg-pop-in { gap: 8px; padding: 20px 26px; } }
 @media (prefers-reduced-motion: reduce) { .hg-after, .hg-pop[open] { animation: none; } }
 
-/* ---- Price calculator (homepage, #pricing) ---- */
+/* ---- Price calculator (/pricing/) ---- */
+.pc.sec { padding-top: clamp(120px, 12vw, 170px); }
+.pc h1 { font-size: clamp(44px, 6.4vw, 96px); text-align: right; }
 .pc-box { display: grid; grid-template-columns: 1.5fr 1fr; border: 1px solid var(--line); border-radius: 28px; background: #151518; overflow: hidden; }
 .pc-form { display: grid; align-content: start; gap: 28px; padding: clamp(20px, 3.2vw, 44px); }
 .pc fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -1982,11 +1984,19 @@ h2.about-big { padding-bottom: 0; letter-spacing: normal; }
 @media (max-width: 400px) { .pc-step { gap: 0; } .pc-step output { min-width: 36px; } }
 #message { scroll-margin-top: 104px; }
 .pc-clear { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.1fr 1.5fr; gap: 28px clamp(24px, 4vw, 60px); padding: clamp(24px, 3.2vw, 44px); border-top: 1px solid var(--line); }
-.pc-clear h3 { margin: 0; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.1; color: #fff; }
-.pc-clear h4, .pc-clear dt { margin: 0; font: 600 16px/1.4 var(--f-body); letter-spacing: 0; text-transform: none; color: #fff; }
+.pc .pc-clear h2 { margin: 0; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.1; color: #fff; }
+.pc-clear h3, .pc-clear dt { margin: 0; font: 600 16px/1.4 var(--f-body); letter-spacing: 0; text-transform: none; color: #fff; }
 .pc-clear ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 9px; color: #d4d4da; }
 .pc-clear li { position: relative; padding-left: 26px; }
 .pc-clear li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 .pc-clear dl { margin: 0; display: grid; align-content: start; gap: 16px; }
 .pc-clear dd { margin: 2px 0 0; color: #d4d4da; }
 @media (max-width: 860px) { .pc-clear { grid-template-columns: 1fr; } }
+.pc-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; margin-top: 28px; padding: 24px clamp(20px, 3vw, 34px); border: 1px solid var(--line); border-radius: 22px; background: #ffffff0a; }
+.pc-link p { margin: 0; color: #d4d4da; } .pc-link b { color: #fff; }
+@media (max-width: 860px) { .pc h1 { text-align: left; } }
+/* Eight menu items: on laptops the pills sit between the name and the clock with even space, a little tighter. */
+@media (min-width: 1201px) and (max-width: 1560px) { .nav { grid-template-columns: auto 1fr auto; } .nav .pills { justify-self: center; gap: 4px; } }
+@media (min-width: 1201px) and (max-width: 1440px) { .nav .pills a { padding: 7px 9px; font-size: 13px; } }
+.pc-long { margin: 0; font-size: 15px; color: var(--mute); }
+@media (max-height: 640px) and (max-width: 1200px) { .menu-list a { font-size: clamp(22px, 4.4dvh, 30px); padding-block: 3px; } .menu-foot .btn-pill { min-height: 48px; } .menu-foot { padding-top: 12px; gap: 8px; } .menu-row { display: none; } }

@@ -1,7 +1,7 @@
 'use client';
 import Reveal from './Reveal';
 import Label from './Label';
-import { services, serviceTags } from '../data';
+import { prices, services, serviceTags, usd } from '../data';
 
 /** Moves the card's spotlight to the pointer. */
 const spot = (e: React.PointerEvent<HTMLElement>) => {
@@ -37,6 +37,10 @@ export default function Services() {
           </a>
         </Reveal>
       </ol>
+      <Reveal className="pc-link">
+        <p><b>Want to know the cost?</b> Shorts and Reels {usd(prices.short)} each, editing {usd(prices.minute)} per minute on your first project.</p>
+        <a className="btn-pill" href="/pricing/">Calculate your price<span className="arr" aria-hidden="true">↗</span></a>
+      </Reveal>
     </section>
   );
 }

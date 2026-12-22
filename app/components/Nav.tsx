@@ -7,7 +7,7 @@ import Sound from './Sound';
 import LocalTime from './LocalTime';
 import ThemeToggle from './ThemeToggle';
 
-const items = [['About', '#about'], ['Work', '#work'], ['Videos', '/videos/'], ['Services', '#services'], ['Experience', '#credits'], ['Reviews', '#reviews'], ['Contact', '#contact']];
+const items = [['About', '#about'], ['Work', '#work'], ['Videos', '/videos/'], ['Services', '#services'], ['Pricing', '/pricing/'], ['Experience', '#credits'], ['Reviews', '#reviews'], ['Contact', '#contact']];
 
 export default function Nav({ home = true, page = '/videos/' }: { home?: boolean; page?: string }) {
   const to = (h: string) => (h.startsWith('#') && !home ? '/' + h : h);

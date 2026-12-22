@@ -1950,10 +1950,10 @@ html.light .pc-was {
 html.light .pc-clear {
     border-top: 1px solid var(--line)
 }
-html.light .pc-clear h3 {
+html.light .pc .pc-clear h2 {
     color: #101011
 }
-html.light .pc-clear h4, html.light .pc-clear dt {
+html.light .pc-clear h3, html.light .pc-clear dt {
     color: #101011
 }
 html.light .pc-clear ul {
@@ -1964,4 +1964,17 @@ html.light .pc-clear li::before {
 }
 html.light .pc-clear dd {
     color: #323237
+}
+html.light .pc-link {
+    border: 1px solid var(--line);
+    background: #ffffffc8
+}
+html.light .pc-link p {
+    color: #323237
+}
+html.light .pc-link b {
+    color: #101011
+}
+html.light .pc-long {
+    color: var(--mute)
 }

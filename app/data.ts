@@ -22,7 +22,11 @@ export const services = [
  * Prices in US dollars, used by the price calculator and the FAQ.
  * `regular` is what clients pay from their second project on; the others are the discounted first-project prices.
  */
-export const prices = { short: 25, minute: 15, saas: 100, regular: { short: 37.5, minute: 22.5, saas: 150 } };
+export const prices = { short: 25, minute: 15, longMinute: 10, saas: 100, regular: { short: 37.5, minute: 22.5, longMinute: 15, saas: 150 } };
+/** Minutes of one video at the `minute` price; each minute after that costs `longMinute`. */
+export const longAfter = 8;
+/** Price of editing one video of `mins` finished minutes. */
+export const editPrice = (mins: number, p: { minute: number; longMinute: number }) => Math.min(mins, longAfter) * p.minute + Math.max(0, mins - longAfter) * p.longMinute;
 /** 37.5 -> "$37.50", 25 -> "$25" */
 export const usd = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
@@ -228,7 +232,7 @@ export const faq: { q: string; a: string }[] = [
   { q: 'What kind of videos do you make?',
     a: 'Video ads for Facebook, Instagram, TikTok and YouTube, motion graphics, SaaS and product promo videos, explainers, event promos and short-form reels. I also design social creatives, thumbnails and banners.' },
   { q: 'How much does a video cost?',
-    a: `For your first project with me, Shorts and Reels are ${usd(prices.short)} each, video editing is ${usd(prices.minute)} per finished minute, and a SaaS motion video is ${usd(prices.saas)} per project. That is a discount for new clients: from the second project on, the regular prices are ${usd(prices.regular.short)}, ${usd(prices.regular.minute)} and ${usd(prices.regular.saas)}. Video ads and other motion graphics get a custom quote.` },
+    a: `For your first project with me, Shorts and Reels are ${usd(prices.short)} each, video editing is ${usd(prices.minute)} per finished minute (${usd(prices.longMinute)} for each minute after the first ${longAfter}), and a SaaS motion video is ${usd(prices.saas)} per project. That is a discount for new clients: from the second project on, the regular prices are ${usd(prices.regular.short)}, ${usd(prices.regular.minute)} (${usd(prices.regular.longMinute)} after ${longAfter} minutes) and ${usd(prices.regular.saas)}. Video ads and other motion graphics get a custom quote.` },
   { q: 'Are there any hidden charges?',
     a: 'No. I confirm the full price in writing before any work starts. It includes editing, colour, sound, captions, your changes after review, and exports for every platform you need. If you want something extra later, I tell you the cost first and you decide. If you hire me through Upwork, Upwork adds its own client fee.' },
   { q: 'Can I hire you if I am outside Bangladesh?',
