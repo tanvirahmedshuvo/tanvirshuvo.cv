@@ -2090,3 +2090,6 @@ h2.about-big { padding-bottom: 0; letter-spacing: normal; }
   .menu .menu-foot { grid-template-columns: 1fr 1.4fr; }
 }
 @media (max-height: 610px) and (max-width: 559px) { .menu.menu { padding-block: 10px; } .menu-top { padding-bottom: 5px; } .menu .menu-list a { min-height: 40px; } }
+/* small red text: a slightly lighter red so it reads easily on black */
+.card-client, .faq-n, .ns-k, .ns-c, .trusted .mono { color: #ff4a5e; }
+.ns-k em { color: var(--mute); }

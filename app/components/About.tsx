@@ -25,19 +25,19 @@ const spot = (e: React.PointerEvent<HTMLElement>) => {
   e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
 };
 
-/* number counts up once when it scrolls into view */
+/* number counts up once when it scrolls into view; scores (% and stars) never count, so nobody catches a wrong low score */
 export function CountUp({ to, suf, dec = 0 }: { to: number; suf: string; dec?: number }) {
   const ref = useRef<HTMLElement>(null);
   const [v, setV] = useState(to);
   useEffect(() => {
     const el = ref.current;
-    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el || suf === '%' || suf === '★' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     setV(0);
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      const t0 = performance.now(), dur = 1400;
+      const t0 = performance.now(), dur = 800;
       const tick = (t: number) => {
         const k = Math.min(1, (t - t0) / dur);
         const f = 10 ** dec; setV(Math.round(to * (1 - Math.pow(1 - k, 3)) * f) / f);
@@ -47,7 +47,7 @@ export function CountUp({ to, suf, dec = 0 }: { to: number; suf: string; dec?: n
     }, { threshold: 0.25 });
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [to]);
+  }, [to, suf]);
   return <strong ref={ref}><span className="sr-only">{`${to}${suf}`}</span><span aria-hidden="true">{v.toFixed(dec)}{suf === '★' ? <em className="cu-star">★</em> : suf}</span></strong>;
 }
 

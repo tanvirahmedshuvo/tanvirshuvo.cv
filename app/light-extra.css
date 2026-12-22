@@ -37,3 +37,10 @@ html.light .menu :is(.menu-k, .menu-d, .menu-clock .clock-k), html.light .menu .
 html.light .menu .menu-here { color: #a30b20; }
 html.light .menu .menu-list a .menu-play { background: #d50f28; color: #ffffff; }
 html.light .menu .menu-soc a { background: #1010110d; border-color: transparent; }
+/* Small red text a little deeper, and white marks on red like the dark version */
+html.light :is(.card-client, .faq-n, .ns-k, .ns-c) { color: #c40e26; }
+html.light :is(.tl-now, .rv-av) { background: #d50f28; color: #ffffff; }
+html.light .tl-now i { background: #ffffff; }
+html.light .card-play { background: #d50f28; color: #ffffff; -webkit-text-fill-color: #ffffff; }
+html.light .card-play .tri { border-left-color: #ffffff; }
+html.light .label-ic { background: #d50f28; color: #ffffff; -webkit-text-fill-color: #ffffff; }

@@ -2102,3 +2102,9 @@ html.light .menu .menu-here {
         border-top: 0
     }
 }
+html.light .card-client, html.light .faq-n, html.light .ns-k, html.light .ns-c, html.light .trusted .mono {
+    color: #ff4a5e
+}
+html.light .ns-k em {
+    color: var(--mute)
+}
