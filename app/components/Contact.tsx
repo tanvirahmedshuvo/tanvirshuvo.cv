@@ -21,6 +21,7 @@ export default function Contact() {
       <Reveal as="h2" delay={0.05}>Have a project in mind?</Reveal>
       <Reveal className="ct-form" delay={0.08}><ContactForm /></Reveal>
       <Reveal className="ct-btns" delay={0.1}>
+        {links.call && <a className="btn-pill" href={links.call} target="_blank" rel="noopener" data-cursor="Book">Book a free call<span className="arr">↗</span></a>}
         <a className="btn-pill white" href={links.upwork} target="_blank" rel="noopener" data-cursor="Hire">Hire me on Upwork<span className="arr">↗</span></a>
       </Reveal>
       <Reveal className="ct-mail" delay={0.15}>

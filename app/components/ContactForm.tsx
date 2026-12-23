@@ -102,7 +102,7 @@ export default function ContactForm() {
       <div className="cf cf-done" role="status">
         <span className="cf-tick" aria-hidden="true">✓</span>
         <h3>Thank you!</h3>
-        <p>Your message has been sent. I&rsquo;ll get back to you shortly.</p>
+        <p>Your message has been sent. I&rsquo;ll reply by email within 24 hours.</p>
         <button className="btn-text" onClick={() => { setState('idle'); setKind([]); setLen(0); started.current = Date.now(); }}>Send another<span>↺</span></button>
       </div>
     );
@@ -135,7 +135,7 @@ export default function ContactForm() {
       </label>
       <label className="cf-hp" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       <div className="cf-foot">
-        <p className="cf-note">{state === 'error' ? <span className="cf-err" role="alert">{err}</span> : 'I\u2019ll get back to you shortly.'}</p>
+        <p className="cf-note">{state === 'error' ? <span className="cf-err" role="alert">{err}</span> : 'I reply within 24 hours.'}</p>
         <button className="btn-pill" type="submit" disabled={state === 'sending'} data-cursor="Send">
           {state === 'sending' ? 'Sending…' : 'Send message'}<span className="arr">↗</span>
         </button>

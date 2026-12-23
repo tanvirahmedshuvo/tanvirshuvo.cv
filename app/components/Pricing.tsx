@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Reveal from './Reveal';
 import Label from './Label';
 import { track } from '../track';
-import { deposit, editPrice, longAfter, prices, rounds, usd } from '../data';
+import { links, deposit, editPrice, longAfter, prices, rounds, usd } from '../data';
 
 type Kind = 'Reels' | 'Video editing' | 'Video ad' | 'Motion graphics' | 'SaaS / product promo';
 // `kind` matches the buttons in the contact form.
@@ -165,7 +165,7 @@ export default function Pricing() {
             ? 'The discount is for your first project with me. From the second project on, the regular price applies.'
             : 'The price depends on the style and the script. Send me the details and I will reply with a price, including a discount for your first project with me.'}</p>
           {any && <button type="button" className="btn-pill" onClick={send}>{total ? 'Send details' : 'Ask for a quote'}<span className="arr" aria-hidden="true">↗</span></button>}
-          {any && <p className="pc-free">A quote is free. You pay nothing now.</p>}
+          {any && <p className="pc-free">A quote is free. You pay nothing now.{links.call && <> Prefer to talk? <a href={links.call} target="_blank" rel="noopener">Book a free call</a>.</>}</p>}
         </div>
         <div className="pc-inc">
           <h2>Included in the price</h2>

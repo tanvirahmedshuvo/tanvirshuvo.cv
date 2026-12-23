@@ -4,6 +4,8 @@ export const links = {
   github: 'https://github.com/tanvirahmedshuvo',
   drive: 'https://drive.google.com/drive/folders/1H7ge1ZLA7cAHyEKePxEFjhUFHJQSznrO',
   email: 'service@tanvirahmedshuvo.com',
+  /** Google Calendar booking page. While this is empty, every "Book a free call" button stays hidden. */
+  call: '',
 };
 
 /** Project types offered in the contact and review forms. worker.js accepts only these. */
@@ -259,5 +261,5 @@ export const faq: { q: string; a: string }[] = [
   { q: 'Which software do you use?',
     a: 'I use After Effects for motion graphics, Premiere Pro and DaVinci Resolve for editing and colour, and Photoshop, Illustrator and Figma for design.' },
   { q: 'How do I start a project with you?',
-    a: 'Send a short brief through the contact form on this page, or hire me on Upwork. Tell me what the video is for, where it will run and when you need it. I will reply by email.' },
+    a: 'Send a short brief through the contact form on this page, or hire me on Upwork. Tell me what the video is for, where it will run and when you need it. I will reply by email within 24 hours.' },
 ];
