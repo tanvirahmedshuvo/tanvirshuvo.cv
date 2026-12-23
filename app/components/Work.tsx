@@ -1,4 +1,5 @@
 'use client';
+import { keepWords } from '../text';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import Reveal from './Reveal';
@@ -80,7 +81,7 @@ export function Card({ item, i, onOpen, reel }: { item: WorkItem; i: number; onO
       <div className="card-txt">
         <h3><a href={`/videos/${item.slug}/`}>{item.title}</a></h3>
         <span className="card-client">{item.client}</span>
-        <p>{item.blurb}</p>
+        <p>{keepWords(item.blurb)}</p>
         <div className="tags">{item.tags.map(t => <span key={t}>{t}</span>)}</div>
       </div>
     </Reveal>
@@ -116,7 +117,7 @@ export default function Work() {
       <div className="work-meta">
         <Reveal>
           <h3><a href={`/videos/${featured.slug}/`}>{featured.title}</a> · {featured.client}</h3>
-          <p>{featured.blurb}</p>
+          <p>{keepWords(featured.blurb)}</p>
           <div className="tags">{featured.tags.map(t => <span key={t}>{t}</span>)}<span>{featured.length} · 16:9</span></div>
         </Reveal>
       </div>

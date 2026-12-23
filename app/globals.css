@@ -1,3 +1,7 @@
+/* Next.js sizes its stand-in fonts from Arial, which Android does not have. These cover the other systems, so text does not jump when the real fonts arrive. */
+@font-face { font-family: 'Antonio Local'; src: local('Roboto'), local('Roboto-Regular'), local('Helvetica Neue'), local('Liberation Sans'), local('Arimo'); ascent-override: 137.82%; descent-override: 16.61%; line-gap-override: 0%; size-adjust: 83.79%; }
+@font-face { font-family: 'Inter Local'; src: local('Roboto'), local('Roboto-Regular'), local('Helvetica Neue'), local('Liberation Sans'), local('Arimo'); ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; size-adjust: 107.12%; }
+@font-face { font-family: 'Mono Local'; src: local('Roboto'), local('Roboto-Regular'), local('Helvetica Neue'), local('Liberation Sans'), local('Arimo'); ascent-override: 75.79%; descent-override: 22.29%; line-gap-override: 0%; size-adjust: 134.59%; }
 :root {
   --black: #08080a;
   --black2: #111114;
@@ -2315,3 +2319,8 @@ html[data-game] .snd-tip { display: none; }
 .pc-item { display: grid; gap: inherit; }
 .pc-list { list-style: none; width: 100%; margin: 0; padding: 0; } .pc-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); color: #fff; }
 .pc-list span { display: grid; min-width: 0; } .pc-list b { font-weight: 600; font-size: 15px; } .pc-list small { font-size: 14px; color: var(--mute); } .pc-list em { font-style: normal; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Small text that was too faint, and the tools list when animations are turned off. */
+.clock-k b { color: #a3a3ab; }
+.kf-menu-file { color: #8c8c92; }
+html:not(.light) .vw-client { color: #ff4a5e; }
+@media (prefers-reduced-motion: reduce) { .tk-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); } .tk .tool { width: auto; } .tk-row, .tk-track, .tk-list { width: 100%; } }

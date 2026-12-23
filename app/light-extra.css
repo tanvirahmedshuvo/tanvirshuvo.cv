@@ -54,3 +54,6 @@ html.light .lib-brands .mono { color: #c40e26; }
 html.light .wr-pop .wr-pick button[aria-pressed=true] { background: #c90e27; color: #ffffff; }
 /* rules popup: the example line, a shade darker than its white card */
 html.light .wr-steps .wr-eg { background: #0a0a0b0d; }
+html.light .clock-k b { color: #5c5c64; }
+html.light .kf-menu-file { color: #8c8c92; }
+@media (prefers-reduced-motion: reduce) { html.light .tk { -webkit-mask-image: none; mask-image: none; } }

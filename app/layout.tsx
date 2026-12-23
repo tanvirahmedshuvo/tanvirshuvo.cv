@@ -5,9 +5,9 @@ import './globals.css';
 import './light.css';
 import './light-extra.css';
 
-const display = Antonio({ subsets: ['latin'], weight: ['300', '400', '600', '700'], variable: '--f-display' });
-const body = Inter({ subsets: ['latin'], variable: '--f-body' });
-const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['500'], variable: '--f-mono' });
+const display = Antonio({ subsets: ['latin'], weight: ['300', '400', '600', '700'], variable: '--f-display', fallback: ['Antonio Local'] });
+const body = Inter({ subsets: ['latin'], variable: '--f-body', fallback: ['Inter Local', 'sans-serif'] });
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['500'], variable: '--f-mono', fallback: ['Mono Local', 'monospace'] });
 
 const GA_ID = 'G-YLQ15YN16W';
 

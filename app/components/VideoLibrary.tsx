@@ -59,7 +59,7 @@ export default function VideoLibrary() {
         <dl className="lib-facts">
           {facts.map(([n, t]) => <div key={t}><dt>{t}</dt><dd>{n}</dd></div>)}
         </dl>
-        <div className="lib-brands" aria-label="Brands">
+        <div className="lib-brands" role="group" aria-label="Brands" tabIndex={0}>
           <span className="mono">Made for</span>
           {brands.map(b => <span key={b} className="lib-brand">{b}</span>)}
         </div>

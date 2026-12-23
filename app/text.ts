@@ -4,5 +4,5 @@ export function failText(x: unknown) {
   return x.message;
 }
 
-/** Keeps hyphenated words such as "e-commerce" on one line. Only for text on the page, not for meta tags. */
-export const keepWords = (s: string) => s.replace(/e-commerce/g, 'e-\u2060commerce');
+/** Keeps hyphenated words such as "e-commerce" and "B-roll" on one line. Only for text on the page, not for meta tags. */
+export const keepWords = (s: string) => s.replace(/\b(e|B)-(?=commerce|roll)/g, '$1-\u2060');

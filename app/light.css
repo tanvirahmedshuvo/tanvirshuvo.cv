@@ -2223,3 +2223,9 @@ html.light .pc-list li {
 html.light .pc-list small {
     color: var(--mute)
 }
+html.light .clock-k b {
+    color: #5c5c64
+}
+html.light:not(.light) .vw-client {
+    color: #ff4a5e
+}

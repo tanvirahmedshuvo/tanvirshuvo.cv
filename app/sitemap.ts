@@ -6,8 +6,10 @@ export const dynamic = 'force-static';
 // Next.js writes video text into the XML as-is, so escape it here (one "&" made the whole sitemap invalid).
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// Change this when the text or videos on the pages change. A new date on every build makes Google ignore the dates.
+const lastModified = '2026-12-23';
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   return [
     { url: 'https://tanvirahmedshuvo.com/', lastModified, changeFrequency: 'monthly', priority: 1, images: ['https://tanvirahmedshuvo.com/me-blazer-v2.webp', 'https://tanvirahmedshuvo.com/og.jpg'] },
     { url: 'https://tanvirahmedshuvo.com/videos/', lastModified, changeFrequency: 'monthly', priority: 0.8 },
