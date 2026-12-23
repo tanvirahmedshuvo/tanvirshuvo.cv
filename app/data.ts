@@ -13,12 +13,12 @@ export const kinds = ['Video ad', 'Motion graphics', 'SaaS / product promo', 'Yo
 
 export const rotating = ['brands', 'products', 'stories', 'pixels'];
 
-export const services = [
+export const services: { n: string; t: string; d: string; tag: string; page?: string }[] = [
   { n: '01', t: 'Motion graphics', d: 'Logo animation, kinetic typography, explainers and product highlights, animated to match your brand.', tag: 'After Effects' },
-  { n: '02', t: 'Video ads', d: 'Ads for Facebook, Instagram, TikTok and YouTube. Each one opens with a hook, makes the offer clear and ends with a call to action.', tag: 'Paid social' },
-  { n: '03', t: 'Promo video editing', d: 'Product videos built around one story, with finished colour, sound and captions.', tag: 'Premiere Pro' },
-  { n: '04', t: 'YouTube & long videos', d: 'Complete edits for YouTube and other long videos. I tighten the pacing, then add captions, graphics, colour and sound.', tag: '16:9' },
-  { n: '05', t: 'Short-form reels', d: 'Vertical videos for Reels, TikTok and Shorts, edited so the hook lands in the first seconds.', tag: '9:16' },
+  { n: '02', t: 'Video ads', d: 'Ads for Facebook, Instagram, TikTok and YouTube. Each one opens with a hook, makes the offer clear and ends with a call to action.', tag: 'Paid social', page: 'video-ads' },
+  { n: '03', t: 'Promo video editing', d: 'Product videos built around one story, with finished colour, sound and captions.', tag: 'Premiere Pro', page: 'saas-video' },
+  { n: '04', t: 'YouTube & long videos', d: 'Complete edits for YouTube and other long videos. I tighten the pacing, then add captions, graphics, colour and sound.', tag: '16:9', page: 'youtube-video-editing' },
+  { n: '05', t: 'Short-form reels', d: 'Vertical videos for Reels, TikTok and Shorts, edited so the hook lands in the first seconds.', tag: '9:16', page: 'reels-editing' },
   { n: '06', t: 'Social creatives', d: 'Social posts, thumbnails, banners and ad creatives designed to match your brand.', tag: 'Photoshop · Illustrator' },
   { n: '07', t: 'Brand storytelling', d: 'Campaign videos and visual systems that keep your brand consistent on every platform.', tag: 'Campaigns' },
   { n: '08', t: 'UI & graphic design', d: 'Interface and graphic design, drawing on my time in a development team.', tag: 'Figma' },

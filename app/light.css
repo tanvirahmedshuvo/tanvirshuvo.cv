@@ -2229,3 +2229,45 @@ html.light .clock-k b {
 html.light:not(.light) .vw-client {
     color: #ff4a5e
 }
+html.light .sv-lead {
+    color: #404046
+}
+html.light .sv-price {
+    border: 1px solid var(--line);
+    background: var(--glass)
+}
+html.light .sv-price .mono {
+    color: var(--mute)
+}
+html.light .sv-price p {
+    color: #404046
+}
+html.light .sv-price .sv-amount {
+    color: #101011
+}
+html.light .sv-note {
+    color: var(--mute)
+}
+html.light .sv-cards li {
+    border: 1px solid var(--line);
+    background: var(--glass)
+}
+html.light .sv-cards p {
+    color: #404046
+}
+html.light .sv-steps .mono {
+    color: var(--mute)
+}
+html.light .sv-other a {
+    border: 1px solid var(--line);
+    background: var(--glass)
+}
+html.light .sv-other a:hover {
+    border-color: var(--accent)
+}
+html.light .sv-other b {
+    color: #101011
+}
+html.light .sv-other span {
+    color: var(--mute)
+}

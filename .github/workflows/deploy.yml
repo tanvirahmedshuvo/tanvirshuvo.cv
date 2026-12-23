@@ -45,3 +45,12 @@ jobs:
           git add -A
           git commit -q -m "Build of ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" live
+      - name: Tell Bing and other search engines when pages change
+        # IndexNow. The key is public on purpose: it only proves that the site is ours. Runs only when the sitemap changed.
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          if cmp -s out/sitemap.xml /tmp/prev/sitemap.xml; then echo "Sitemap unchanged"; exit 0; fi
+          sleep 400 # old copies of the pages need about 6 minutes to expire
+          grep -oE '<loc>[^<]+' out/sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s '{host: "tanvirahmedshuvo.com", key: "504d8175a9f389cfddc51945bf156746", urlList: .}' > /tmp/urls.json
+          curl -sS -w '%{http_code}\n' -H 'content-type: application/json; charset=utf-8' --data @/tmp/urls.json https://api.indexnow.org/indexnow

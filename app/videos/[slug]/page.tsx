@@ -6,6 +6,7 @@ import Label from '../../components/Label';
 import Contact from '../../components/Contact';
 import { categories, links, reels, works } from '../../data';
 import { keepWords } from '../../text';
+import { serviceOfVideo } from '../../service-pages';
 
 const base = 'https://tanvirahmedshuvo.com';
 const all = [...works.map(item => ({ item, vertical: false })), ...reels.map(item => ({ item, vertical: true }))];
@@ -66,6 +67,7 @@ export default async function Watch({ params }: { params: Promise<{ slug: string
   const { item, vertical } = v;
   const cat = categories.find(c => c.id === item.cat)!;
   const url = `${base}/videos/${item.slug}/`;
+  const svc = serviceOfVideo(item.cat, vertical);
   const related = [...all.filter(o => o.item.cat === item.cat), ...all.filter(o => o.item.cat !== item.cat)]
     .filter(o => o.item.slug !== item.slug).slice(0, 3);
 
@@ -123,6 +125,7 @@ export default async function Watch({ params }: { params: Promise<{ slug: string
               </dl>
               <div className="tags">{item.tags.map(t => <span key={t}>{t}</span>)}</div>
               <p className="vw-cat muted">{keepWords(cat.blurb)}</p>
+              <p className="vw-svc">Need one like this? <a href={`/services/${svc.slug}/`}>{svc.name}: details and price</a></p>
               <div className="vw-btns">
                 <a className="btn-pill" href="/#contact">Start a similar project<span className="arr">→</span></a>
                 <a className="btn-pill white" href={links.upwork} target="_blank" rel="noopener">Hire me on Upwork<span className="arr">↗</span></a>

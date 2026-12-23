@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { reels, works } from './data';
+import { servicePages } from './service-pages';
 
 export const dynamic = 'force-static';
 
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://tanvirahmedshuvo.com/', lastModified, changeFrequency: 'monthly', priority: 1, images: ['https://tanvirahmedshuvo.com/me-blazer-v2.webp', 'https://tanvirahmedshuvo.com/og.jpg'] },
     { url: 'https://tanvirahmedshuvo.com/videos/', lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://tanvirahmedshuvo.com/pricing/', lastModified, changeFrequency: 'monthly', priority: 0.8 },
+    ...servicePages.map(s => ({ url: `https://tanvirahmedshuvo.com/services/${s.slug}/`, lastModified, changeFrequency: 'monthly' as const, priority: 0.9 })),
     { url: 'https://tanvirahmedshuvo.com/reviews/', lastModified, changeFrequency: 'weekly', priority: 0.6 },
     { url: 'https://tanvirahmedshuvo.com/hook-game/', lastModified, changeFrequency: 'monthly', priority: 0.7, images: ['https://tanvirahmedshuvo.com/og-hook.jpg'] },
     ...[...works, ...reels].map(v => {

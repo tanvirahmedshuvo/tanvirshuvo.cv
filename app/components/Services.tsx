@@ -20,12 +20,12 @@ export default function Services() {
       <ol className="svc-cards">
         {services.map((s, i) => (
           <Reveal as="li" key={s.n} delay={(i % 4) * 0.06} className="svc-card">
-            <a className="svc-in" href="#contact" onPointerMove={spot}>
+            <a className="svc-in" href={s.page ? `/services/${s.page}/` : '#contact'} onPointerMove={spot}>
               <div className="svc-top"><span className="svc-num mono">{s.n}</span><span className="svc-arr" aria-hidden="true">↗</span></div>
               <h3>{s.t}</h3>
               <p>{s.d}</p>
               <div className="tags">{serviceTags[s.n].map(t => <span key={t}>{t}</span>)}</div>
-              <span className="sr-only">Start a project</span>
+              <span className="sr-only">{s.page ? 'See details and price' : 'Start a project'}</span>
             </a>
           </Reveal>
         ))}
