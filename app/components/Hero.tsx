@@ -166,7 +166,7 @@ export default function Hero() {
             <span aria-hidden="true" style={{ background: '#330000', color: '#ff9a00' }}>Ai</span>
             <a href={links.upwork} target="_blank" rel="noopener" aria-label="Hire me on Upwork" className="stack-go">↗</a>
           </div>
-          <p>Motion designer &amp; video editor at SkyCommerce, open to freelance work.</p>
+          <p>Motion designer &amp; video editor at SkyCommerce, available for freelance projects.</p>
           <div className="glass-chips"><span><i className="rec" />REC <Timecode /></span><span className="gc-place">Dhaka · Remote</span><LocalTime className="gc-clock" /></div>
         </aside>
       </div>

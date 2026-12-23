@@ -55,7 +55,7 @@ export default function VideoLibrary() {
         <h1 className="h1-in">
           Made to be <span className="outline">watched</span>
         </h1>
-        <p className="muted">SaaS launches, video ads, event promos and creator-style edits. Click any video to watch it with sound.</p>
+        <p className="muted">A selection of SaaS launches, video ads, event promos and creator-style edits. Click any video to watch it with sound.</p>
         <dl className="lib-facts">
           {facts.map(([n, t]) => <div key={t}><dt>{t}</dt><dd>{n}</dd></div>)}
         </dl>
@@ -100,7 +100,7 @@ export default function VideoLibrary() {
 
       <a className="more-card lib-more" href={links.drive} target="_blank" rel="noopener" data-cursor="Open">
         <span className="more-k">Even more on Google Drive</span>
-        <span className="more-t">Full-quality files and older projects</span>
+        <span className="more-t">Full-quality files and earlier projects</span>
         <span className="arr big">↗</span>
       </a>
 

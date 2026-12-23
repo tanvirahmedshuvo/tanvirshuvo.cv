@@ -47,7 +47,7 @@ const graph = {
       url: base + '/',
       image: base + '/me-blazer-v2.webp',
       jobTitle: ['Motion Designer', 'Video Editor', 'Graphic Designer'],
-      description: 'Motion designer and video editor in Dhaka, Bangladesh, making video ads, YouTube videos, motion graphics, SaaS and product promos and short-form reels for clients worldwide.',
+      description: 'Motion designer and video editor in Dhaka, Bangladesh, producing video ads, YouTube videos, motion graphics, SaaS and product promos and short-form reels for clients worldwide.',
       worksFor: { '@type': 'Organization', name: 'SkyCommerce' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Daffodil International University' },
       address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },

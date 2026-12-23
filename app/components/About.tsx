@@ -61,21 +61,21 @@ export default function About() {
         </div>
         <div>
           <Reveal as="h2" className="about-big">
-            I animate, edit and design for brands.
+            I design, animate and edit videos for brands.
           </Reveal>
           <div className="about-body">
             <div className="about-copy">
               <Reveal as="p" className="about-lead" delay={0.05}>
-                Hey, I’m <strong>Tanvir Ahmed Shuvo</strong>, a Motion Designer, Video Editor and Graphic Designer based in Dhaka, Bangladesh.
+                I’m <strong>Tanvir Ahmed Shuvo</strong>, a motion designer, video editor and graphic designer based in Dhaka, Bangladesh.
               </Reveal>
               <Reveal as="p" delay={0.08}>
-                I make motion graphics, product promos, YouTube videos, social media videos and animated user interfaces, and I do graphic design too. Whatever the piece is, it needs a clear purpose and a story.
+                I produce motion graphics, product promos, YouTube and social media videos, animated user interfaces and graphic design. I start every project by settling its purpose and the story it should tell.
               </Reveal>
               <Reveal as="p" delay={0.1}>
-                I studied <strong>Computer Science &amp; Engineering</strong>, so I come to creative work with an engineer’s habit of breaking problems down.
+                I studied <strong>Computer Science &amp; Engineering</strong>, and I still work like an engineer: I break a problem into parts before I start designing.
               </Reveal>
               <Reveal as="p" delay={0.12}>
-                I work full-time at <strong>SkyCommerce</strong> and have freelanced on <strong>Upwork since 2022</strong>. I keep trying new visual styles and helping brands explain their ideas clearly.
+                I work full-time at <strong>SkyCommerce</strong> and have freelanced on <strong>Upwork since 2022</strong>. My job is to help brands explain their ideas clearly on screen.
               </Reveal>
             </div>
             <Reveal className="about-card" delay={0.12}>
@@ -88,7 +88,7 @@ export default function About() {
             </Reveal>
           </div>
           <Reveal as="p" className="about-quote" delay={0.14}>
-            I want people to get the idea, and still remember the video later.
+            A good video makes the idea clear, and people remember it later.
           </Reveal>
           <Reveal className="hero-btns" delay={0.15}>
             <a className="btn-pill" href="#contact">Start a project<span className="arr">↗</span></a>
@@ -114,7 +114,7 @@ export default function About() {
               <h3>Computer Science &amp; Engineering</h3>
               <p className="edu-school">Daffodil International University · Dhaka</p>
               <p className="edu-text">
-                I completed my BSc in Computer Science &amp; Engineering at Daffodil International University. That is where I learned programming, and how to think logically and solve problems.
+                I completed my BSc in Computer Science &amp; Engineering at Daffodil International University. The degree taught me programming, logical thinking and problem solving.
               </p>
               <div className="edu-proj">
                 <span className="edu-proj-k mono">Final-year project</span>
@@ -123,8 +123,8 @@ export default function About() {
               </div>
               <div className="edu-why">
                 <span className="edu-proj-k mono">Why motion design</span>
-                <p>I studied technology, but I love creative work, so I moved into motion design, video editing and visual storytelling. I chose this career because I get to use both my technical and my artistic side.</p>
-                <p>I still use what I learned in CSE when a creative project gets difficult.</p>
+                <p>I trained in technology but was drawn to creative work, so I moved into motion design, video editing and visual storytelling. The field uses both my technical and my artistic side.</p>
+                <p>My CSE training still helps when a creative project becomes technically difficult.</p>
               </div>
             </div>
           </div>

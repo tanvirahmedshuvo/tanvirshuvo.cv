@@ -11,7 +11,7 @@ export default function Faq() {
           <Reveal><Label>FAQ</Label></Reveal>
           <Reveal as="h2" delay={0.05}>Before you hire me</Reveal>
           <Reveal delay={0.1}>
-            <p className="faq-lead">The questions clients usually ask before we start: what I make, formats, languages, process and tools.</p>
+            <p className="faq-lead">Answers to the questions clients usually ask before a project starts, from prices and payment to formats, languages and tools.</p>
             <div className="faq-ask">
               <span>Still have a question?</span>
               <a className="btn-pill" href="#contact">Ask me directly<span className="arr">↗</span></a>

@@ -41,7 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const name = `${item.title}: ${item.client}`;
   const title = { absolute: [`${name} | ${item.tags[0]} by Tanvir Shuvo`, `${name} | Tanvir Shuvo`, `${item.title} | ${item.tags[0]} by Tanvir Shuvo`, `${item.title} | Tanvir Shuvo`].find(t => t.length <= 62) ?? `${item.title} | Tanvir Shuvo` };
   // Google shows about 155 characters of a description: keep whole sentences that fit.
-  const description = [`${item.blurb} Made by motion designer and video editor Md Tanvir Ahmed Shuvo.`, `${item.blurb} By Tanvir Shuvo.`, item.blurb].find(d => d.length <= 158) ?? fit(item.blurb);
+  const lead = item.blurb.length <= 158 ? item.blurb : fit(item.blurb);
+  const description = [`${lead} Made by motion designer and video editor Md Tanvir Ahmed Shuvo.`, `${lead} By Tanvir Shuvo.`].find(d => !lead.endsWith('…') && d.length <= 158) ?? lead;
   return {
     title,
     description,

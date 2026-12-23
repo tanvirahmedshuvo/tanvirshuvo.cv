@@ -163,7 +163,7 @@ export default function Reviews() {
       {list && list.length === 0 && (
         <Reveal className="rv-empty">
           <Stars n={5} big />
-          <p>Worked with me on a video? Your words help the next client decide. It takes a minute.</p>
+          <p>Have we worked together? Your review helps the next client decide, and it takes about a minute.</p>
         </Reveal>
       )}
       <Reveal className="rv-actions" delay={0.05}>

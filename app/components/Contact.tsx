@@ -18,7 +18,7 @@ export default function Contact() {
     <section className="contact" id="contact">
       <div className="ct-glow" aria-hidden="true" />
       <Reveal className="ct-avatar"><img src="/me-avatar.webp" alt="" width={480} height={489} loading="lazy" decoding="async" /></Reveal>
-      <Reveal as="h2" delay={0.05}>Have any project in mind?</Reveal>
+      <Reveal as="h2" delay={0.05}>Have a project in mind?</Reveal>
       <Reveal className="ct-form" delay={0.08}><ContactForm /></Reveal>
       <Reveal className="ct-btns" delay={0.1}>
         <a className="btn-pill white" href={links.upwork} target="_blank" rel="noopener" data-cursor="Hire">Hire me on Upwork<span className="arr">↗</span></a>

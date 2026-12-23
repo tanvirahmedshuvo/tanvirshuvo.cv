@@ -131,7 +131,7 @@ export default function ContactForm() {
       </fieldset>
       <label className="cf-field"><span className="cf-lab">Project details<em className={`cf-count${len > MAX * 0.9 ? ' near' : ''}`} aria-live="polite">{len} / {MAX}</em></span>
         <textarea name="message" required minLength={10} maxLength={MAX} rows={5} onChange={e => setLen(e.currentTarget.value.length)}
-          placeholder="Tell me about the video, length, deadline and budget…" {...check.field('message')} />{check.error('message')}
+          placeholder="Tell me about the video, its length, your deadline and your budget…" {...check.field('message')} />{check.error('message')}
       </label>
       <label className="cf-hp" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       <div className="cf-foot">

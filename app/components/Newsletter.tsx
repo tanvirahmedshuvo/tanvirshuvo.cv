@@ -38,7 +38,7 @@ export default function Newsletter() {
       <div className="news-copy">
         <span className="mono news-k"><i aria-hidden="true" />The cut · Newsletter</span>
         <h3>Get my new work by email.</h3>
-        <p>New reels, motion pieces and open project slots. A few emails a month at most. Unsubscribe anytime.</p>
+        <p>New videos, motion design work and open project slots. A few emails a month at most, and you can unsubscribe at any time.</p>
       </div>
       {state === 'done' ? (
         <p className="news-done" role="status"><span aria-hidden="true">✓</span>You&rsquo;re on the list! Check your inbox for a welcome email.</p>

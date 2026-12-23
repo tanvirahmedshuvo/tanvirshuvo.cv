@@ -32,7 +32,7 @@ export default function Services() {
           <a className="svc-in" href="#contact" onPointerMove={spot}>
             <div className="svc-top"><span className="svc-num mono">09</span><span className="svc-arr" aria-hidden="true">↗</span></div>
             <div className="svc-txt"><h3>Your project</h3>
-            <p>Send me a brief and I’ll turn it into a finished video that fits your brand and every platform you need.</p></div>
+            <p>Send me your brief. I handle the script, animation, editing and sound, and deliver a finished video for every platform you need.</p></div>
             <span className="btn-pill white">Start a project<span className="arr">↗</span></span>
           </a>
         </Reveal>
