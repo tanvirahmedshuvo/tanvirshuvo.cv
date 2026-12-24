@@ -1,9 +1,11 @@
 /** Case studies at /case-studies/<slug>/. Everything here is visible in the videos themselves. Tanvir confirmed making all of each video alone. Add client goals or results only when Tanvir supplies them. */
 export type Scene = { img: string; w: number; h: number; alt: string; at?: string; t: string; d: string };
+/** One kind of motion, where it happens in the video, and what it does there. Checked frame by frame. */
+export type Motion = { t: string; at: string; d: string };
 export type CaseStudy = {
   slug: string; video: string; also?: string; service: string; name: string; og: string; color: string;
   title: string; description: string; h1: string; lead: string; card: { img: string; line: string };
-  facts: [string, string, string?][]; steps: string[]; scenes: Scene[]; vertical?: { img: string; alt: string; t: string; d: string; href: string };
+  facts: [string, string, string?][]; steps: string[]; motion: Motion[]; scenes: Scene[]; vertical?: { img: string; alt: string; t: string; d: string; href: string };
 };
 
 /** Tanvir's own order of work, the same for every video. Each case study says what happened at each step. */
@@ -19,13 +21,13 @@ export const caseStudies: CaseStudy[] = [
     title: 'SaaS launch video case study: ProofWP for WooCommerce',
     description: 'How I made the ProofWP launch video: a 55-second animated promo for a WooCommerce review plugin, scene by scene, plus a 34-second vertical version.',
     h1: 'ProofWP launch video',
-    card: { img: '/case/proofwp/thumb.webp', line: 'How eight review widgets fit into one 3D carousel.' },
+    card: { img: '/case/proofwp/cover.webp', line: 'How eight review widgets fit into one 3D carousel.' },
     lead: 'ProofWP is a WordPress plugin that collects photo and video reviews and shows them on a WooCommerce store. I made this 55-second launch video at Debuggers Studio, where I worked before, and it is on the product’s website.',
     facts: [['Product', 'WordPress plugin for WooCommerce reviews'], ['My role', 'Everything: script, storyboard, voice, design, animation and sound design'], ['Video', 'Launch promo, 0:55, 16:9'], ['Made for', 'Debuggers Studio, my previous company'], ['Used on', 'proofwp.com', 'https://proofwp.com/']],
     steps: [
       'I start by learning what the product does and who buys it. ProofWP collects photo and video reviews and shows them on a WooCommerce store, so the viewer is a store owner who wants more sales.',
       'I plan the storyline and storyboard before I open any animation software. The order here is problem, product, widgets, email requests, then data ownership.',
-      'I write short lines that can be read on screen. “No trust” and “No sales” set up the problem in four words.',
+      'I write short lines that can be read on screen. “No reviews”, “No trust” and “No sales” set up the problem in six words.',
       'The voice comes before the animation. Its timing decides how long each scene stays on screen.',
       'I collect what the scenes need: the plugin’s screens, its eight widgets, review photos, icons and the logo.',
       'This is where the still parts start to move: the falling chart, the review cards, the 3D carousel and the envelope on its dotted path.',
@@ -33,9 +35,17 @@ export const caseStudies: CaseStudy[] = [
       'The background music goes in after the voice and the sounds, and sits under them.',
       'I watch the whole video, fix the timing and export it. For ProofWP I then rebuilt it as a 34-second vertical version.',
     ],
+    motion: [
+      { t: 'Kinetic typography', at: '0:03', d: '“No” stays still while the next word rolls into place: reviews, trust, sales.' },
+      { t: 'Animated interface', at: '0:01', d: 'A browser window slides up, a chart opens over it and the cursor moves to Buy Now.' },
+      { t: 'Line animation', at: '0:12', d: 'A dot draws a thick curve that leads from “Experiences” to “Social proof”.' },
+      { t: '3D carousel', at: '0:16', d: 'Eight widget cards turn in 3D space. The front card is sharp and the ones behind it are blurred.' },
+      { t: 'Orbit animation', at: '0:32', d: 'Store logos circle the line “Import reviews from”, then “More…” takes their place.' },
+      { t: 'Motion on a path', at: '0:36', d: 'An envelope follows a dotted curve while the text explains automatic review requests.' },
+    ],
     scenes: [
       { ...wide, img: '/case/proofwp/opening.webp', at: '0:02', alt: 'A falling bar chart over an online shoe store, with the words To turn visitors into buyers', t: 'Open on the problem',
-        d: 'The first scene is about the store owner. A falling sales chart covers a product page, then the screen clears for two short lines: “No trust” and “No sales”. The logo comes after that.' },
+        d: 'The first scene is about the store owner. A falling sales chart covers a product page, then the screen clears for three short lines: “No reviews”, “No trust” and “No sales”. The logo comes after that.' },
       { ...wide, img: '/case/proofwp/reviews.webp', at: '0:10', alt: 'Review cards with photos and star ratings around the words Collect photo and video reviews', t: 'Show the product at work',
         d: 'Review cards with photos and star ratings fly in around the line “Collect photo and video reviews”. The viewer sees what the plugin collects while reading what it does.' },
       { ...wide, img: '/case/proofwp/widgets.webp', at: '0:22', alt: 'A 3D carousel of review widgets, each card with a name and a short description', t: 'Fit eight widgets into one move',
@@ -53,7 +63,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Software explainer ad case study: DS POS in Bangla',
     description: 'How I made the DS POS ad: a 67-second Bangla explainer for point-of-sale software, from the shop owner’s problem to stock, billing and reports on screen.',
     h1: 'DS POS explainer ad',
-    card: { img: '/case/dspos/thumb.webp', line: 'A Bangla ad that explains shop software with one turning wheel.' },
+    card: { img: '/case/dspos/cover.webp', line: 'A Bangla ad that explains shop software with one turning wheel.' },
     lead: 'DS POS is point-of-sale software for shops and small businesses. I made this Bangla ad at Debuggers Studio, where I worked before. It runs 1:07 and explains stock, accounts, billing and customer records with animated type, icons and the software’s own screens.',
     facts: [['Product', 'Point-of-sale software'], ['My role', 'Everything: script, storyboard, voice, design, animation and sound design'], ['Video', 'Explainer ad in Bangla, 1:07, 16:9'], ['Made for', 'Debuggers Studio, my previous company'], ['Product site', 'dspos.xyz', 'https://dspos.xyz/']],
     steps: [
@@ -66,6 +76,14 @@ export const caseStudies: CaseStudy[] = [
       'I place sounds on what moves on screen, such as labels, icons and scene changes, so each action can be heard as well as seen.',
       'The background music goes in after the voice and the sounds, and sits under them so the Bangla stays clear.',
       'I watch the whole ad, fix the timing and export the finished 1:07 video.',
+    ],
+    motion: [
+      { t: 'Cutout animation', at: '0:00', d: 'The owner slides in, a cursor draws a text box beside him and a blue wave rises behind.' },
+      { t: 'Icon animation', at: '0:11', d: 'A pencil moves across a notepad and leaves black lines as it writes.' },
+      { t: 'Shape morphing', at: '0:19', d: 'A text box types out a line, shrinks into a circle and becomes an arrow button.' },
+      { t: '3D interface', at: '0:21', d: 'The software’s own screens sit at an angle in 3D and change from page to page.' },
+      { t: 'Rotating wheel', at: '0:26', d: 'Four coloured circles share one wheel. Each turn brings the next feature to the top.' },
+      { t: 'Text animation in Bangla', at: '0:58', d: 'Each Bangla word rises and fades in, one after another.' },
     ],
     scenes: [
       { ...wide, img: '/case/dspos/problem.webp', at: '0:05', alt: 'A worried business owner at a desk piled with papers, with Bangla text above him', t: 'Start with the shop owner',
@@ -85,7 +103,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'WordPress plugin promo video case study: ReelsWP',
     description: 'How I made the ReelsWP promo: a 71-second video for a WordPress plugin that adds shoppable reels to a store, from the first line to the analytics screen.',
     h1: 'ReelsWP promo video',
-    card: { img: '/case/reelswp/thumb.webp', line: 'How a dark opening turns purple when the product arrives.' },
+    card: { img: '/case/reelswp/cover.webp', line: 'How a dark opening turns purple when the product arrives.' },
     lead: 'ReelsWP is a WordPress plugin that adds shoppable vertical videos to a WooCommerce store. This promo runs 1:11 and shows the plugin working on a store, with kinetic type and animated interface scenes.',
     facts: [['Product', 'Shoppable video plugin for WordPress'], ['My role', 'Everything: script, storyboard, voice, design, animation and sound design'], ['Video', 'Product promo, 1:11, 16:9'], ['Plugin by', 'Debuggers Studio, my previous company'], ['Product page', 'ReelsWP on WordPress.org', 'https://wordpress.org/plugins/ecomm-reels/']],
     steps: [
@@ -98,6 +116,14 @@ export const caseStudies: CaseStudy[] = [
       'I place sounds on what moves on screen, such as cards, layouts and scene changes, so each action can be heard as well as seen.',
       'The background music goes in after the voice and the sounds, and sits under them.',
       'I watch the whole video, fix the timing and export the finished 1:11 promo.',
+    ],
+    motion: [
+      { t: 'Kinetic typography', at: '0:01', d: 'Words arrive one at a time, and a purple bar wipes across “Don’t read websites”.' },
+      { t: '3D screen scroll', at: '0:03', d: 'A store page scrolls in 3D over a dark photo of a laptop.' },
+      { t: 'Shape transition', at: '0:14', d: 'A purple shape grows over the white screen and gives the video its main colour.' },
+      { t: 'Card animation', at: '0:15', d: 'One vertical clip appears, then four more open out on both sides of it.' },
+      { t: 'Motion blur transition', at: '0:41', d: 'One product page slides over another with a fast horizontal blur.' },
+      { t: 'Chart animation', at: '0:51', d: 'Three lines draw themselves across a chart for clicks, views and conversions.' },
     ],
     scenes: [
       { ...wide, img: '/case/reelswp/opening.webp', at: '0:03', alt: 'An online store floating over a dark photo of a laptop, with the words Today’s customers don’t read websites, they experience them', t: 'Open with a claim',

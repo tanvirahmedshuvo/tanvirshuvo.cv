@@ -2351,3 +2351,10 @@ html.light .cs-end {
     border: 1px solid var(--line);
     background: radial-gradient(120% 160% at 100% 0, color-mix(in srgb, var(--ca) 34%, transparent), transparent 62%), #fbfaf9
 }
+html.light .cs-motion li {
+    border: 1px solid var(--line);
+    background: #ffffffc8
+}
+html.light .cs-motion p {
+    color: #404046
+}

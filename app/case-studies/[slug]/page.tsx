@@ -5,7 +5,7 @@ import Nav from '../../components/Nav';
 import Contact from '../../components/Contact';
 import CoverVideo from '../../components/CoverVideo';
 import Reveal from '../../components/Reveal';
-import SceneShot from '../../components/SceneShot';
+import SceneShot, { WatchFrom } from '../../components/SceneShot';
 import { CaseCards } from '../../components/CaseStudies';
 import Label from '../../components/Label';
 import { works } from '../../data';
@@ -85,6 +85,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 </Reveal>
               ))}
             </div>
+          </section>
+
+          <section className="sv-block" aria-labelledby="cs-motion">
+            <h2 id="cs-motion">Motion design I used</h2>
+            <ul className="cs-motion">
+              {c.motion.map((x, i) => (
+                <Reveal as="li" key={x.t} delay={(i % 3) * 0.06}>
+                  <h3>{x.t}</h3>
+                  <p>{x.d}</p>
+                  <WatchFrom at={x.at} t={x.t} />
+                </Reveal>
+              ))}
+            </ul>
           </section>
 
           <section className="sv-block" aria-labelledby="cs-scenes">
