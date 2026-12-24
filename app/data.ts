@@ -113,6 +113,16 @@ export const categories: { id: Category; name: string; blurb: string }[] = [
   { id: 'creator', name: 'Creator-style edits', blurb: 'YouTube and social edits with animated captions, on-screen graphics and quick pacing.' },
 ];
 
+/** The 3D portfolio promo, played first from the hero's "Watch reel" button. */
+export const clickToEdit = {
+  slug: 'click-to-edit', title: 'Click to edit', client: 'Md Tanvir Ahmed Shuvo', cat: 'creator' as const,
+  blurb: 'A 32-second vertical promo with 3D scenes, animated interfaces and cuts on the beat. It shows my videos and this website on a laptop and a phone.',
+  tags: ['3D motion', 'UI animation', 'Portfolio promo'], length: '0:32',
+  poster: '/work/click-to-edit.webp', src: '/work/click-to-edit.mp4',
+  /** smaller file shown to phone visitors */
+  srcV: '/work/click-to-edit-720.mp4', date: '2026-12-24',
+};
+
 /** The 32-second portfolio promo, played from the hero's "Watch reel" button. */
 export const showreel = {
   slug: 'showreel', title: 'Showreel 2026', client: 'Md Tanvir Ahmed Shuvo', cat: 'saas' as const,

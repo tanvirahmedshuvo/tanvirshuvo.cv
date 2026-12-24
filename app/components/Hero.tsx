@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { links, showreel, whoAmI } from '../data';
+import { clickToEdit, links, showreel, whoAmI } from '../data';
 import { Player } from './Work';
 import LocalTime from './LocalTime';
 
@@ -99,10 +99,10 @@ export default function Hero() {
     mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5);
   };
   const lines = ['Md Tanvir', 'Ahmed Shuvo'];
-  // "Watch reel" plays the "Who am I?" intro (vertical), then the showreel (16:9, or the 9:16 cut on phones).
+  // "Watch reel" plays the 3D promo and the "Who am I?" intro (both vertical), then the showreel (16:9, or the 9:16 cut on phones).
   const [reel, setReel] = useState<false | 'h' | 'v'>(false);
   const [part, setPart] = useState(0);
-  const reelItems = [whoAmI, reel === 'v' ? { ...showreel, src: showreel.srcV, poster: showreel.posterV } : showreel];
+  const reelItems = [reel === 'v' ? { ...clickToEdit, src: clickToEdit.srcV } : clickToEdit, whoAmI, reel === 'v' ? { ...showreel, src: showreel.srcV, poster: showreel.posterV } : showreel];
   const openReel = () => { setPart(0); setReel(matchMedia('(max-width: 760px) and (orientation: portrait)').matches ? 'v' : 'h'); };
 
   return (
@@ -152,7 +152,7 @@ export default function Hero() {
             <a className="btn-pill" href="#contact">Start a project<span className="arr">↗</span></a>
             <button type="button" className="btn-reel" onClick={openReel} data-cursor="Play">
               <span className="btn-reel-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
-              Watch reel<span className="btn-reel-t">0:40</span>
+              Watch reel<span className="btn-reel-t">1:12</span>
             </button>
             <a className="btn-text" href="#work" data-cursor="Play">View my work<span>↘</span></a>
           </div>
@@ -170,9 +170,9 @@ export default function Hero() {
           <div className="glass-chips"><span><i className="rec" />REC <Timecode /></span><span className="gc-place">Dhaka · Remote</span><LocalTime className="gc-clock" /></div>
         </aside>
       </div>
-      <AnimatePresence>{reel && <Player key="reel" vertical={part === 0 || reel === 'v'} item={reelItems[part]} onClose={() => setReel(false)}
-        onEnded={() => { if (part === 0) setPart(1); }}
-        nav={{ pos: part + 1, total: 2, prev: () => setPart(0), next: () => setPart(1), more: false, ends: true }} />}</AnimatePresence>
+      <AnimatePresence>{reel && <Player key="reel" vertical={part < reelItems.length - 1 || reel === 'v'} item={reelItems[part]} onClose={() => setReel(false)}
+        onEnded={() => { if (part < reelItems.length - 1) setPart(part + 1); }}
+        nav={{ pos: part + 1, total: reelItems.length, prev: () => setPart(Math.max(0, part - 1)), next: () => setPart(Math.min(reelItems.length - 1, part + 1)), more: false, ends: true }} />}</AnimatePresence>
     </section>
   );
 }
