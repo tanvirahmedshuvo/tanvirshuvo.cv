@@ -2289,3 +2289,12 @@ html.light .sv-cases {
 html.light .sv-cases a {
     color: #101011
 }
+html.light .csh-img {
+    border: 1px solid var(--line)
+}
+html.light .csh-card p {
+    color: #404046
+}
+html.light .csh-go {
+    color: #101011
+}

@@ -3,6 +3,7 @@ import Cursor from './components/Cursor';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Ribbons from './components/Ribbons';
+import CaseStudies from './components/CaseStudies';
 import Work from './components/Work';
 import HookTeaser from './components/HookTeaser';
 import Services from './components/Services';
@@ -100,6 +101,7 @@ export default function Home() {
         <Ribbons />
         <About />
         <Work />
+        <CaseStudies />
         <HookTeaser />
         <Services />
         <Process />
