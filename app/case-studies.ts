@@ -3,8 +3,11 @@ export type Scene = { img: string; w: number; h: number; alt: string; at?: strin
 export type CaseStudy = {
   slug: string; video: string; also?: string; service: string; name: string; og: string;
   title: string; description: string; h1: string; lead: string; card: { img: string; line: string };
-  facts: [string, string, string?][]; scenes: Scene[]; vertical?: { img: string; alt: string; t: string; d: string; href: string };
+  facts: [string, string, string?][]; steps: string[]; scenes: Scene[]; vertical?: { img: string; alt: string; t: string; d: string; href: string };
 };
+
+/** Tanvir's own order of work, the same for every video. Each case study says what happened at each step. */
+export const workflow = ['Understand the product', 'Make the plan', 'Write the script', 'Record the voice', 'Gather the assets', 'Animate', 'Add interaction sounds', 'Add the music', 'Finish the video'];
 
 const wide = { w: 1280, h: 720 };
 
@@ -17,6 +20,17 @@ export const caseStudies: CaseStudy[] = [
     card: { img: '/case/proofwp/widgets.webp', line: 'How eight review widgets fit into one 3D carousel.' },
     lead: 'ProofWP is a WordPress plugin that collects photo and video reviews and shows them on a WooCommerce store. I made this 55-second launch video at Debuggers Studio, where I worked before, and it is on the product’s website.',
     facts: [['Product', 'WordPress plugin for WooCommerce reviews'], ['My role', 'Everything: script, storyboard, voice, design, animation and sound design'], ['Video', 'Launch promo, 0:55, 16:9'], ['Made for', 'Debuggers Studio, my previous company'], ['Used on', 'proofwp.com', 'https://proofwp.com/']],
+    steps: [
+      'I start by learning what the product does and who buys it. ProofWP collects photo and video reviews and shows them on a WooCommerce store, so the viewer is a store owner who wants more sales.',
+      'I plan the storyline and storyboard before I open any animation software. The order here is problem, product, widgets, email requests, then data ownership.',
+      'I write short lines that can be read on screen. “No trust” and “No sales” set up the problem in four words.',
+      'The voice comes before the animation. Its timing decides how long each scene stays on screen.',
+      'I collect what the scenes need: the plugin’s screens, its eight widgets, review photos, icons and the logo.',
+      'This is where the still parts start to move: the falling chart, the review cards, the 3D carousel and the envelope on its dotted path.',
+      'I place sounds on what moves on screen, such as cards, buttons and transitions, so each action can be heard as well as seen.',
+      'The background music goes in after the voice and the sounds, and sits under them.',
+      'I watch the whole video, fix the timing and export it. For ProofWP I then rebuilt it as a 34-second vertical version.',
+    ],
     scenes: [
       { ...wide, img: '/case/proofwp/opening.webp', at: '0:02', alt: 'A falling bar chart over an online shoe store, with the words To turn visitors into buyers', t: 'Open on the problem',
         d: 'The first scene is about the store owner. A falling sales chart covers a product page, then the screen clears for two short lines: “No trust” and “No sales”. The logo comes after that.' },
@@ -40,6 +54,17 @@ export const caseStudies: CaseStudy[] = [
     card: { img: '/case/dspos/accounts.webp', line: 'A Bangla ad that explains shop software with one turning wheel.' },
     lead: 'DS POS is point-of-sale software for shops and small businesses. This Bangla ad runs 1:07 and explains stock, accounts, billing and customer records with animated type, icons and the software’s own screens.',
     facts: [['Product', 'Point-of-sale software'], ['My role', 'Everything: script, storyboard, voice, design, animation and sound design'], ['Video', 'Explainer ad, 1:07, 16:9'], ['Language', 'Bangla'], ['Product site', 'dspos.xyz', 'https://dspos.xyz/']],
+    steps: [
+      'I start by learning what the product does and who uses it. DS POS handles stock, accounts, billing and customer records for shops, so the viewer is a busy shop owner.',
+      'I plan the storyline and storyboard first. The ad begins with the owner’s problem and the paper notepad, and the software appears only after that.',
+      'I wrote the script in Bangla, in the way a shop owner talks. It asks a direct question: do you still keep accounts on paper or from memory?',
+      'The voice comes before the animation. Its timing decides when the wheel turns and how long each feature stays.',
+      'I collect what the scenes need: pictures of the owner and the paperwork, the software’s own screens, icons and the logo.',
+      'This is where the still parts start to move: the turning wheel, the stock screen in 3D and the five account labels.',
+      'I place sounds on what moves on screen, such as labels, icons and scene changes, so each action can be heard as well as seen.',
+      'The background music goes in after the voice and the sounds, and sits under them so the Bangla stays clear.',
+      'I watch the whole ad, fix the timing and export the finished 1:07 video.',
+    ],
     scenes: [
       { ...wide, img: '/case/dspos/problem.webp', at: '0:05', alt: 'A worried business owner at a desk piled with papers, with Bangla text above him', t: 'Start with the shop owner',
         d: 'A smiling owner hears that the business is growing every day. The picture then cuts to the same man at a dark desk full of paper, and the text asks if things are getting more complicated without him noticing.' },
@@ -61,6 +86,17 @@ export const caseStudies: CaseStudy[] = [
     card: { img: '/case/reelswp/ugc.webp', line: 'How a dark opening turns purple when the product arrives.' },
     lead: 'ReelsWP is a WordPress plugin that adds shoppable vertical videos to a WooCommerce store. This promo runs 1:11 and shows the plugin working on a store, with kinetic type and animated interface scenes.',
     facts: [['Product', 'Shoppable video plugin for WordPress'], ['My role', 'Everything: script, storyboard, voice, design, animation and sound design'], ['Video', 'Product promo, 1:11, 16:9'], ['Plugin by', 'Debuggers Studio, my previous company'], ['Product page', 'ReelsWP on WordPress.org', 'https://wordpress.org/plugins/ecomm-reels/']],
+    steps: [
+      'I start by learning what the product does and who buys it. ReelsWP adds shoppable vertical videos to a store, so the viewer is a store owner whose visitors leave too soon.',
+      'I plan the storyline and storyboard first. Here the colour is part of the plan: dark scenes for the problem, then white and purple once short videos come in.',
+      'I write lines that work both as speech and as type on screen. The first one is “Today’s customers don’t read websites. They experience them.”',
+      'The voice comes before the animation. Its timing decides when each word and each scene appears.',
+      'I collect what the scenes need: vertical clips, product photos, store pages, the plugin’s screens and the logo.',
+      'This is where the still parts start to move: the store page in 3D, the fan of vertical clips, the three layouts and the line chart.',
+      'I place sounds on what moves on screen, such as cards, layouts and scene changes, so each action can be heard as well as seen.',
+      'The background music goes in after the voice and the sounds, and sits under them.',
+      'I watch the whole video, fix the timing and export the finished 1:11 promo.',
+    ],
     scenes: [
       { ...wide, img: '/case/reelswp/opening.webp', at: '0:03', alt: 'An online store floating over a dark photo of a laptop, with the words Today’s customers don’t read websites, they experience them', t: 'Open with a claim',
         d: '“Today’s customers don’t read websites. They experience them.” A store page scrolls in 3D beside the words. The next lines name the problem: you bring people to your website, but most visitors don’t stay.' },

@@ -2097,8 +2097,8 @@ html.light .menu .menu-list a.on {
 html.light .menu .menu-here {
     color: #ff8593
 }
-@media (max-height: 480px) and (min-width: 560px) and (max-width: 1200px) {
-    html.light .menu .menu-list li:nth-child(5) {
+@media (max-height: 680px) and (min-width: 560px) and (max-width: 1200px) {
+    html.light .menu .menu-list li:nth-child(6) {
         border-top: 0
     }
 }
@@ -2297,4 +2297,13 @@ html.light .csh-card p {
 }
 html.light .csh-go {
     color: #101011
+}
+html.light .cs-steps li {
+    border-top: 1px solid var(--line)
+}
+html.light .cs-steps .mono {
+    color: #ff5a70
+}
+html.light .cs-steps p {
+    color: #404046
 }

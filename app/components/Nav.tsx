@@ -7,10 +7,10 @@ import Sound from './Sound';
 import LocalTime from './LocalTime';
 import ThemeToggle from './ThemeToggle';
 
-const items = [['About', '#about'], ['Work', '#work'], ['Videos', '/videos/'], ['Services', '#services'], ['Pricing', '/pricing/'], ['Experience', '#credits'], ['Reviews', '#reviews'], ['Contact', '#contact']];
+const items = [['About', '#about'], ['Work', '#work'], ['Videos', '/videos/'], ['Case studies', '/case-studies/'], ['Services', '#services'], ['Pricing', '/pricing/'], ['Experience', '#credits'], ['Reviews', '#reviews'], ['Contact', '#contact']];
 
 // Small line next to each name in the phone menu.
-const about: Record<string, string> = { '#about': 'Who I am', '#work': 'Featured projects', '/videos/': 'Watch all my videos', '#services': 'What I can make', '/pricing/': 'Calculate your price', '#credits': 'My past jobs', '#reviews': 'What clients say', '#contact': 'Tell me your idea' };
+const about: Record<string, string> = { '#about': 'Who I am', '#work': 'Featured projects', '/videos/': 'Watch all my videos', '/case-studies/': 'My process', '#services': 'What I can make', '/pricing/': 'Calculate your price', '#credits': 'My past jobs', '#reviews': 'What clients say', '#contact': 'Tell me your idea' };
 type Closer = { onclose: (() => void) | null; destroy: () => void };
 
 export default function Nav({ home = true, page = '/videos/' }: { home?: boolean; page?: string }) {
@@ -100,7 +100,8 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
         <nav aria-label="Main" className="pills">
           {items.map(([t, h]) => (
             <a key={h} href={to(h)} className={active === h ? 'on' : ''} aria-current={active === h ? 'true' : undefined}>
-              <span>{t}</span>
+              {/* a shorter name where nine items barely fit */}
+              {h === '/case-studies/' ? <><span className="pill-l">{t}</span><span className="pill-s">Cases</span></> : <span>{t}</span>}
             </a>
           ))}
         </nav>

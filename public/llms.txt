@@ -10,6 +10,7 @@
 ## Work
 - [Video portfolio](https://tanvirahmedshuvo.com/videos/): all videos, filterable by type
 - [ProofWP launch video](https://tanvirahmedshuvo.com/videos/proofwp/): SaaS promo with kinetic type and animated UI
+- [Case studies](https://tanvirahmedshuvo.com/case-studies/): all case studies
 - [ProofWP case study](https://tanvirahmedshuvo.com/case-studies/proofwp/): how the launch video was made, scene by scene
 - [DS POS case study](https://tanvirahmedshuvo.com/case-studies/dspos/): Bangla explainer ad for point-of-sale software
 - [ReelsWP case study](https://tanvirahmedshuvo.com/case-studies/reelswp/): promo video for a shoppable video plugin

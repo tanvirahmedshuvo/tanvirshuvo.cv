@@ -5,7 +5,7 @@ import Nav from '../../components/Nav';
 import Contact from '../../components/Contact';
 import Label from '../../components/Label';
 import { works } from '../../data';
-import { caseStudies } from '../../case-studies';
+import { caseStudies, workflow } from '../../case-studies';
 import { servicePages } from '../../service-pages';
 
 const base = 'https://tanvirahmedshuvo.com';
@@ -44,8 +44,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         about: { '@id': `${base}/videos/${v.slug}/#video` } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: base + '/' },
-        { '@type': 'ListItem', position: 2, name: 'Videos', item: base + '/videos/' },
-        { '@type': 'ListItem', position: 3, name: `${c.name} case study`, item: url },
+        { '@type': 'ListItem', position: 2, name: 'Case studies', item: base + '/case-studies/' },
+        { '@type': 'ListItem', position: 3, name: c.name, item: url },
       ] },
     ],
   };
@@ -53,11 +53,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <Cursor />
-      <Nav home={false} />
+      <Nav home={false} page="/case-studies/" />
       <main id="main">
         <article className="sv sec cs">
           <nav className="vw-crumbs mono" aria-label="Breadcrumb">
-            <a href="/">Home</a><span aria-hidden="true">/</span><a href="/videos/">Videos</a><span aria-hidden="true">/</span><span aria-current="page">{c.name} case study</span>
+            <a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><span aria-current="page">{c.name}</span>
           </nav>
           <header>
             <Label>Case study</Label>
@@ -68,6 +68,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <video src={v.src} poster={v.poster} controls playsInline preload="metadata" width={1280} height={720} aria-label={`${v.title} video`} />
           </div>
           <dl className="cs-facts">{c.facts.map(([k, t, href]) => <div key={k}><dt className="mono">{k}</dt><dd>{href ? <a href={href} target="_blank" rel="noopener">{t}<span aria-hidden="true"> ↗</span></a> : t}</dd></div>)}</dl>
+
+          <section className="sv-block" aria-labelledby="cs-steps">
+            <h2 id="cs-steps">My workflow</h2>
+            <ol className="cs-steps">
+              {c.steps.map((d, i) => <li key={i}><span className="mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{workflow[i]}</h3><p>{d}</p></li>)}
+            </ol>
+          </section>
 
           <section className="sv-block" aria-labelledby="cs-scenes">
             <h2 id="cs-scenes">Scene by scene</h2>
