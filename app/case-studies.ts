@@ -1,19 +1,21 @@
 /** Case studies at /case-studies/<slug>/. Everything here is visible in the videos themselves. Tanvir confirmed making all of each video alone. Add client goals or results only when Tanvir supplies them. */
 export type Scene = { img: string; w: number; h: number; alt: string; at?: string; t: string; d: string };
 export type CaseStudy = {
-  slug: string; video: string; also?: string; service: string; name: string; og: string;
+  slug: string; video: string; also?: string; service: string; name: string; og: string; color: string;
   title: string; description: string; h1: string; lead: string; card: { img: string; line: string };
   facts: [string, string, string?][]; steps: string[]; scenes: Scene[]; vertical?: { img: string; alt: string; t: string; d: string; href: string };
 };
 
 /** Tanvir's own order of work, the same for every video. Each case study says what happened at each step. */
 export const workflow = ['Understand the product', 'Make the plan', 'Write the script', 'Record the voice', 'Gather the assets', 'Animate', 'Add interaction sounds', 'Add the music', 'Finish the video'];
+/** The nine steps in three groups of three. */
+export const phases = ['Plan', 'Create', 'Finish'];
 
 const wide = { w: 1280, h: 720 };
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: 'proofwp', video: 'proofwp', also: 'proofwp-reel', service: 'saas-video', name: 'ProofWP', og: '/og-proofwp.jpg',
+    slug: 'proofwp', video: 'proofwp', also: 'proofwp-reel', service: 'saas-video', name: 'ProofWP', og: '/og-proofwp.jpg', color: '#2f66f0',
     title: 'SaaS launch video case study: ProofWP for WooCommerce',
     description: 'How I made the ProofWP launch video: a 55-second animated promo for a WooCommerce review plugin, scene by scene, plus a 34-second vertical version.',
     h1: 'ProofWP launch video',
@@ -47,7 +49,7 @@ export const caseStudies: CaseStudy[] = [
       d: 'I rebuilt the video for 9:16 and cut it from 55 to 34 seconds. Headlines break onto two lines, and the carousel shows one large card at a time, so the text stays readable on a phone.', href: '/videos/proofwp-reel/' },
   },
   {
-    slug: 'dspos', video: 'dspos', service: 'saas-video', name: 'DS POS', og: '/og-dspos.jpg',
+    slug: 'dspos', video: 'dspos', service: 'saas-video', name: 'DS POS', og: '/og-dspos.jpg', color: '#0b6fcf',
     title: 'Software explainer ad case study: DS POS in Bangla',
     description: 'How I made the DS POS ad: a 67-second Bangla explainer for point-of-sale software, from the shop owner’s problem to stock, billing and reports on screen.',
     h1: 'DS POS explainer ad',
@@ -79,7 +81,7 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    slug: 'reelswp', video: 'reelwp', service: 'saas-video', name: 'ReelsWP', og: '/og-reelswp.jpg',
+    slug: 'reelswp', video: 'reelwp', service: 'saas-video', name: 'ReelsWP', og: '/og-reelswp.jpg', color: '#9333ea',
     title: 'WordPress plugin promo video case study: ReelsWP',
     description: 'How I made the ReelsWP promo: a 71-second video for a WordPress plugin that adds shoppable reels to a store, from the first line to the analytics screen.',
     h1: 'ReelsWP promo video',

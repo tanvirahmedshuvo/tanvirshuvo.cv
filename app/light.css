@@ -2271,6 +2271,10 @@ html.light .sv-other b {
 html.light .sv-other span {
     color: var(--mute)
 }
+html.light .cs-facts {
+    border: 1px solid var(--line);
+    background: #fbfaf9
+}
 html.light .cs-facts dt {
     color: var(--mute)
 }
@@ -2290,6 +2294,7 @@ html.light .sv-cases a {
     color: #101011
 }
 html.light .csh-img {
+    background: #fdfdfd;
     border: 1px solid var(--line)
 }
 html.light .csh-card p {
@@ -2298,14 +2303,37 @@ html.light .csh-card p {
 html.light .csh-go {
     color: #101011
 }
-html.light .cs-steps li {
-    border-top: 1px solid var(--line)
+html.light .cs-phase {
+    border: 1px solid var(--line);
+    background: #ffffffc8
+}
+html.light .cs-phase::before {
+    background: var(--ca)
+}
+html.light .cs-steps li:not(:last-child)::before {
+    background: var(--line)
 }
 html.light .cs-steps .mono {
-    color: #ff5a70
+    background: var(--ca);
+    color: #101011
 }
 html.light .cs-steps p {
     color: #404046
+}
+html.light .cs-from {
+    border: 1px solid var(--line);
+    background: #ffffffc8;
+    color: #101011
+}
+html.light .cs-from svg {
+    color: #ff5a70
+}
+html.light .cs-from:hover {
+    border-color: #10101170;
+    background: #ffffff
+}
+html.light .cs-video::before {
+    background: radial-gradient(closest-side, var(--ca), transparent)
 }
 html.light .cv {
     border: 0;
@@ -2318,4 +2346,8 @@ html.light .cv-play {
 }
 html.light .cv:focus-visible {
     outline: 3px solid #e8112d
+}
+html.light .cs-end {
+    border: 1px solid var(--line);
+    background: radial-gradient(120% 160% at 100% 0, color-mix(in srgb, var(--ca) 34%, transparent), transparent 62%), #fbfaf9
 }

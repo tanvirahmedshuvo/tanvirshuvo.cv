@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /** A video under its thumbnail. The browser's own controls would cover the thumbnail's text, so they show once it plays. */
 export default function CoverVideo({ src, cover, title, length }: { src: string; cover: string; title: string; length: string }) {
@@ -12,6 +12,21 @@ export default function CoverVideo({ src, cover, title, length }: { src: string;
     v.focus({ preventScroll: true });
     v.play().catch(() => { /* the visitor can still press play in the controls */ });
   };
+  // A scene further down the page asks for its own moment (SceneShot).
+  useEffect(() => {
+    const jump = (e: Event) => {
+      const v = video.current, at = (e as CustomEvent<number>).detail;
+      if (!v) return;
+      setOn(true);
+      const go = () => { v.currentTime = at; };
+      if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+      v.play().catch(() => { /* the visitor can press play in the controls */ });
+      v.focus({ preventScroll: true });
+      v.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    };
+    addEventListener('scene', jump);
+    return () => removeEventListener('scene', jump);
+  }, []);
   return (
     <>
       <video ref={video} src={src} poster={cover} controls={on} playsInline preload="metadata" width={1280} height={720} tabIndex={on ? 0 : -1} aria-label={`${title} video`} />

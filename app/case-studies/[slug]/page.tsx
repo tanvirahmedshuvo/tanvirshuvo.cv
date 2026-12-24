@@ -4,9 +4,12 @@ import Cursor from '../../components/Cursor';
 import Nav from '../../components/Nav';
 import Contact from '../../components/Contact';
 import CoverVideo from '../../components/CoverVideo';
+import Reveal from '../../components/Reveal';
+import SceneShot from '../../components/SceneShot';
+import { CaseCards } from '../../components/CaseStudies';
 import Label from '../../components/Label';
 import { works } from '../../data';
-import { caseStudies, workflow } from '../../case-studies';
+import { caseStudies, workflow, phases } from '../../case-studies';
 import { servicePages } from '../../service-pages';
 
 const base = 'https://tanvirahmedshuvo.com';
@@ -56,7 +59,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <Cursor />
       <Nav home={false} page="/case-studies/" />
       <main id="main">
-        <article className="sv sec cs">
+        <article className="sv sec cs" style={{ '--ca': c.color } as React.CSSProperties}>
           <nav className="vw-crumbs mono" aria-label="Breadcrumb">
             <a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><span aria-current="page">{c.name}</span>
           </nav>
@@ -72,19 +75,25 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
           <section className="sv-block" aria-labelledby="cs-steps">
             <h2 id="cs-steps">My workflow</h2>
-            <ol className="cs-steps">
-              {c.steps.map((d, i) => <li key={i}><span className="mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{workflow[i]}</h3><p>{d}</p></li>)}
-            </ol>
+            <div className="cs-phases">
+              {phases.map((ph, g) => (
+                <Reveal key={ph} className="cs-phase" delay={g * 0.08}>
+                  <h3>{ph}</h3>
+                  <ol className="cs-steps" start={g * 3 + 1}>
+                    {c.steps.slice(g * 3, g * 3 + 3).map((d, i) => <li key={i}><span className="mono" aria-hidden="true">{g * 3 + i + 1}</span><div><h4>{workflow[g * 3 + i]}</h4><p>{d}</p></div></li>)}
+                  </ol>
+                </Reveal>
+              ))}
+            </div>
           </section>
 
           <section className="sv-block" aria-labelledby="cs-scenes">
             <h2 id="cs-scenes">Scene by scene</h2>
             <ol className="cs-scenes">
               {c.scenes.map(s => (
-                <li key={s.t}>
-                  <img src={s.img} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />
-                  <div><span className="mono">{s.at}</span><h3>{s.t}</h3><p>{s.d}</p></div>
-                </li>
+                <Reveal as="li" key={s.t}>
+                  <SceneShot {...s} />
+                </Reveal>
               ))}
             </ol>
           </section>
@@ -105,6 +114,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <a className="btn-pill" href="#contact">Start a similar project<span className="arr" aria-hidden="true">↗</span></a>
               <a className="btn-pill white" href={`/services/${svc.slug}/`}>See details and price<span className="arr" aria-hidden="true">↗</span></a>
             </div>
+          </section>
+
+          <section className="sv-block" aria-labelledby="cs-more">
+            <h2 id="cs-more">More case studies</h2>
+            <CaseCards except={c.slug} />
           </section>
         </article>
         <Contact />
