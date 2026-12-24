@@ -2283,3 +2283,9 @@ html.light .cs-scenes .mono {
 html.light .cs-scenes p, html.light .cs-vert p, html.light .cs-end p {
     color: #404046
 }
+html.light .sv-cases {
+    color: var(--mute)
+}
+html.light .sv-cases a {
+    color: #101011
+}

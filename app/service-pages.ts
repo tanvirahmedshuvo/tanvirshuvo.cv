@@ -43,7 +43,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'saas-video', name: 'SaaS and product videos',
     title: `SaaS promo & product video maker: ${usd(prices.saas)} per project`,
-    description: `SaaS promo and product launch videos with kinetic type and animated UI, ${usd(prices.saas)} per project on your first order. See the ProofWP and ReelWP videos.`,
+    description: `SaaS promo and product launch videos with kinetic type and animated UI, ${usd(prices.saas)} per project on your first order. See the ProofWP and ReelsWP videos.`,
     h1: 'SaaS promo and product videos',
     lead: 'I make launch videos and promos for software: your interface rebuilt as animation, short lines of kinetic type and one clear message. I have made them for WooCommerce plugins, a POS system and an e-commerce platform.',
     price: `${usd(prices.saas)} per project`, amount: prices.saas,

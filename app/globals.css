@@ -2366,3 +2366,4 @@ html:not(.light) .vw-client { color: #ff4a5e; }
 .sv.sec .cs-vert h2, .sv.sec .cs-end h2 { margin: 0; } .cs-vert .btn-text { margin-top: 20px; }
 @media (max-width: 760px) { .cs-facts { grid-template-columns: 1fr 1fr; } .cs-scenes li { grid-template-columns: minmax(0, 1fr); } .cs-vert { grid-template-columns: minmax(0, 1fr); } .cs-vert img { max-width: 260px; } }
 .cs-facts a { text-decoration: underline; text-underline-offset: 3px; }
+.sv-cases { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin: 26px 0 0; color: var(--mute); } .sv-cases a { padding-block: 8px; color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }

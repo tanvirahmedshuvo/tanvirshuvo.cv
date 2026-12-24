@@ -50,9 +50,35 @@ export default function Nav({ home = true, page = '/videos/' }: { home?: boolean
         if (!calm && Math.abs(far) > innerHeight * 2) scrollBy({ top: far - Math.sign(far) * innerHeight * 0.8, behavior: 'instant' });
         el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
       }
-      history.replaceState(null, '', h);
     }));
   };
+  // Keep the address clean: once the browser has moved to a section, "#credits" and the like are taken out of it.
+  // Reviews load during that scroll and push the page down, so the position is set once more when it stops,
+  // unless the visitor has started scrolling. "#rules" stays: it opens the rules window and can be shared.
+  useEffect(() => {
+    let t = 0, moved = false;
+    const own = () => { moved = true; };
+    const kinds = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    const settle = () => {
+      clearInterval(t);
+      const id = location.hash.slice(1);
+      if (!id || id === 'rules') return;
+      moved = false;
+      let last = -1, still = 0, n = 0;
+      t = window.setInterval(() => {
+        still = Math.abs(scrollY - last) < 1 ? still + 1 : 0;
+        last = scrollY;
+        if (still < 4 && ++n < 50 && !moved) return;
+        clearInterval(t);
+        if (!moved) document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+        if (location.hash.slice(1) === id) history.replaceState(history.state, '', location.pathname + location.search);
+      }, 100);
+    };
+    kinds.forEach(k => addEventListener(k, own, { passive: true }));
+    if (document.readyState === 'complete') settle(); else addEventListener('load', settle, { once: true });
+    addEventListener('hashchange', settle);
+    return () => { clearInterval(t); kinds.forEach(k => removeEventListener(k, own)); removeEventListener('load', settle); removeEventListener('hashchange', settle); };
+  }, []);
   // While the phone menu is open: the page behind can't scroll, and Escape closes it.
   useEffect(() => {
     if (!open) return;

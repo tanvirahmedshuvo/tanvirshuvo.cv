@@ -103,7 +103,7 @@ export default async function Service({ params }: { params: Promise<{ slug: stri
                 </li>
               ))}
             </ul>
-            {caseStudies.filter(c => c.service === s.slug).map(c => <a key={c.slug} className="btn-text sv-game" href={`/case-studies/${c.slug}/`}>Read the {c.name} case study<span aria-hidden="true">→</span></a>)}
+            {caseStudies.some(c => c.service === s.slug) && <p className="sv-cases"><span>Case studies:</span>{caseStudies.filter(c => c.service === s.slug).map(c => <a key={c.slug} href={`/case-studies/${c.slug}/`}>{c.name}</a>)}</p>}
           </section>
 
           <section className="sv-block" aria-labelledby="sv-how">

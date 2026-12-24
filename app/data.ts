@@ -143,7 +143,7 @@ export const works: WorkItem[] = [
   { slug: 'proofwp', cat: 'saas', title: 'ProofWP', client: 'WooCommerce plugin launch',
     blurb: 'A launch video for a plugin that collects photo and video reviews, with kinetic type, animated UI mock-ups and walls of review cards.',
     tags: ['Motion graphics', 'UI animation', 'SaaS promo'], length: '0:55', poster: '/work/proofwp.webp', src: '/work/proofwp.mp4', preview: 4 },
-  { slug: 'reelwp', cat: 'saas', title: 'ReelWP', client: 'Shoppable video for WooCommerce',
+  { slug: 'reelwp', cat: 'saas', title: 'ReelsWP', client: 'Shoppable video for WooCommerce',
     blurb: '“Today’s customers don’t read websites. They experience them.” A product video that shows shoppable reels, carousels, grids and marquees working on a store.',
     tags: ['Product promo', 'UI animation', 'Kinetic type'], length: '1:11', poster: '/work/reelwp.webp', src: '/work/reelwp.mp4', preview: 2 },
   { slug: 'dspos', cat: 'ads', title: 'DS POS', client: 'Business management software ad',

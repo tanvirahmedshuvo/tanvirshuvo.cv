@@ -11,7 +11,9 @@
 - [Video portfolio](https://tanvirahmedshuvo.com/videos/): all videos, filterable by type
 - [ProofWP launch video](https://tanvirahmedshuvo.com/videos/proofwp/): SaaS promo with kinetic type and animated UI
 - [ProofWP case study](https://tanvirahmedshuvo.com/case-studies/proofwp/): how the launch video was made, scene by scene
-- [ReelWP product video](https://tanvirahmedshuvo.com/videos/reelwp/): product promo for a WooCommerce plugin
+- [DS POS case study](https://tanvirahmedshuvo.com/case-studies/dspos/): Bangla explainer ad for point-of-sale software
+- [ReelsWP case study](https://tanvirahmedshuvo.com/case-studies/reelswp/): promo video for a shoppable video plugin
+- [ReelsWP product video](https://tanvirahmedshuvo.com/videos/reelwp/): product promo for a WooCommerce plugin
 - [DS POS software ad](https://tanvirahmedshuvo.com/videos/dspos/): Bangla explainer ad with animated UI
 - [Global Education Expo 2026](https://tanvirahmedshuvo.com/videos/expo/): event intro with kinetic type
 - [SkyCommerce videos](https://tanvirahmedshuvo.com/videos/): nine Bangla promo reels and ads for an e-commerce platform

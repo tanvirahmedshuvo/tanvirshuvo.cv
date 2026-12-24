@@ -13,7 +13,7 @@ const picks = ['proofwp', 'expo-cinematic', 'sky-returns', 'reelwp', 'sky-all-in
   .map(s => all.find(v => v.item.slug === s)!).filter(Boolean);
 const secs = all.reduce((t, v) => { const [m, s] = v.item.length.split(':').map(Number); return t + m * 60 + s; }, 0);
 /** Brands in the library, as they appear in it. */
-const brands = ['SkyCommerce', 'Maximus Education and Migration', 'Praava Health', 'UniPass Global', 'ProofWP', 'ReelWP', 'DS POS'];
+const brands = ['SkyCommerce', 'Maximus Education and Migration', 'Praava Health', 'UniPass Global', 'ProofWP', 'ReelsWP', 'DS POS'];
 const facts: [string, string][] = [
   [String(all.length), 'videos'],
   [String(brands.length), 'brands'],
