@@ -54,8 +54,8 @@ export const caseStudies: CaseStudy[] = [
     description: 'How I made the DS POS ad: a 67-second Bangla explainer for point-of-sale software, from the shop owner’s problem to stock, billing and reports on screen.',
     h1: 'DS POS explainer ad',
     card: { img: '/case/dspos/thumb.webp', line: 'A Bangla ad that explains shop software with one turning wheel.' },
-    lead: 'DS POS is point-of-sale software for shops and small businesses. This Bangla ad runs 1:07 and explains stock, accounts, billing and customer records with animated type, icons and the software’s own screens.',
-    facts: [['Product', 'Point-of-sale software'], ['My role', 'Everything: script, storyboard, voice, design, animation and sound design'], ['Video', 'Explainer ad, 1:07, 16:9'], ['Language', 'Bangla'], ['Product site', 'dspos.xyz', 'https://dspos.xyz/']],
+    lead: 'DS POS is point-of-sale software for shops and small businesses. I made this Bangla ad at Debuggers Studio, where I worked before. It runs 1:07 and explains stock, accounts, billing and customer records with animated type, icons and the software’s own screens.',
+    facts: [['Product', 'Point-of-sale software'], ['My role', 'Everything: script, storyboard, voice, design, animation and sound design'], ['Video', 'Explainer ad in Bangla, 1:07, 16:9'], ['Made for', 'Debuggers Studio, my previous company'], ['Product site', 'dspos.xyz', 'https://dspos.xyz/']],
     steps: [
       'I start by learning what the product does and who uses it. DS POS handles stock, accounts, billing and customer records for shops, so the viewer is a busy shop owner.',
       'I plan the storyline and storyboard first. The ad begins with the owner’s problem and the paper notepad, and the software appears only after that.',
