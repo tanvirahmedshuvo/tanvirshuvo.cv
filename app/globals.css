@@ -2398,3 +2398,12 @@ html:not(.light) .vw-client { color: #ff4a5e; }
 .cs-steps p { margin: 10px 0 0; color: #c4c4ca; font-size: 16px; line-height: 1.65; }
 @media (max-width: 1000px) { .cs-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .cs-steps { grid-template-columns: minmax(0, 1fr); gap: 26px; } .cs-steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); } .cs-steps .mono { padding-top: 6px; } .cs-steps h3 { margin: 0; } .cs-steps p { grid-column: 2; } }
+/* Thumbnail with a play button over a case study video */
+.cs-video { position: relative; }
+.cv { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: inherit; overflow: hidden; background: #000000; cursor: pointer; }
+.cv img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+.cv-play { position: absolute; left: 50%; bottom: clamp(10px, 4%, 34px); display: grid; place-items: center; width: clamp(44px, 6.6vw, 84px); aspect-ratio: 1; border-radius: 50%; background: #e8112d; color: #ffffff; box-shadow: 0 10px 34px #00000066; transform: translateX(-50%); transition: transform .3s; }
+.cv-play svg { width: 44%; height: auto; margin-left: 5%; }
+.cv:hover img { transform: scale(1.02); } .cv:hover .cv-play { transform: translateX(-50%) scale(1.08); }
+.cv:focus-visible { outline: 3px solid #e8112d; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .cv:hover img { transform: none; } .cv:hover .cv-play { transform: translateX(-50%); } }

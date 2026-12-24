@@ -58,3 +58,4 @@ html.light .clock-k b { color: #5c5c64; }
 html.light .kf-menu-file { color: #8c8c92; }
 @media (prefers-reduced-motion: reduce) { html.light .tk { -webkit-mask-image: none; mask-image: none; } }
 html.light .cs-steps .mono { color: #b80d24; }
+html.light .cv-play { color: #ffffff; }

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: '/case-studies/' },
   openGraph: { title, description, url: base + '/case-studies/', siteName: 'Md Tanvir Ahmed Shuvo', type: 'website',
-    images: [{ url: '/og-proofwp.jpg', width: 1200, height: 630, alt: 'A scene from the ProofWP video' }] },
+    images: [{ url: '/og-proofwp.jpg', width: 1200, height: 630, alt: 'Thumbnail of the ProofWP video' }] },
   twitter: { card: 'summary_large_image', title, description, images: ['/og-proofwp.jpg'] },
 };
 

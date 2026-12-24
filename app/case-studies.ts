@@ -17,7 +17,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'SaaS launch video case study: ProofWP for WooCommerce',
     description: 'How I made the ProofWP launch video: a 55-second animated promo for a WooCommerce review plugin, scene by scene, plus a 34-second vertical version.',
     h1: 'ProofWP launch video',
-    card: { img: '/case/proofwp/widgets.webp', line: 'How eight review widgets fit into one 3D carousel.' },
+    card: { img: '/case/proofwp/thumb.webp', line: 'How eight review widgets fit into one 3D carousel.' },
     lead: 'ProofWP is a WordPress plugin that collects photo and video reviews and shows them on a WooCommerce store. I made this 55-second launch video at Debuggers Studio, where I worked before, and it is on the product’s website.',
     facts: [['Product', 'WordPress plugin for WooCommerce reviews'], ['My role', 'Everything: script, storyboard, voice, design, animation and sound design'], ['Video', 'Launch promo, 0:55, 16:9'], ['Made for', 'Debuggers Studio, my previous company'], ['Used on', 'proofwp.com', 'https://proofwp.com/']],
     steps: [
@@ -51,7 +51,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Software explainer ad case study: DS POS in Bangla',
     description: 'How I made the DS POS ad: a 67-second Bangla explainer for point-of-sale software, from the shop owner’s problem to stock, billing and reports on screen.',
     h1: 'DS POS explainer ad',
-    card: { img: '/case/dspos/accounts.webp', line: 'A Bangla ad that explains shop software with one turning wheel.' },
+    card: { img: '/case/dspos/thumb.webp', line: 'A Bangla ad that explains shop software with one turning wheel.' },
     lead: 'DS POS is point-of-sale software for shops and small businesses. This Bangla ad runs 1:07 and explains stock, accounts, billing and customer records with animated type, icons and the software’s own screens.',
     facts: [['Product', 'Point-of-sale software'], ['My role', 'Everything: script, storyboard, voice, design, animation and sound design'], ['Video', 'Explainer ad, 1:07, 16:9'], ['Language', 'Bangla'], ['Product site', 'dspos.xyz', 'https://dspos.xyz/']],
     steps: [
@@ -83,7 +83,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'WordPress plugin promo video case study: ReelsWP',
     description: 'How I made the ReelsWP promo: a 71-second video for a WordPress plugin that adds shoppable reels to a store, from the first line to the analytics screen.',
     h1: 'ReelsWP promo video',
-    card: { img: '/case/reelswp/ugc.webp', line: 'How a dark opening turns purple when the product arrives.' },
+    card: { img: '/case/reelswp/thumb.webp', line: 'How a dark opening turns purple when the product arrives.' },
     lead: 'ReelsWP is a WordPress plugin that adds shoppable vertical videos to a WooCommerce store. This promo runs 1:11 and shows the plugin working on a store, with kinetic type and animated interface scenes.',
     facts: [['Product', 'Shoppable video plugin for WordPress'], ['My role', 'Everything: script, storyboard, voice, design, animation and sound design'], ['Video', 'Product promo, 1:11, 16:9'], ['Plugin by', 'Debuggers Studio, my previous company'], ['Product page', 'ReelsWP on WordPress.org', 'https://wordpress.org/plugins/ecomm-reels/']],
     steps: [

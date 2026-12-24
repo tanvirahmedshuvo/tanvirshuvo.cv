@@ -2307,3 +2307,15 @@ html.light .cs-steps .mono {
 html.light .cs-steps p {
     color: #404046
 }
+html.light .cv {
+    border: 0;
+    background: #f8f7f4
+}
+html.light .cv-play {
+    background: #e8112d;
+    color: #101011;
+    box-shadow: 0 10px 34px #12121716
+}
+html.light .cv:focus-visible {
+    outline: 3px solid #e8112d
+}

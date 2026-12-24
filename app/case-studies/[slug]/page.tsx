@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Cursor from '../../components/Cursor';
 import Nav from '../../components/Nav';
 import Contact from '../../components/Contact';
+import CoverVideo from '../../components/CoverVideo';
 import Label from '../../components/Label';
 import { works } from '../../data';
 import { caseStudies, workflow } from '../../case-studies';
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: c.description,
     alternates: { canonical: url },
     openGraph: { title: c.title, description: c.description, url: base + url, siteName: 'Md Tanvir Ahmed Shuvo', type: 'article',
-      images: [{ url: c.og, width: 1200, height: 630, alt: `A scene from the ${c.name} video` }] },
+      images: [{ url: c.og, width: 1200, height: 630, alt: `Thumbnail of the ${c.name} video` }] },
     twitter: { card: 'summary_large_image', title: c.title, description: c.description, images: [c.og] },
   };
 }
@@ -65,7 +66,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p className="sv-lead">{c.lead}</p>
           </header>
           <div className="vw-media cs-video">
-            <video src={v.src} poster={v.poster} controls playsInline preload="metadata" width={1280} height={720} aria-label={`${v.title} video`} />
+            <CoverVideo src={v.src} cover={c.card.img} title={c.name} length={v.length} />
           </div>
           <dl className="cs-facts">{c.facts.map(([k, t, href]) => <div key={k}><dt className="mono">{k}</dt><dd>{href ? <a href={href} target="_blank" rel="noopener">{t}<span aria-hidden="true"> ↗</span></a> : t}</dd></div>)}</dl>
 
