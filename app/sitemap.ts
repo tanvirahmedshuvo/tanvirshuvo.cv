@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { reels, works } from './data';
 import { servicePages } from './service-pages';
+import { caseStudies } from './case-studies';
 
 export const dynamic = 'force-static';
 
@@ -8,7 +9,7 @@ export const dynamic = 'force-static';
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // Change this when the text or videos on the pages change. A new date on every build makes Google ignore the dates.
-const lastModified = '2026-12-23';
+const lastModified = '2026-12-24';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://tanvirahmedshuvo.com/videos/', lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://tanvirahmedshuvo.com/pricing/', lastModified, changeFrequency: 'monthly', priority: 0.8 },
     ...servicePages.map(s => ({ url: `https://tanvirahmedshuvo.com/services/${s.slug}/`, lastModified, changeFrequency: 'monthly' as const, priority: 0.9 })),
+    ...caseStudies.map(c => ({ url: `https://tanvirahmedshuvo.com/case-studies/${c.slug}/`, lastModified, changeFrequency: 'yearly' as const, priority: 0.8, images: c.scenes.map(s => 'https://tanvirahmedshuvo.com' + s.img) })),
     { url: 'https://tanvirahmedshuvo.com/reviews/', lastModified, changeFrequency: 'weekly', priority: 0.6 },
     { url: 'https://tanvirahmedshuvo.com/hook-game/', lastModified, changeFrequency: 'monthly', priority: 0.7, images: ['https://tanvirahmedshuvo.com/og-hook.jpg'] },
     ...[...works, ...reels].map(v => {

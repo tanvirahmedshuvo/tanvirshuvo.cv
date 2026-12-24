@@ -6,6 +6,7 @@ import Contact from '../../components/Contact';
 import Label from '../../components/Label';
 import { reels, works } from '../../data';
 import { servicePages } from '../../service-pages';
+import { caseStudies } from '../../case-studies';
 import { keepWords } from '../../text';
 
 const base = 'https://tanvirahmedshuvo.com';
@@ -102,6 +103,7 @@ export default async function Service({ params }: { params: Promise<{ slug: stri
                 </li>
               ))}
             </ul>
+            {caseStudies.filter(c => c.service === s.slug).map(c => <a key={c.slug} className="btn-text sv-game" href={`/case-studies/${c.slug}/`}>Read the {c.name} case study<span aria-hidden="true">→</span></a>)}
           </section>
 
           <section className="sv-block" aria-labelledby="sv-how">

@@ -2352,3 +2352,17 @@ html:not(.light) .vw-client { color: #ff4a5e; }
 @media (max-width: 1100px) { .sv-cards, .sv-rel.n4 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 900px) { .sv-head { grid-template-columns: minmax(0, 1fr); align-items: start; } }
 @media (max-width: 620px) { .sv-cards, .sv-other { grid-template-columns: minmax(0, 1fr); } .sv-rel, .sv-rel.n4 { grid-template-columns: 1fr 1fr; gap: 20px 14px; } }
+/* Case studies (/case-studies/<name>/) */
+.cs-video { margin-top: clamp(32px, 4vw, 56px); }
+.cs-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 28px; margin-top: 28px; }
+.cs-facts dt { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); } .cs-facts dd { margin: 6px 0 0; font-weight: 500; line-height: 1.5; }
+.cs-scenes { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(36px, 5vw, 72px); }
+.cs-scenes li { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 60px); align-items: center; }
+@media (min-width: 761px) { .cs-scenes li:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } .cs-scenes li:nth-child(even) img { order: 2; } }
+.cs-scenes img, .cs-vert img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 20px; }
+.cs-scenes .mono { font-size: 13px; color: var(--mute); } .cs-scenes h3 { margin: 10px 0 0; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.15; }
+.cs-scenes p, .cs-vert p, .cs-end p { max-width: 58ch; margin: 14px 0 0; color: #c4c4ca; font-size: 16px; line-height: 1.7; }
+.cs-vert { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(28px, 6vw, 90px); align-items: center; }
+.sv.sec .cs-vert h2, .sv.sec .cs-end h2 { margin: 0; } .cs-vert .btn-text { margin-top: 20px; }
+@media (max-width: 760px) { .cs-facts { grid-template-columns: 1fr 1fr; } .cs-scenes li { grid-template-columns: minmax(0, 1fr); } .cs-vert { grid-template-columns: minmax(0, 1fr); } .cs-vert img { max-width: 260px; } }
+.cs-facts a { text-decoration: underline; text-underline-offset: 3px; }

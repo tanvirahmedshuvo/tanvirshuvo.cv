@@ -2271,3 +2271,15 @@ html.light .sv-other b {
 html.light .sv-other span {
     color: var(--mute)
 }
+html.light .cs-facts dt {
+    color: var(--mute)
+}
+html.light .cs-scenes img, html.light .cs-vert img {
+    border: 1px solid var(--line)
+}
+html.light .cs-scenes .mono {
+    color: var(--mute)
+}
+html.light .cs-scenes p, html.light .cs-vert p, html.light .cs-end p {
+    color: #404046
+}
