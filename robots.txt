@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://tanvirahmedshuvo.com
+Sitemap: https://tanvirahmedshuvo.com/sitemap.xml

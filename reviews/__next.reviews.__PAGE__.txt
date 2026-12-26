@@ -1,0 +1,62 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3wfjbb__8csn7.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:I[14301,["$2"],"default"]
+c:"/_next/static/chunks/2lu3xkfxqb3qx.js"
+d:"/_next/static/chunks/21vcoca1h3b9b.js"
+e:"/_next/static/chunks/1afi-3_ib5jec.js"
+f:I[9144,["$2","$c","$d","$e"],"default"]
+10:I[54858,["$2","$c","$d","$e"],"default"]
+11:I[50026,["$2","$c","$d","$e"],"default"]
+12:I[10810,["$2","$c","$d","$e"],"default"]
+13:I[97367,["$2"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$2"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$2"],"$19"]
+:HL["/_next/static/chunks/0b6em3ir0bp41.css","style"]
+:HL["/_next/static/chunks/1e7-5bysp0nvy.css","style"]
+:HL["/_next/static/chunks/2bfu_632gndth.css","style"]
+7:X
+a:X
+a:C
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","$Lf",null,{}],["$","$L10",null,{"home":false,"page":"/reviews/"}],["$","main",null,{"id":"main","children":[["$","$L11",null,{}],["$","$L12",null,{}]]}]],[["$","script","script-0",{"src":"/_next/static/chunks/2lu3xkfxqb3qx.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/21vcoca1h3b9b.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1afi-3_ib5jec.js","async":true}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$7"}}]]
+8:[["children",{"s":"reviews","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@9","v":"$a","s":"$7"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0b6em3ir0bp41.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1e7-5bysp0nvy.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2bfu_632gndth.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3wfjbb__8csn7.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"IIcNvq_variable IaO79W_variable RRJ8zW_variable","children":[["$","head",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('light');document.documentElement.style.colorScheme='light'}}catch(e){}"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var k='chunk-retry';function go(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.src||'').indexOf('/_next/static/')>-1)go()},true);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&/ChunkLoadError|Loading chunk|dynamically imported module|Importing a module script failed/.test((r.name||'')+' '+(r.message||'')))go()});addEventListener('load',function(){setTimeout(function(){if(/This page couldn.t load/.test(document.body&&document.body.innerText||''))return go();try{sessionStorage.removeItem(k)}catch(e){}},2500)})})();"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-YLQ15YN16W');(function(){function load(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-YLQ15YN16W';document.head.appendChild(s)}if(document.readyState==='complete')setTimeout(load,1);else addEventListener('load',function(){setTimeout(load,1)});var seen={};document.addEventListener('play',function(e){var v=e.target;if(!(v instanceof HTMLMediaElement)||v.muted)return;var src=(v.currentSrc||v.src||'').split('/').pop().split('?')[0];if(!src||seen[src])return;seen[src]=1;gtag('event','video_start',{video_title:(v.getAttribute('aria-label')||src.replace('.mp4','')).replace(/ video$/,''),page_path:location.pathname})},true)})();"}}]]}],["$","body",null,{"children":[["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"nf","children":[["$","p",null,{"className":"nf-code mono","children":"Error 404 · Frame not found"}],["$","h1",null,{"children":["This shot didn’t make ",["$","span",null,{"className":"outline","children":"the final cut"}]]}],["$","p",null,{"className":"muted","children":"The page you are looking for has moved or never existed."}],["$","div",null,{"className":"hero-btns","children":[["$","a",null,{"className":"btn-pill","href":"/","children":["Back to home",["$","span",null,{"className":"arr","children":"↗"}]]}],["$","a",null,{"className":"btn-text","href":"/videos/","children":["See all videos",["$","span",null,{"children":"↘"}]]}]]}]]}],[]]}],["$","$L5",null,{}]]}]]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0a0a0c"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Client reviews: motion design & video editing | Tanvir Shuvo"}],["$","meta","1",{"name":"description","content":"Reviews from clients of motion designer and video editor Md Tanvir Ahmed Shuvo. Worked together? Leave a review."}],"$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33"]}]}],null]}],"$L34"]}],"p":"$@35","v":null,"s":"$7"}},"u":"$@36","b":"b2a4IVpyv1OzEilWwEmkR"}
+37:I[27201,["$2"],"IconMark"]
+15:null
+1b:["$","meta","2",{"name":"application-name","content":"Tanvir Shuvo Portfolio"}]
+1c:["$","link","3",{"rel":"author","href":"https://tanvirahmedshuvo.com/"}]
+1d:["$","meta","4",{"name":"author","content":"Md Tanvir Ahmed Shuvo"}]
+1e:["$","meta","5",{"name":"keywords","content":"motion designer,video editor,motion graphics designer,motion designer Bangladesh,video editor Bangladesh,video editor Dhaka,freelance video editor,freelance motion designer,video ads,SaaS promo video,product promo video,explainer video,After Effects animator,Premiere Pro editor,short-form video editor,YouTube video editor,long-form video editor,hire motion designer,hire video editor,motion graphics for SaaS,Bangla video editor,Md Tanvir Ahmed Shuvo,Tanvir Shuvo"}]
+1f:["$","meta","6",{"name":"creator","content":"Md Tanvir Ahmed Shuvo"}]
+20:["$","meta","7",{"name":"robots","content":"index, follow"}]
+21:["$","meta","8",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}]
+22:["$","meta","9",{"name":"category","content":"design"}]
+23:["$","link","10",{"rel":"canonical","href":"https://tanvirahmedshuvo.com/reviews/"}]
+24:["$","meta","11",{"property":"og:title","content":"Client reviews · Md Tanvir Ahmed Shuvo"}]
+25:["$","meta","12",{"property":"og:description","content":"What clients say about working with Tanvir, and a place to leave your own review."}]
+26:["$","meta","13",{"property":"og:url","content":"https://tanvirahmedshuvo.com/reviews/"}]
+27:["$","meta","14",{"property":"og:site_name","content":"Md Tanvir Ahmed Shuvo"}]
+28:["$","meta","15",{"property":"og:image","content":"https://tanvirahmedshuvo.com/og.jpg"}]
+29:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+2a:["$","meta","17",{"property":"og:image:height","content":"630"}]
+2b:["$","meta","18",{"property":"og:image:alt","content":"Md Tanvir Ahmed Shuvo, motion designer and video editor"}]
+2c:["$","meta","19",{"property":"og:type","content":"website"}]
+2d:["$","meta","20",{"name":"twitter:card","content":"summary_large_image"}]
+2e:["$","meta","21",{"name":"twitter:title","content":"Client reviews · Md Tanvir Ahmed Shuvo"}]
+2f:["$","meta","22",{"name":"twitter:description","content":"What clients say about working with Tanvir, and a place to leave your own review."}]
+30:["$","meta","23",{"name":"twitter:image","content":"https://tanvirahmedshuvo.com/og.jpg"}]
+31:["$","link","24",{"rel":"icon","href":"/icon.png?icon.2-w9fez5cs_ds.png","sizes":"512x512","type":"image/png"}]
+32:["$","link","25",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0xg-szntm6al3.png","sizes":"180x180","type":"image/png"}]
+33:["$","$L37","26",{}]
+34:["$","meta",null,{"name":"next-size-adjust","content":""}]
+7:300
+36:true
+7:C
+9:"$undefined"
+6:"$undefined"
+35:"$undefined"
+16:"$undefined"

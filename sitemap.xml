@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<url>
+<loc>https://tanvirahmedshuvo.com/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/me-blazer-v2.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/og.jpg</image:loc>
+</image:image>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/pricing/</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/services/youtube-video-editing/</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.9</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/services/saas-video/</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.9</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/services/video-ads/</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.9</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/services/reels-editing/</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.9</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/case-studies/</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/case-studies/proofwp/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/proofwp/opening.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/proofwp/reviews.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/proofwp/widgets.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/proofwp/requests.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/proofwp/data.webp</image:loc>
+</image:image>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/case-studies/dspos/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/dspos/problem.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/dspos/paper.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/dspos/stock.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/dspos/accounts.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/dspos/phone.webp</image:loc>
+</image:image>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/case-studies/reelswp/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/reelswp/opening.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/reelswp/ugc.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/reelswp/store.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/reelswp/layouts.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/case/reelswp/stats.webp</image:loc>
+</image:image>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/reviews/</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>weekly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/hook-game/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/og-hook.jpg</image:loc>
+</image:image>
+<lastmod>2026-12-24</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/proofwp/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/proofwp.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>ProofWP: WooCommerce plugin launch</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/proofwp.webp</video:thumbnail_loc>
+<video:description>A launch video for a plugin that collects photo and video reviews, with kinetic type, animated UI mock-ups and walls of review cards.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/proofwp.mp4</video:content_loc>
+<video:duration>55</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/reelwp/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reelwp.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>ReelsWP: Shoppable video for WooCommerce</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reelwp.webp</video:thumbnail_loc>
+<video:description>“Today’s customers don’t read websites. They experience them.” A product video that shows shoppable reels, carousels, grids and marquees working on a store.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reelwp.mp4</video:content_loc>
+<video:duration>71</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/dspos/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/dspos.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>DS POS: Business management software ad</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/dspos.webp</video:thumbnail_loc>
+<video:description>A Bangla ad for a POS system. Animated UI and icons explain stock, billing, reports and customer records.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/dspos.mp4</video:content_loc>
+<video:duration>67</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/expo/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/expo.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Global Education Expo 2026: Maximus Education and Migration</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/expo.webp</video:thumbnail_loc>
+<video:description>An event intro that moves through the study destinations with kinetic type and photo-card transitions, then ends on the expo identity.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/expo.mp4</video:content_loc>
+<video:duration>30</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/course-ad/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/course-ad.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Tech career course ad: Long-form talking-head ad</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/course-ad.webp</video:thumbnail_loc>
+<video:description>A long Bangla presenter-led ad. Motion graphics callouts, animated captions and B-roll keep the pace up.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/course-ad.mp4</video:content_loc>
+<video:duration>164</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/praava/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/praava.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Praava Health: Complete Body Check package</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/praava.webp</video:thumbnail_loc>
+<video:description>A Bangla health-care ad that opens on a relatable hook, then shows an animated body scan and a wall of 17 tests before the booking number.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/praava.mp4</video:content_loc>
+<video:duration>61</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/sky-all-in-one/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/sky-all-in-one.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>All-in-one store: SkyCommerce</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/sky-all-in-one.webp</video:thumbnail_loc>
+<video:description>A Bangla package offer: after the presenter’s hook, motion graphics cover courier partners, accounts, Google Analytics, Facebook Pixel and server-side tracking.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/sky-all-in-one.mp4</video:content_loc>
+<video:duration>63</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/sky-returns/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/sky-returns.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Fake orders &amp; returns: SkyCommerce</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/sky-returns.webp</video:thumbnail_loc>
+<video:description>A Bangla explainer on fake orders and parcel returns. Presenter shots are cut with flat animated scenes, a spinning parcel, product-match cards and a falling return-rate chart.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/sky-returns.mp4</video:content_loc>
+<video:duration>60</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/sky-oneclick/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/sky-oneclick.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>One click, everything: SkyCommerce</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/sky-oneclick.webp</video:thumbnail_loc>
+<video:description>A 30-second Bangla reel with a whip-pan hook and app-style icon cards for website, stock, fake-order checks and courier booking. It closes by asking viewers to comment.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/sky-oneclick.mp4</video:content_loc>
+<video:duration>30</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/sky-no-developer/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/sky-no-developer.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>No developer needed: SkyCommerce</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/sky-no-developer.webp</video:thumbnail_loc>
+<video:description>A square ad. The presenter talks about the cost of hiring a developer, then a screen recording shows the store editor building a grocery shop.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/sky-no-developer.mp4</video:content_loc>
+<video:duration>75</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/skybuy/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/skybuy.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Store features walkthrough: SkyCommerce</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/skybuy.webp</video:thumbnail_loc>
+<video:description>A two-minute Bangla presenter video on the SkyBuy store tools. UI pop-ups and icon callouts explain order confirmation, courier booking, fake-order checks and Facebook Pixel.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/skybuy.mp4</video:content_loc>
+<video:duration>124</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/sky-website/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/sky-website.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Your own website: SkyCommerce</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/sky-website.webp</video:thumbnail_loc>
+<video:description>A Bangla reel for sellers who only have a Facebook page. Website pop-ups, office B-roll and word-by-word captions lead to the e-commerce site builder.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/sky-website.mp4</video:content_loc>
+<video:duration>45</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/sky-dashboard/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/sky-dashboard.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>One dashboard: SkyCommerce</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/sky-dashboard.webp</video:thumbnail_loc>
+<video:description>A Bangla ad about managing accounts, courier booking and delivery history in one dashboard, with highlighted captions and order-to-delivery icons.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/sky-dashboard.mp4</video:content_loc>
+<video:duration>50</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/sky-story/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/sky-story.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Website story ad: SkyCommerce</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/sky-story.webp</video:thumbnail_loc>
+<video:description>A two-person scene in which a customer asks for a website and the presenter shows him the store builder on his phone, cut with screen inserts and captions.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/sky-story.mp4</video:content_loc>
+<video:duration>45</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/sky-courier/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/sky-courier.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Courier booking: SkyCommerce</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/sky-courier.webp</video:thumbnail_loc>
+<video:description>A short Bangla ad for sellers who book couriers by hand every day, with logo pop-ups, a workflow graphic and karaoke-style captions.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/sky-courier.mp4</video:content_loc>
+<video:duration>30</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/expo-cinematic/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/expo-cinematic.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Dream to graduate: Global Education Expo 2026</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/expo-cinematic.webp</video:thumbnail_loc>
+<video:description>A cinematic story reel for Maximus Education and Migration. Short title cards (Dream, Hard Work, Global Journey, Graduate) divide the scenes of a student’s path, and the reel ends on the expo invitation.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/expo-cinematic.mp4</video:content_loc>
+<video:duration>64</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/expo-australia/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/expo-australia.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Four Australian universities: Global Education Expo 2026</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/expo-australia.webp</video:thumbnail_loc>
+<video:description>A university showcase reel for Maximus Education and Migration. Each university gets campus footage, a logo card and animated benefit labels, and the reel ends on the expo identity.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/expo-australia.mp4</video:content_loc>
+<video:duration>46</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/expo-study-abroad/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/expo-study-abroad.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Study abroad: Global Education Expo 2026</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/expo-study-abroad.webp</video:thumbnail_loc>
+<video:description>A presenter-led reel shot at the venue and cut with destination footage. An animated end section lists university, admission, scholarship and study options.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/expo-study-abroad.mp4</video:content_loc>
+<video:duration>47</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/expo-billboard/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/expo-billboard.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Expo billboard: Global Education Expo 2026</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/expo-billboard.webp</video:thumbnail_loc>
+<video:description>A 19-second reel in which a spinning aerial city shot lands on a billboard with the expo date, time and venue as day turns to night.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/expo-billboard.mp4</video:content_loc>
+<video:duration>19</video:duration>
+<video:publication_date>2026-12-20T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/unipass/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/unipass.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>UniPass Global: Study in South Korea</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/unipass.webp</video:thumbnail_loc>
+<video:description>A presenter-led reel for a March intake, with animated callouts, university logos and a walkthrough of the application.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/unipass.mp4</video:content_loc>
+<video:duration>71</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/proofwp-reel/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/proofwp-reel.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>ProofWP: Vertical cut for Reels</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/proofwp-reel.webp</video:thumbnail_loc>
+<video:description>The ProofWP launch video rebuilt for 9:16, with large type, floating widget cards and a growth chart.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/proofwp-reel.mp4</video:content_loc>
+<video:duration>34</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/creator-edit/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/creator-edit.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Creator-style edit: Practice edit</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/creator-edit.webp</video:thumbnail_loc>
+<video:description>A YouTube-creator style edit with kinetic captions, plus animated UI and graphs between the talking-head shots.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/creator-edit.mp4</video:content_loc>
+<video:duration>26</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://tanvirahmedshuvo.com/videos/goals-edit/</loc>
+<image:image>
+<image:loc>https://tanvirahmedshuvo.com/work/reels/goals-edit.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Goals reel: Practice edit</video:title>
+<video:thumbnail_loc>https://tanvirahmedshuvo.com/work/reels/goals-edit.webp</video:thumbnail_loc>
+<video:description>A motivational edit in mint and white, with a cut-out presenter, an animated clock, phone mock-ups and sticky-note steps.</video:description>
+<video:content_loc>https://tanvirahmedshuvo.com/work/reels/goals-edit.mp4</video:content_loc>
+<video:duration>30</video:duration>
+<video:publication_date>2026-12-16T12:00:00+06:00</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+<video:uploader info="https://tanvirahmedshuvo.com/">Md Tanvir Ahmed Shuvo</video:uploader>
+</video:video>
+<lastmod>2026-12-24</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+</urlset>

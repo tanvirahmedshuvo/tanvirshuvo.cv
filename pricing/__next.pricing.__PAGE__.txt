@@ -1,0 +1,63 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3wfjbb__8csn7.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:I[14301,["$2"],"default"]
+c:"/_next/static/chunks/12b5p07fyl9c-.js"
+d:"/_next/static/chunks/21vcoca1h3b9b.js"
+e:"/_next/static/chunks/1afi-3_ib5jec.js"
+f:I[9144,["$2","$c","$d","$e"],"default"]
+10:I[54858,["$2","$c","$d","$e"],"default"]
+11:I[19342,["$2","$c","$d","$e"],"default"]
+12:I[85891,["$2","$c","$d","$e"],"default"]
+13:I[10810,["$2","$c","$d","$e"],"default"]
+14:I[97367,["$2"],"OutletBoundary"]
+15:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[97367,["$2"],"$18"]
+1a:"MetadataBoundary"
+1b:I[97367,["$2"],"$1a"]
+:HL["/_next/static/chunks/0b6em3ir0bp41.css","style"]
+:HL["/_next/static/chunks/1e7-5bysp0nvy.css","style"]
+:HL["/_next/static/chunks/2bfu_632gndth.css","style"]
+7:X
+a:X
+a:C
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","$Lf",null,{}],["$","$L10",null,{"home":false,"page":"/pricing/"}],["$","main",null,{"id":"main","children":[["$","$L11",null,{}],["$","$L12",null,{}],["$","$L13",null,{}]]}]],[["$","script","script-0",{"src":"/_next/static/chunks/12b5p07fyl9c-.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/21vcoca1h3b9b.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1afi-3_ib5jec.js","async":true}]],["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":"$@17","v":null,"s":"$7"}}]]
+8:[["children",{"s":"pricing","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@9","v":"$a","s":"$7"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0b6em3ir0bp41.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1e7-5bysp0nvy.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2bfu_632gndth.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3wfjbb__8csn7.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"IIcNvq_variable IaO79W_variable RRJ8zW_variable","children":[["$","head",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('light');document.documentElement.style.colorScheme='light'}}catch(e){}"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var k='chunk-retry';function go(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&(t.src||'').indexOf('/_next/static/')>-1)go()},true);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&/ChunkLoadError|Loading chunk|dynamically imported module|Importing a module script failed/.test((r.name||'')+' '+(r.message||'')))go()});addEventListener('load',function(){setTimeout(function(){if(/This page couldn.t load/.test(document.body&&document.body.innerText||''))return go();try{sessionStorage.removeItem(k)}catch(e){}},2500)})})();"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-YLQ15YN16W');(function(){function load(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-YLQ15YN16W';document.head.appendChild(s)}if(document.readyState==='complete')setTimeout(load,1);else addEventListener('load',function(){setTimeout(load,1)});var seen={};document.addEventListener('play',function(e){var v=e.target;if(!(v instanceof HTMLMediaElement)||v.muted)return;var src=(v.currentSrc||v.src||'').split('/').pop().split('?')[0];if(!src||seen[src])return;seen[src]=1;gtag('event','video_start',{video_title:(v.getAttribute('aria-label')||src.replace('.mp4','')).replace(/ video$/,''),page_path:location.pathname})},true)})();"}}]]}],["$","body",null,{"children":[["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"nf","children":[["$","p",null,{"className":"nf-code mono","children":"Error 404 · Frame not found"}],["$","h1",null,{"children":["This shot didn’t make ",["$","span",null,{"className":"outline","children":"the final cut"}]]}],["$","p",null,{"className":"muted","children":"The page you are looking for has moved or never existed."}],["$","div",null,{"className":"hero-btns","children":[["$","a",null,{"className":"btn-pill","href":"/","children":["Back to home",["$","span",null,{"className":"arr","children":"↗"}]]}],["$","a",null,{"className":"btn-text","href":"/videos/","children":["See all videos",["$","span",null,{"children":"↘"}]]}]]}]]}],[]]}],["$","$L5",null,{}]]}]]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0a0a0c"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Video editing prices: calculate your project | Tanvir Shuvo"}],["$","meta","1",{"name":"description","content":"Work out your own price: Shorts and Reels $25 each, YouTube and video editing $15 per minute, SaaS motion video $100. First-project prices, no hidden charges."}],"$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34"]}]}],null]}],"$L35"]}],"p":"$@36","v":null,"s":"$7"}},"u":"$@37","b":"b2a4IVpyv1OzEilWwEmkR"}
+38:I[27201,["$2"],"IconMark"]
+16:null
+1c:["$","meta","2",{"name":"application-name","content":"Tanvir Shuvo Portfolio"}]
+1d:["$","link","3",{"rel":"author","href":"https://tanvirahmedshuvo.com/"}]
+1e:["$","meta","4",{"name":"author","content":"Md Tanvir Ahmed Shuvo"}]
+1f:["$","meta","5",{"name":"keywords","content":"motion designer,video editor,motion graphics designer,motion designer Bangladesh,video editor Bangladesh,video editor Dhaka,freelance video editor,freelance motion designer,video ads,SaaS promo video,product promo video,explainer video,After Effects animator,Premiere Pro editor,short-form video editor,YouTube video editor,long-form video editor,hire motion designer,hire video editor,motion graphics for SaaS,Bangla video editor,Md Tanvir Ahmed Shuvo,Tanvir Shuvo"}]
+20:["$","meta","6",{"name":"creator","content":"Md Tanvir Ahmed Shuvo"}]
+21:["$","meta","7",{"name":"robots","content":"index, follow"}]
+22:["$","meta","8",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}]
+23:["$","meta","9",{"name":"category","content":"design"}]
+24:["$","link","10",{"rel":"canonical","href":"https://tanvirahmedshuvo.com/pricing/"}]
+25:["$","meta","11",{"property":"og:title","content":"Pricing · Md Tanvir Ahmed Shuvo"}]
+26:["$","meta","12",{"property":"og:description","content":"Work out your own price: Shorts and Reels $25 each, YouTube and video editing $15 per minute, SaaS motion video $100. First-project prices, no hidden charges."}]
+27:["$","meta","13",{"property":"og:url","content":"https://tanvirahmedshuvo.com/pricing/"}]
+28:["$","meta","14",{"property":"og:site_name","content":"Md Tanvir Ahmed Shuvo"}]
+29:["$","meta","15",{"property":"og:image","content":"https://tanvirahmedshuvo.com/og.jpg"}]
+2a:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+2b:["$","meta","17",{"property":"og:image:height","content":"630"}]
+2c:["$","meta","18",{"property":"og:image:alt","content":"Md Tanvir Ahmed Shuvo, motion designer and video editor"}]
+2d:["$","meta","19",{"property":"og:type","content":"website"}]
+2e:["$","meta","20",{"name":"twitter:card","content":"summary_large_image"}]
+2f:["$","meta","21",{"name":"twitter:title","content":"Pricing · Md Tanvir Ahmed Shuvo"}]
+30:["$","meta","22",{"name":"twitter:description","content":"Work out your own price: Shorts and Reels $25 each, YouTube and video editing $15 per minute, SaaS motion video $100. First-project prices, no hidden charges."}]
+31:["$","meta","23",{"name":"twitter:image","content":"https://tanvirahmedshuvo.com/og.jpg"}]
+32:["$","link","24",{"rel":"icon","href":"/icon.png?icon.2-w9fez5cs_ds.png","sizes":"512x512","type":"image/png"}]
+33:["$","link","25",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.0xg-szntm6al3.png","sizes":"180x180","type":"image/png"}]
+34:["$","$L38","26",{}]
+35:["$","meta",null,{"name":"next-size-adjust","content":""}]
+7:300
+37:true
+7:C
+9:"$undefined"
+6:"$undefined"
+36:"$undefined"
+17:"$undefined"
