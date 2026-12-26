@@ -16,7 +16,7 @@ import Reviews from './components/Reviews';
 import Process from './components/Process';
 import Timeline from './components/Timeline';
 import Faq from './components/Faq';
-import { links, faq, showreel, clickToEdit } from './data';
+import { links, faq, showreel, clickToEdit, redDot } from './data';
 
 /** Tells search engines who this site is about and what he offers. */
 const base = 'https://tanvirahmedshuvo.com';
@@ -69,6 +69,17 @@ const graph = {
       availableLanguage: ['English', 'Bengali'],
       serviceType: ['Motion design', 'Video editing', 'Video ads', 'Motion graphics', 'Explainer videos', 'YouTube video editing', 'Long-form video editing', 'Short-form video editing'],
       sameAs: [links.upwork],
+    },
+    {
+      '@type': 'VideoObject',
+      '@id': base + '/#red-dot',
+      name: 'One red dot: motion graphics intro by Md Tanvir Ahmed Shuvo',
+      description: redDot.blurb,
+      thumbnailUrl: base + redDot.poster,
+      contentUrl: base + redDot.src,
+      uploadDate: '2026-12-26T12:00:00+06:00',
+      duration: 'PT36S',
+      creator: { '@id': base + '/#person' },
     },
     {
       '@type': 'VideoObject',

@@ -113,7 +113,17 @@ export const categories: { id: Category; name: string; blurb: string }[] = [
   { id: 'creator', name: 'Creator-style edits', blurb: 'YouTube and social edits with animated captions, on-screen graphics and quick pacing.' },
 ];
 
-/** The 3D portfolio promo, played first from the hero's "Watch reel" button. */
+/** One red dot tells the whole story: played first from the hero's "Watch reel" button. */
+export const redDot = {
+  slug: 'red-dot', title: 'One red dot', client: 'Md Tanvir Ahmed Shuvo', cat: 'creator' as const,
+  blurb: 'A 36-second vertical intro led by one red dot. It starts as a countdown, then works as a playhead, a keyframe, a play button and an export bar.',
+  tags: ['Motion graphics', 'Kinetic type', 'Intro'], length: '0:36',
+  poster: '/work/red-dot.webp', src: '/work/red-dot.mp4',
+  /** smaller file shown to phone visitors */
+  srcV: '/work/red-dot-720.mp4', date: '2026-12-26',
+};
+
+/** The 3D portfolio promo, played second from the hero's "Watch reel" button. */
 export const clickToEdit = {
   slug: 'click-to-edit', title: 'Click to edit', client: 'Md Tanvir Ahmed Shuvo', cat: 'creator' as const,
   blurb: 'A 32-second vertical promo with 3D scenes, animated interfaces and cuts on the beat. It shows my videos and this website on a laptop and a phone.',

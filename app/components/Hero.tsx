@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { clickToEdit, links, showreel, whoAmI } from '../data';
+import { clickToEdit, links, redDot, showreel, whoAmI } from '../data';
 import { Player } from './Work';
 import LocalTime from './LocalTime';
 
@@ -99,10 +99,10 @@ export default function Hero() {
     mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5);
   };
   const lines = ['Md Tanvir', 'Ahmed Shuvo'];
-  // "Watch reel" plays the 3D promo and the "Who am I?" intro (both vertical), then the showreel (16:9, or the 9:16 cut on phones).
+  // "Watch reel" plays the red dot intro, the 3D promo and the "Who am I?" clip (all vertical), then the showreel (16:9, or the 9:16 cut on phones).
   const [reel, setReel] = useState<false | 'h' | 'v'>(false);
   const [part, setPart] = useState(0);
-  const reelItems = [reel === 'v' ? { ...clickToEdit, src: clickToEdit.srcV } : clickToEdit, whoAmI, reel === 'v' ? { ...showreel, src: showreel.srcV, poster: showreel.posterV } : showreel];
+  const reelItems = [reel === 'v' ? { ...redDot, src: redDot.srcV } : redDot, reel === 'v' ? { ...clickToEdit, src: clickToEdit.srcV } : clickToEdit, whoAmI, reel === 'v' ? { ...showreel, src: showreel.srcV, poster: showreel.posterV } : showreel];
   const openReel = () => { setPart(0); setReel(matchMedia('(max-width: 760px) and (orientation: portrait)').matches ? 'v' : 'h'); };
 
   return (
@@ -152,7 +152,7 @@ export default function Hero() {
             <a className="btn-pill" href="#contact">Start a project<span className="arr">↗</span></a>
             <button type="button" className="btn-reel" onClick={openReel} data-cursor="Play">
               <span className="btn-reel-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
-              Watch reel<span className="btn-reel-t">1:12</span>
+              Watch reel<span className="btn-reel-t">1:48</span>
             </button>
             <a className="btn-text" href="#work" data-cursor="Play">View my work<span>↘</span></a>
           </div>
