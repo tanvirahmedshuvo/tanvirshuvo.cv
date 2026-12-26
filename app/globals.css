@@ -2433,3 +2433,8 @@ html:not(.light) .vw-client { color: #ff4a5e; }
 .cs-motion .cs-from { margin-top: auto; } .cs-motion p { padding-bottom: 18px; }
 @media (max-width: 1000px) { .cs-motion { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .cs-motion { grid-template-columns: minmax(0, 1fr); } }
+/* hero on laptops: the tagline and buttons end before the turning ring starts */
+@media (min-width: 901px) and (max-width: 1100px) { .hero-left .tagline { font-size: 32px; } }
+@media (min-width: 1101px) and (max-width: 1279px) { .hero-left .tagline { font-size: 34px; } }
+@media (min-width: 1280px) { .hero-left .tagline { font-size: clamp(30px, 2.45vw, 44px); } }
+@media (min-width: 1280px) and (max-width: 1439px) { .hero-left { zoom: .88; } .hero-left .tagline { font-size: 2.78vw; } }
